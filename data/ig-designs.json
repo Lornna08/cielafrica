@@ -1,5 +1,5 @@
 {
- "v": 36,
+ "v": 37,
  "note": "Ready-made Ciel Africa designs. They appear in Ciel Admin → Instagram → Planner; edits there are saved separately and win over this file.",
  "items": [
   {
@@ -3225,6 +3225,58 @@
     "/assets/ig/t/p-volt-wow-v1.jpg"
    ],
    "seq": -11
+  },
+  {
+   "id": "b-p-cr-booked",
+   "kind": "post",
+   "title": "A booking site that keeps every chair booked",
+   "caption": "Services, open slots and your favourite stylist in one screen. Clients book themselves in while you work. 💇🏾‍♀️\n\n🌐 https://cielafrica.com\n✉️ hello@cielafrica.com\n📞 +254117959105\n\n#SalonBooking #BraidsNairobi #BeautyBusiness #WebDesign #CielAfrica",
+   "src": [
+    "/assets/ig/p/booked-cr-v1.jpg"
+   ],
+   "thumb": [
+    "/assets/ig/t/p-booked-cr-v1.jpg"
+   ],
+   "seq": -17
+  },
+  {
+   "id": "b-p-cr-kahawa",
+   "kind": "post",
+   "title": "Every layer, designed with intent",
+   "caption": "Photo, content, choices, one clear action. Every screen we design is built in layers, so your customers always know what to tap next. ☕\n\n🌐 https://cielafrica.com\n✉️ hello@cielafrica.com\n📞 +254117959105\n\n#UXDesign #AppDesign #CoffeeShop #WebDesign #CielAfrica",
+   "src": [
+    "/assets/ig/p/kahawa-cr-v1.jpg"
+   ],
+   "thumb": [
+    "/assets/ig/t/p-kahawa-cr-v1.jpg"
+   ],
+   "seq": -16
+  },
+  {
+   "id": "b-p-cr-kizingo",
+   "kind": "post",
+   "title": "Your whole story, one beautiful scroll",
+   "caption": "From the first photo to the booking button, a website that tells your story the way a guest would live it. 🌊\n\n🌐 https://cielafrica.com\n✉️ hello@cielafrica.com\n📞 +254117959105\n\n#BoutiqueHotel #LamuKenya #HospitalityWebsite #WebDesign #CielAfrica",
+   "src": [
+    "/assets/ig/p/kizingo-cr-v1.jpg"
+   ],
+   "thumb": [
+    "/assets/ig/t/p-kizingo-cr-v1.jpg"
+   ],
+   "seq": -15
+  },
+  {
+   "id": "b-p-cr-asubuhi",
+   "kind": "post",
+   "title": "Websites that feel like golden hour",
+   "caption": "Calm design, clear class times and booking in two taps. A studio site that feels like your studio. 🧘🏾‍♀️\n\n🌐 https://cielafrica.com\n✉️ hello@cielafrica.com\n📞 +254117959105\n\n#YogaStudio #WellnessNairobi #BookingWebsite #WebDesign #CielAfrica",
+   "src": [
+    "/assets/ig/p/asubuhi-cr-v1.jpg"
+   ],
+   "thumb": [
+    "/assets/ig/t/p-asubuhi-cr-v1.jpg"
+   ],
+   "seq": -14
   }
  ],
  "retired": [
