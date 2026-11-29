@@ -1,5 +1,5 @@
 {
- "v": 41,
+ "v": 42,
  "note": "Ready-made Ciel Africa designs. They appear in Ciel Admin → Instagram → Planner; edits there are saved separately and win over this file.",
  "items": [
   {
@@ -13,7 +13,7 @@
    "thumb": [
     "/assets/ig/t/p-smash-wow-v2.jpg"
    ],
-   "seq": -4
+   "seq": 154
   },
   {
    "id": "b-p-wow-petal",
@@ -26,7 +26,7 @@
    "thumb": [
     "/assets/ig/t/p-petal-wow-v2.jpg"
    ],
-   "seq": -5
+   "seq": 155
   },
   {
    "id": "b-p-wow-marasky",
@@ -39,7 +39,7 @@
    "thumb": [
     "/assets/ig/t/p-marasky-wow-v1.jpg"
    ],
-   "seq": -6
+   "seq": 156
   },
   {
    "id": "b-p-wow-sole",
@@ -52,7 +52,7 @@
    "thumb": [
     "/assets/ig/t/p-sole-wow-v3.jpg"
    ],
-   "seq": -7
+   "seq": 157
   },
   {
    "id": "b-p-wm-ember",
@@ -65,7 +65,7 @@
    "thumb": [
     "/assets/ig/t/p-ember-web-v1.jpg"
    ],
-   "seq": -0.75
+   "seq": 147
   },
   {
    "id": "b-p-wm-oak",
@@ -78,7 +78,7 @@
    "thumb": [
     "/assets/ig/t/p-oak-web-v1.jpg"
    ],
-   "seq": -1.5
+   "seq": 149
   },
   {
    "id": "b-p-wm-overland",
@@ -91,7 +91,7 @@
    "thumb": [
     "/assets/ig/t/p-overland-web-v1.jpg"
    ],
-   "seq": -2.5
+   "seq": 151
   },
   {
    "id": "b-p-wm-palm",
@@ -104,7 +104,7 @@
    "thumb": [
     "/assets/ig/t/p-palm-web-v1.jpg"
    ],
-   "seq": -3.5
+   "seq": 153
   },
   {
    "id": "b-r-ridge",
@@ -118,7 +118,7 @@
    "thumb": [
     "/assets/ig/t/r-ridge-coffee-cover.jpg"
    ],
-   "seq": -3,
+   "seq": 152,
    "shareToFeed": true
   },
   {
@@ -133,7 +133,7 @@
    "thumb": [
     "/assets/ig/t/r-form-studio-v2-cover.jpg"
    ],
-   "seq": -2,
+   "seq": 150,
    "shareToFeed": true
   },
   {
@@ -148,7 +148,7 @@
    "thumb": [
     "/assets/ig/t/r-goldroom-v2-cover.jpg"
    ],
-   "seq": -1,
+   "seq": 148,
    "shareToFeed": true
   },
   {
@@ -319,7 +319,7 @@
    "thumb": [
     "/assets/ig/t/r-sillage-v1-cover.jpg"
    ],
-   "seq": -0.5,
+   "seq": 146,
    "shareToFeed": true
   },
   {
@@ -3130,7 +3130,7 @@
    "thumb": [
     "/assets/ig/t/r-maisonclay-v2-cover.jpg"
    ],
-   "seq": 0,
+   "seq": 145,
    "shareToFeed": true
   },
   {
@@ -3159,7 +3159,7 @@
    "thumb": [
     "/assets/ig/t/p-optic-wow-v1.jpg"
    ],
-   "seq": -10
+   "seq": 160
   },
   {
    "id": "b-p-wow-nuru",
@@ -3172,7 +3172,7 @@
    "thumb": [
     "/assets/ig/t/p-nuru-wow-v2.jpg"
    ],
-   "seq": -9
+   "seq": 159
   },
   {
    "id": "b-p-wow-zest",
@@ -3185,7 +3185,7 @@
    "thumb": [
     "/assets/ig/t/p-zest-wow-v2.jpg"
    ],
-   "seq": -8
+   "seq": 158
   },
   {
    "id": "b-p-wow-paws",
@@ -3198,7 +3198,7 @@
    "thumb": [
     "/assets/ig/t/p-paws-wow-v1.jpg"
    ],
-   "seq": -13
+   "seq": 163
   },
   {
    "id": "b-p-wow-nyumba",
@@ -3211,7 +3211,7 @@
    "thumb": [
     "/assets/ig/t/p-nyumba-wow-v1.jpg"
    ],
-   "seq": -12
+   "seq": 162
   },
   {
    "id": "b-p-wow-volt",
@@ -3224,7 +3224,7 @@
    "thumb": [
     "/assets/ig/t/p-volt-wow-v1.jpg"
    ],
-   "seq": -11
+   "seq": 161
   },
   {
    "id": "b-p-cr-kalamu",
@@ -3237,7 +3237,7 @@
    "thumb": [
     "/assets/ig/t/p-kalamu-cr-v1.jpg"
    ],
-   "seq": -18
+   "seq": 168
   },
   {
    "id": "b-p-cr-kikombe",
@@ -3250,7 +3250,7 @@
    "thumb": [
     "/assets/ig/t/p-kikombe-cr-v1.jpg"
    ],
-   "seq": -19
+   "seq": 169
   },
   {
    "id": "b-p-cr-mwaliko",
@@ -3263,7 +3263,7 @@
    "thumb": [
     "/assets/ig/t/p-mwaliko-cr-v1.jpg"
    ],
-   "seq": -21
+   "seq": 171
   },
   {
    "id": "b-p-cr-pochi",
@@ -3271,12 +3271,12 @@
    "title": "Her whole bag, one tap away",
    "caption": "Product pages that look as good as the palette itself, with the add to bag button one thumb away. 💄\n\n🌐 https://cielafrica.com\n✉️ hello@cielafrica.com\n📞 +254117959105\n\n#BeautyBrand #OnlineStore #ShopNairobi #WebDesign #CielAfrica",
    "src": [
-    "/assets/ig/p/pochi-cr-v1.jpg"
+    "/assets/ig/p/pochi-cr-v2.jpg"
    ],
    "thumb": [
-    "/assets/ig/t/p-pochi-cr-v1.jpg"
+    "/assets/ig/t/p-pochi-cr-v2.jpg"
    ],
-   "seq": -22
+   "seq": 172
   },
   {
    "id": "b-p-cr-chapisha",
@@ -3289,7 +3289,7 @@
    "thumb": [
     "/assets/ig/t/p-chapisha-cr-v1.jpg"
    ],
-   "seq": -23
+   "seq": 173
   },
   {
    "id": "b-p-cr-ramani",
@@ -3302,7 +3302,7 @@
    "thumb": [
     "/assets/ig/t/p-ramani-cr-v1.jpg"
    ],
-   "seq": -20
+   "seq": 170
   },
   {
    "id": "b-p-cr-booked",
@@ -3315,7 +3315,7 @@
    "thumb": [
     "/assets/ig/t/p-booked-cr-v1.jpg"
    ],
-   "seq": -17
+   "seq": 167
   },
   {
    "id": "b-p-cr-kahawa",
@@ -3328,7 +3328,7 @@
    "thumb": [
     "/assets/ig/t/p-kahawa-cr-v1.jpg"
    ],
-   "seq": -16
+   "seq": 166
   },
   {
    "id": "b-p-cr-kizingo",
@@ -3341,7 +3341,7 @@
    "thumb": [
     "/assets/ig/t/p-kizingo-cr-v1.jpg"
    ],
-   "seq": -15
+   "seq": 165
   },
   {
    "id": "b-p-cr-asubuhi",
@@ -3354,7 +3354,7 @@
    "thumb": [
     "/assets/ig/t/p-asubuhi-cr-v1.jpg"
    ],
-   "seq": -14
+   "seq": 164
   }
  ],
  "retired": [
