@@ -1,5 +1,5 @@
 {
- "v": 33,
+ "v": 34,
  "note": "Ready-made Ciel Africa designs. They appear in Ciel Admin → Instagram → Planner; edits there are saved separately and win over this file.",
  "items": [
   {
@@ -47,10 +47,10 @@
    "title": "Products that jump off the screen",
    "caption": "A product page so good the sneaker walks out of it. Sizes, stock, colours and same-day delivery, all one tap from the bag. 👟\n\n🌐 https://cielafrica.com\n✉️ hello@cielafrica.com\n📞 +254117959105\n\n#SneakerStore #Ecommerce #MobileFirst #WebDesign #CielAfrica",
    "src": [
-    "/assets/ig/p/sole-wow-v1.jpg"
+    "/assets/ig/p/sole-wow-v2.jpg"
    ],
    "thumb": [
-    "/assets/ig/t/p-sole-wow-v1.jpg"
+    "/assets/ig/t/p-sole-wow-v2.jpg"
    ],
    "seq": -7
   },
@@ -3147,6 +3147,45 @@
    ],
    "seq": 0.5,
    "shareToFeed": true
+  },
+  {
+   "id": "b-p-wow-optic",
+   "kind": "post",
+   "title": "Bring your business into focus",
+   "caption": "Everything around you can blur. Your website shouldn't. Clear photos, open hours and a booking button that takes one tap. 👓\n\n🌐 https://cielafrica.com\n✉️ hello@cielafrica.com\n📞 +254117959105\n\n#OpticalShop #BookingWebsite #NairobiBusiness #WebDesign #CielAfrica",
+   "src": [
+    "/assets/ig/p/optic-wow-v1.jpg"
+   ],
+   "thumb": [
+    "/assets/ig/t/p-optic-wow-v1.jpg"
+   ],
+   "seq": -10
+  },
+  {
+   "id": "b-p-wow-nuru",
+   "kind": "post",
+   "title": "Shopping that walks right out",
+   "caption": "Fashion that looks this real on screen sells itself. Big photos, quick sizes and a bag button always in reach. 👖\n\n🌐 https://cielafrica.com\n✉️ hello@cielafrica.com\n📞 +254117959105\n\n#FashionStore #OnlineBoutique #EcommerceKenya #WebDesign #CielAfrica",
+   "src": [
+    "/assets/ig/p/nuru-wow-v1.jpg"
+   ],
+   "thumb": [
+    "/assets/ig/t/p-nuru-wow-v1.jpg"
+   ],
+   "seq": -9
+  },
+  {
+   "id": "b-p-wow-zest",
+   "kind": "post",
+   "title": "Menus so fresh they burst out",
+   "caption": "Pick your juice, add a kick, choose your bottle, done. An ordering site as fresh as the first pour. 🍊\n\n🌐 https://cielafrica.com\n✉️ hello@cielafrica.com\n📞 +254117959105\n\n#JuiceBar #OnlineOrdering #NairobiEats #WebDesign #CielAfrica",
+   "src": [
+    "/assets/ig/p/zest-wow-v1.jpg"
+   ],
+   "thumb": [
+    "/assets/ig/t/p-zest-wow-v1.jpg"
+   ],
+   "seq": -8
   }
  ],
  "retired": [
