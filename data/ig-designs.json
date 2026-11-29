@@ -1,5 +1,5 @@
 {
- "v": 40,
+ "v": 41,
  "note": "Ready-made Ciel Africa designs. They appear in Ciel Admin → Instagram → Planner; edits there are saved separately and win over this file.",
  "items": [
   {
@@ -3251,6 +3251,45 @@
     "/assets/ig/t/p-kikombe-cr-v1.jpg"
    ],
    "seq": -19
+  },
+  {
+   "id": "b-p-cr-mwaliko",
+   "kind": "post",
+   "title": "Save the date & send the link",
+   "caption": "RSVPs, the day's schedule and the gift list on one page your guests open from WhatsApp. 💍\n\n🌐 https://cielafrica.com\n✉️ hello@cielafrica.com\n📞 +254117959105\n\n#WeddingWebsite #KenyanWeddings #RSVP #WebDesign #CielAfrica",
+   "src": [
+    "/assets/ig/p/mwaliko-cr-v1.jpg"
+   ],
+   "thumb": [
+    "/assets/ig/t/p-mwaliko-cr-v1.jpg"
+   ],
+   "seq": -21
+  },
+  {
+   "id": "b-p-cr-pochi",
+   "kind": "post",
+   "title": "Her whole bag, one tap away",
+   "caption": "Product pages that look as good as the palette itself, with the add to bag button one thumb away. 💄\n\n🌐 https://cielafrica.com\n✉️ hello@cielafrica.com\n📞 +254117959105\n\n#BeautyBrand #OnlineStore #ShopNairobi #WebDesign #CielAfrica",
+   "src": [
+    "/assets/ig/p/pochi-cr-v1.jpg"
+   ],
+   "thumb": [
+    "/assets/ig/t/p-pochi-cr-v1.jpg"
+   ],
+   "seq": -22
+  },
+  {
+   "id": "b-p-cr-chapisha",
+   "kind": "post",
+   "title": "Go live.",
+   "caption": "A content planner for creators and brands: plan Monday, post all week, watch the reach climb. ✨\n\n🌐 https://cielafrica.com\n✉️ hello@cielafrica.com\n📞 +254117959105\n\n#ContentCreator #SocialMediaManager #AppDesign #WebDesign #CielAfrica",
+   "src": [
+    "/assets/ig/p/chapisha-cr-v1.jpg"
+   ],
+   "thumb": [
+    "/assets/ig/t/p-chapisha-cr-v1.jpg"
+   ],
+   "seq": -23
   },
   {
    "id": "b-p-cr-ramani",
