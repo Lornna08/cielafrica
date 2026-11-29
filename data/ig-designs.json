@@ -1,5 +1,5 @@
 {
- "v": 38,
+ "v": 39,
  "note": "Ready-made Ciel Africa designs. They appear in Ciel Admin → Instagram → Planner; edits there are saved separately and win over this file.",
  "items": [
   {
@@ -3277,58 +3277,6 @@
     "/assets/ig/t/p-asubuhi-cr-v1.jpg"
    ],
    "seq": -14
-  },
-  {
-   "id": "b-p-cr-mtaani",
-   "kind": "post",
-   "title": "Designed for where thumbs actually go",
-   "caption": "We design where people actually tap. Sizes, extras and one big order button, right where the thumb lands. 🍕\n\n🌐 https://cielafrica.com\n✉️ hello@cielafrica.com\n📞 +254117959105\n\n#UXDesign #FoodOrdering #ConversionRate #WebDesign #CielAfrica",
-   "src": [
-    "/assets/ig/p/mtaani-cr-v1.jpg"
-   ],
-   "thumb": [
-    "/assets/ig/t/p-mtaani-cr-v1.jpg"
-   ],
-   "seq": -21
-  },
-  {
-   "id": "b-p-cr-mkate",
-   "kind": "post",
-   "title": "Wake up to receipts like this",
-   "caption": "Online orders, M-Pesa payments and live sales in one place. Your shop keeps selling while you bake. 🥖\n\n🌐 https://cielafrica.com\n✉️ hello@cielafrica.com\n📞 +254117959105\n\n#SmallBusinessKenya #MPesa #OnlineOrders #Ecommerce #CielAfrica",
-   "src": [
-    "/assets/ig/p/mkate-cr-v1.jpg"
-   ],
-   "thumb": [
-    "/assets/ig/t/p-mkate-cr-v1.jpg"
-   ],
-   "seq": -20
-  },
-  {
-   "id": "b-p-cr-twende",
-   "kind": "post",
-   "title": "From a pencil sketch to a sold-out safari",
-   "caption": "Every site we build starts as a sketch, and ends up as bookings. Big photos, clear prices, one button. 🐘\n\n🌐 https://cielafrica.com\n✉️ hello@cielafrica.com\n📞 +254117959105\n\n#SafariKenya #TourOperator #WebDesignProcess #BookingWebsite #CielAfrica",
-   "src": [
-    "/assets/ig/p/twende-cr-v1.jpg"
-   ],
-   "thumb": [
-    "/assets/ig/t/p-twende-cr-v1.jpg"
-   ],
-   "seq": -19
-  },
-  {
-   "id": "b-p-cr-almasi",
-   "kind": "post",
-   "title": "Luxury, reflected in every detail",
-   "caption": "A jewellery website that feels like walking into the showroom. Rich photos, quiet details and private viewings in one tap. 💍\n\n🌐 https://cielafrica.com\n✉️ hello@cielafrica.com\n📞 +254117959105\n\n#JewelleryKenya #LuxuryBrand #Ecommerce #WebDesign #CielAfrica",
-   "src": [
-    "/assets/ig/p/almasi-cr-v1.jpg"
-   ],
-   "thumb": [
-    "/assets/ig/t/p-almasi-cr-v1.jpg"
-   ],
-   "seq": -18
   }
  ],
  "retired": [
