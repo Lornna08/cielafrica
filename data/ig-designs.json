@@ -1,5 +1,5 @@
 {
- "v": 44,
+ "v": 45,
  "note": "Ready-made Ciel Africa designs. They appear in Ciel Admin → Instagram → Planner; edits there are saved separately and win over this file.",
  "items": [
   {
@@ -3394,6 +3394,19 @@
     "/assets/ig/t/p-sundowner-cr-v1.jpg"
    ],
    "seq": 176
+  },
+  {
+   "id": "b-p-cr-picha",
+   "kind": "post",
+   "title": "More than a polaroid. A portfolio that books shoots.",
+   "caption": "Your best shots deserve more than a box of polaroids. 📸 A portfolio site that shows your work, lists your packages and lets clients book a shoot in a few taps.\n\n🌐 https://cielafrica.com\n✉️ hello@cielafrica.com\n📞 +254117959105\n\n#PhotographerWebsite #PortfolioDesign #NairobiPhotographers #WebDesign #CielAfrica",
+   "src": [
+    "/assets/ig/p/picha-cr-v1.jpg"
+   ],
+   "thumb": [
+    "/assets/ig/t/p-picha-cr-v1.jpg"
+   ],
+   "seq": 177
   }
  ],
  "retired": [
