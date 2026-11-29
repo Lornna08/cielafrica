@@ -1,5 +1,5 @@
 {
- "v": 43,
+ "v": 44,
  "note": "Ready-made Ciel Africa designs. They appear in Ciel Admin → Instagram → Planner; edits there are saved separately and win over this file.",
  "items": [
   {
@@ -3355,6 +3355,45 @@
     "/assets/ig/t/p-asubuhi-cr-v1.jpg"
    ],
    "seq": 164
+  },
+  {
+   "id": "b-p-cr-funguo",
+   "kind": "post",
+   "title": "Your keys, on your phone",
+   "caption": "Door code, Wi-Fi, check-out time and house notes in one link you send before guests arrive. No key handovers, no 2am calls. 🔑\n\n🌐 https://cielafrica.com\n✉️ hello@cielafrica.com\n📞 +254117959105\n\n#ShortStays #AirbnbKenya #GuestExperience #WebDesign #CielAfrica",
+   "src": [
+    "/assets/ig/p/funguo-cr-v1.jpg"
+   ],
+   "thumb": [
+    "/assets/ig/t/p-funguo-cr-v1.jpg"
+   ],
+   "seq": 174
+  },
+  {
+   "id": "b-p-cr-meza",
+   "kind": "post",
+   "title": "Long tables, booked online",
+   "caption": "Pick a night, pick a time, add a note for the birthday. Your tables fill up while you cook. 🍽️\n\n🌐 https://cielafrica.com\n✉️ hello@cielafrica.com\n📞 +254117959105\n\n#RestaurantNairobi #TableBooking #RestaurantWebsite #WebDesign #CielAfrica",
+   "src": [
+    "/assets/ig/p/meza-cr-v1.jpg"
+   ],
+   "thumb": [
+    "/assets/ig/t/p-meza-cr-v1.jpg"
+   ],
+   "seq": 175
+  },
+  {
+   "id": "b-p-cr-sundowner",
+   "kind": "post",
+   "title": "Paper menus are lovely. Online ones fill tables.",
+   "caption": "Sunset times, tonight’s pours and a reserve button guests can tap before they leave the office. 🍹\n\n🌐 https://cielafrica.com\n✉️ hello@cielafrica.com\n📞 +254117959105\n\n#LoungeNairobi #Sundowners #BarWebsite #WebDesign #CielAfrica",
+   "src": [
+    "/assets/ig/p/sundowner-cr-v1.jpg"
+   ],
+   "thumb": [
+    "/assets/ig/t/p-sundowner-cr-v1.jpg"
+   ],
+   "seq": 176
   }
  ],
  "retired": [
