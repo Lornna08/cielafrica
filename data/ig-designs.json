@@ -1,5 +1,5 @@
 {
- "v": 39,
+ "v": 40,
  "note": "Ready-made Ciel Africa designs. They appear in Ciel Admin → Instagram → Planner; edits there are saved separately and win over this file.",
  "items": [
   {
@@ -3225,6 +3225,45 @@
     "/assets/ig/t/p-volt-wow-v1.jpg"
    ],
    "seq": -11
+  },
+  {
+   "id": "b-p-cr-kalamu",
+   "kind": "post",
+   "title": "Plan it here. Launch it there.",
+   "caption": "Every big idea starts on paper. We turn it into a site your customers can book from in a tap. ✍🏾\n\n🌐 https://cielafrica.com\n✉️ hello@cielafrica.com\n📞 +254117959105\n\n#CoworkingNairobi #SmallBusinessKenya #BookingWebsite #WebDesign #CielAfrica",
+   "src": [
+    "/assets/ig/p/kalamu-cr-v1.jpg"
+   ],
+   "thumb": [
+    "/assets/ig/t/p-kalamu-cr-v1.jpg"
+   ],
+   "seq": -18
+  },
+  {
+   "id": "b-p-cr-kikombe",
+   "kind": "post",
+   "title": "Order ahead. Skip the queue.",
+   "caption": "Menu, pickup time and M-Pesa checkout on one screen. Your regulars order before they reach the counter. ☕🥐\n\n🌐 https://cielafrica.com\n✉️ hello@cielafrica.com\n📞 +254117959105\n\n#CafeNairobi #OrderAhead #RestaurantWebsite #WebDesign #CielAfrica",
+   "src": [
+    "/assets/ig/p/kikombe-cr-v1.jpg"
+   ],
+   "thumb": [
+    "/assets/ig/t/p-kikombe-cr-v1.jpg"
+   ],
+   "seq": -19
+  },
+  {
+   "id": "b-p-cr-ramani",
+   "kind": "post",
+   "title": "Adventure, booked online",
+   "caption": "Trip details, the full route and a reserve button, all in one place. Your guests book the Mara before they finish dreaming about it. 🎈\n\n🌐 https://cielafrica.com\n✉️ hello@cielafrica.com\n📞 +254117959105\n\n#SafariKenya #MaasaiMara #TravelWebsite #WebDesign #CielAfrica",
+   "src": [
+    "/assets/ig/p/ramani-cr-v1.jpg"
+   ],
+   "thumb": [
+    "/assets/ig/t/p-ramani-cr-v1.jpg"
+   ],
+   "seq": -20
   },
   {
    "id": "b-p-cr-booked",
