@@ -1,5 +1,5 @@
 {
- "v": 35,
+ "v": 36,
  "note": "Ready-made Ciel Africa designs. They appear in Ciel Admin → Instagram → Planner; edits there are saved separately and win over this file.",
  "items": [
   {
@@ -3186,6 +3186,45 @@
     "/assets/ig/t/p-zest-wow-v2.jpg"
    ],
    "seq": -8
+  },
+  {
+   "id": "b-p-wow-paws",
+   "kind": "post",
+   "title": "A website customers can’t wait to jump into",
+   "caption": "Real photos, open slots for the week and a booking button that’s always in reach. A daycare site that gets tails wagging before the first visit. 🐕\n\n🌐 https://cielafrica.com\n✉️ hello@cielafrica.com\n📞 +254117959105\n\n#DogDaycare #PetBusiness #BookingWebsite #NairobiBusiness #WebDesign #CielAfrica",
+   "src": [
+    "/assets/ig/p/paws-wow-v1.jpg"
+   ],
+   "thumb": [
+    "/assets/ig/t/p-paws-wow-v1.jpg"
+   ],
+   "seq": -13
+  },
+  {
+   "id": "b-p-wow-nyumba",
+   "kind": "post",
+   "title": "Shops that bring the product into the room",
+   "caption": "Big, honest product photos, clear prices with monthly plans, and delivery dates people can trust. A furniture store that sells the feeling of home. 🛋️\n\n🌐 https://cielafrica.com\n✉️ hello@cielafrica.com\n📞 +254117959105\n\n#FurnitureStore #HomeDecorKenya #Ecommerce #WebDesign #CielAfrica",
+   "src": [
+    "/assets/ig/p/nyumba-wow-v1.jpg"
+   ],
+   "thumb": [
+    "/assets/ig/t/p-nyumba-wow-v1.jpg"
+   ],
+   "seq": -12
+  },
+  {
+   "id": "b-p-wow-volt",
+   "kind": "post",
+   "title": "Gadgets that sound as good as they look",
+   "caption": "Specs at a glance, live stock at your branch and checkout with M-Pesa in one tap. An electronics store built to sell. 🎧\n\n🌐 https://cielafrica.com\n✉️ hello@cielafrica.com\n📞 +254117959105\n\n#ElectronicsStore #GadgetsKenya #Ecommerce #MPesa #WebDesign #CielAfrica",
+   "src": [
+    "/assets/ig/p/volt-wow-v1.jpg"
+   ],
+   "thumb": [
+    "/assets/ig/t/p-volt-wow-v1.jpg"
+   ],
+   "seq": -11
   }
  ],
  "retired": [
