@@ -1,5 +1,5 @@
 {
- "v": 46,
+ "v": 47,
  "note": "Ready-made Ciel Africa designs. They appear in Ciel Admin → Instagram → Planner; edits there are saved separately and win over this file.",
  "items": [
   {
@@ -3422,6 +3422,19 @@
    ],
    "seq": 178,
    "shareToFeed": true
+  },
+  {
+   "id": "b-p-cr-noir",
+   "kind": "post",
+   "title": "Less colour. More sales.",
+   "caption": "The pieces on the table are the pieces in the shop. 🖤🤍 A boutique website that lets your edit speak, with clean product pages and checkout in a few taps.\n\n🌐 https://cielafrica.com\n✉️ hello@cielafrica.com\n📞 +254117959105\n\n#FashionWebsite #BoutiqueKenya #OnlineStore #EcommerceDesign #CielAfrica",
+   "src": [
+    "/assets/ig/p/noir-cr-v1.jpg"
+   ],
+   "thumb": [
+    "/assets/ig/t/p-noir-cr-v1.jpg"
+   ],
+   "seq": 179
   }
  ],
  "retired": [
