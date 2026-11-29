@@ -1,5 +1,5 @@
 {
- "v": 45,
+ "v": 46,
  "note": "Ready-made Ciel Africa designs. They appear in Ciel Admin → Instagram → Planner; edits there are saved separately and win over this file.",
  "items": [
   {
@@ -3407,6 +3407,21 @@
     "/assets/ig/t/p-picha-cr-v1.jpg"
    ],
    "seq": 177
+  },
+  {
+   "id": "b-r-mezani",
+   "kind": "reel",
+   "title": "Plan it. Book it. Post it. Open it.",
+   "caption": "Plan it on paper. Book the trip. Post all week. Open the door with a code. ✍️📍✨🔑 Four businesses, four websites built for real life.\n\n🌐 https://cielafrica.com\n✉️ hello@cielafrica.com\n📞 +254117959105\n\n#WebDesign #BookingWebsite #SmallBusinessKenya #NairobiBusiness #CielAfrica",
+   "video": "/assets/ig/r/mezani-v1.mp4",
+   "src": [
+    "/assets/ig/r/mezani-v1-cover.jpg"
+   ],
+   "thumb": [
+    "/assets/ig/t/r-mezani-v1-cover.jpg"
+   ],
+   "seq": 178,
+   "shareToFeed": true
   }
  ],
  "retired": [
