@@ -1,5 +1,5 @@
 {
- "v": 54,
+ "v": 55,
  "note": "Ready-made Ciel Africa designs. They appear in Ciel Admin → Instagram → Planner; edits there are saved separately and win over this file.",
  "items": [
   {
@@ -3775,6 +3775,91 @@
    ],
    "seq": 202,
    "note": "Add to the “Contact” highlight · Link sticker: cielafrica.com/contact",
+   "sticker": true
+  },
+  {
+   "id": "b-r-wick",
+   "kind": "reel",
+   "title": "Checkout in one PIN",
+   "caption": "Found it. Want it. Paid for it, without ever leaving the page. 🕯️\n\nWith M-Pesa built into your website, customers get a prompt on their phone, enter their PIN, and the order is confirmed. No paybill numbers to copy, no screenshots to check.\n\nWant M-Pesa checkout on your site? Let's talk.\n\n🌐 https://cielafrica.com\n✉️ hello@cielafrica.com\n📞 +254117959105\n\n#MpesaPayments #Ecommerce #OnlineShopKenya #NairobiBusiness #WebDesignKenya #CielAfrica",
+   "video": "/assets/ig/r/wick-v1.mp4",
+   "src": [
+    "/assets/ig/r/wick-v1-cover.jpg"
+   ],
+   "thumb": [
+    "/assets/ig/t/r-wick-v1-cover.jpg"
+   ],
+   "seq": 203,
+   "shareToFeed": true
+  },
+  {
+   "id": "b-p-cr-checklist",
+   "kind": "post",
+   "title": "5 things every Kenyan business website needs",
+   "caption": "How many does your website have? Swipe and count. 👀\n\n1. M-Pesa at checkout\n2. A WhatsApp button that opens a chat\n3. Prices on the page\n4. Your location on a real map\n5. Loads fast on mobile data\n\nMissing one? We'll add it. Or we'll build the whole thing, properly. Request a quote at cielafrica.com/quote\n\n🌐 https://cielafrica.com\n✉️ hello@cielafrica.com\n📞 +254117959105\n\n#SmallBusinessKenya #WebsiteTips #NairobiBusiness #WebDesignKenya #MpesaPayments #CielAfrica",
+   "src": [
+    "/assets/ig/p/checklist-cr-v1-0.jpg",
+    "/assets/ig/p/checklist-cr-v1-1.jpg",
+    "/assets/ig/p/checklist-cr-v1-2.jpg",
+    "/assets/ig/p/checklist-cr-v1-3.jpg",
+    "/assets/ig/p/checklist-cr-v1-4.jpg",
+    "/assets/ig/p/checklist-cr-v1-5.jpg",
+    "/assets/ig/p/checklist-cr-v1-6.jpg"
+   ],
+   "thumb": [
+    "/assets/ig/t/p-checklist-cr-v1-0.jpg",
+    "/assets/ig/t/p-checklist-cr-v1-1.jpg",
+    "/assets/ig/t/p-checklist-cr-v1-2.jpg",
+    "/assets/ig/t/p-checklist-cr-v1-3.jpg",
+    "/assets/ig/t/p-checklist-cr-v1-4.jpg",
+    "/assets/ig/t/p-checklist-cr-v1-5.jpg",
+    "/assets/ig/t/p-checklist-cr-v1-6.jpg"
+   ],
+   "seq": 204
+  },
+  {
+   "id": "b-s-mf-1",
+   "kind": "story",
+   "title": "Story · myth vs fact, 1 of 3",
+   "caption": "",
+   "src": [
+    "/assets/ig/s/mf-1.jpg"
+   ],
+   "thumb": [
+    "/assets/ig/t/s-mf-1.jpg"
+   ],
+   "seq": 205,
+   "note": "Poll sticker: “Knew that” / “News to me”",
+   "sticker": true
+  },
+  {
+   "id": "b-s-mf-2",
+   "kind": "story",
+   "title": "Story · myth vs fact, 2 of 3",
+   "caption": "",
+   "src": [
+    "/assets/ig/s/mf-2.jpg"
+   ],
+   "thumb": [
+    "/assets/ig/t/s-mf-2.jpg"
+   ],
+   "seq": 206,
+   "note": "Poll sticker: “True” / “Never thought of it”",
+   "sticker": true
+  },
+  {
+   "id": "b-s-mf-3",
+   "kind": "story",
+   "title": "Story · myth vs fact, 3 of 3",
+   "caption": "",
+   "src": [
+    "/assets/ig/s/mf-3.jpg"
+   ],
+   "thumb": [
+    "/assets/ig/t/s-mf-3.jpg"
+   ],
+   "seq": 207,
+   "note": "Questions sticker: “What would you automate?” · Link sticker: cielafrica.com/quote",
    "sticker": true
   }
  ],
