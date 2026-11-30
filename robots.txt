@@ -2,6 +2,7 @@ User-agent: *
 Allow: /
 Disallow: /api/
 Disallow: /admin
+Disallow: /ledger
 Disallow: /admin-content
 Disallow: /domains-admin
 Disallow: /photobooks/admin

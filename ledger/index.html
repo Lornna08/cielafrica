@@ -1,0 +1,2423 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#FAFAF8">
+<title>Savings Ledger · Ciel Africa</title>
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png?v=20261108">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/img/apple-touch-icon.png?v=20261108">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}[hidden]{display:none!important}img{max-width:100%}</style>
+<style>
+/* Ciel Africa · Savings Ledger. Paper, ink and the orange bracket: the passbook layout of the original
+   ledger, restyled in the Ciel design system. Dense tables on wide screens fold into day cards on phones. */
+:root{
+  --bg:#FAFAF8; --surface:#ffffff; --surface-2:#F4F3EE; --ink:#141414; --ink-2:#50504B; --muted:#8C8C86;
+  --line:#E6E5DF; --line-strong:#D2D1C9; --accent:#FF5A1F; --accent-ink:#ffffff; --focus:#FF5A1F;
+  --hero-bg:#141414; --hero-fg:#FAFAF8; --hero-muted:#A3A39C; --hero-line:rgba(255,255,255,.1);
+  --s1:#FF5A1F; --s2:#2F5BD8; --s3:#1F9D55; --s4:#B07A00;
+  --good:#17803F; --good-bg:#E5F3EA; --good-mark:#1F9D55;
+  --warn:#B04A0C; --warn-bg:#FDEEE2; --warn-mark:#F08A4B;
+  --bad:#BF2F27; --bad-bg:#FBE8E6; --bad-mark:#D93B30;
+  --sun-bg:#EFF1F6; --sun-fg:#1B2A4A; --bubble-bg:#E6F5EB;
+  --shadow:0 1px 2px rgba(20,20,20,.04),0 10px 28px -18px rgba(20,20,20,.22);
+  --font-display:"Space Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --r:12px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0B0B0C; --surface:#141416; --surface-2:#1B1B1E; --ink:#F2F1EC; --ink-2:#BDBCB5; --muted:#8C8C86;
+  --line:#26262A; --line-strong:#36363B; --accent:#FF6B33; --accent-ink:#0B0B0C; --focus:#FF6B33;
+  --hero-bg:#1A1A1D; --hero-fg:#F2F1EC; --hero-muted:#A3A39C; --hero-line:rgba(255,255,255,.09);
+  --s1:#FF6B33; --s2:#6F8EFF; --s3:#2FB46A; --s4:#D49A1A;
+  --good:#5FD184; --good-bg:#12291B; --good-mark:#2FB45A;
+  --warn:#F3A068; --warn-bg:#33200F; --warn-mark:#EC835A;
+  --bad:#F28A86; --bad-bg:#371716; --bad-mark:#E05A57;
+  --sun-bg:#161B28; --sun-fg:#AFC0EA; --bubble-bg:#13331F;
+  --shadow:none; color-scheme:dark;
+}}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:15px;line-height:1.45;-webkit-font-smoothing:antialiased;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+h1,h2,h3{font-family:var(--font-display);margin:0;text-wrap:balance;letter-spacing:-.01em}
+h2{font-size:22px;font-weight:700}
+h3{font-size:16px;font-weight:700}
+.num{font-variant-numeric:tabular-nums}
+.mono{font-family:var(--font-mono);font-size:.92em}
+.muted{color:var(--muted)}
+.label{font-size:11.5px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px;border-radius:6px}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+
+/* Top bar */
+.topbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:var(--bg);border-bottom:1px solid var(--line)}
+@supports (backdrop-filter:blur(8px)){.topbar{background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(12px)}}
+.topbar-inner{max-width:1360px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:14px}
+.brand{display:flex;align-items:center;gap:10px;min-width:0;margin-right:auto}
+.brand-mark{width:34px;height:34px;flex:none;border-radius:10px;background:var(--ink);color:var(--bg);display:grid;place-items:center}
+.brand-name{font-family:var(--font-display);font-weight:800;font-size:16px;letter-spacing:-.01em;white-space:nowrap}
+.brand-sub{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tabs{display:none;gap:2px;background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:3px}
+.tab{border:0;background:none;padding:7px 13px;white-space:nowrap;border-radius:9px;font-weight:600;font-size:14px;color:var(--ink-2);cursor:pointer}
+.tab:hover{color:var(--ink)}
+.tab[aria-current="page"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.today-chip{display:none;align-items:center;gap:6px;font-size:13px;color:var(--ink-2);white-space:nowrap}
+.today-chip i{width:8px;height:8px;border-radius:50%;background:var(--accent);display:inline-block}
+.sync{font-size:12px;color:var(--muted);display:none;align-items:center;gap:6px;white-space:nowrap}
+.sync i{width:7px;height:7px;border-radius:50%;background:var(--muted);display:inline-block}
+.sync.live i{background:var(--good-mark)}
+@media (min-width:900px){.tabs{display:flex}}
+@media (min-width:1180px){.today-chip{display:inline-flex}}
+@media (min-width:1320px){.sync{display:inline-flex}}
+.lock-lbl{display:none}
+@media (min-width:1180px){.lock-lbl{display:inline}}
+[data-act=lock].btn{padding-inline:10px}
+@media (min-width:1120px){.brand{flex:none}}
+
+/* Buttons & inputs */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);padding:9px 14px;border-radius:11px;font-weight:600;font-size:14px;cursor:pointer;white-space:nowrap;min-height:40px;text-decoration:none}
+.btn:hover{border-color:var(--ink-2)}
+.btn.primary{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.btn.primary:hover{opacity:.9}
+.btn.danger{background:var(--bad-mark);border-color:var(--bad-mark);color:#fff}
+.btn.ghost{border-color:transparent;background:transparent}
+.btn.ghost:hover{background:var(--surface-2)}
+.btn.sm{min-height:32px;padding:5px 10px;font-size:13px;border-radius:9px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.field{display:grid;gap:5px;min-width:0}
+.field>span{font-size:13px;font-weight:600;color:var(--ink-2)}
+.field small{color:var(--muted);font-size:12px}
+.input{width:100%;min-width:0;border:1px solid var(--line-strong);background:var(--surface);border-radius:10px;padding:9px 11px;min-height:42px;font-size:15px}
+.input:focus{border-color:var(--focus);outline:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--focus) 22%,transparent)}
+textarea.input{min-height:70px;resize:vertical}
+.amount-input{position:relative}
+.amount-input .input{padding-left:52px;font-family:var(--font-display);font-size:20px;font-weight:700;font-variant-numeric:tabular-nums}
+.amount-input b{position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:13px;color:var(--muted);font-weight:700;letter-spacing:.04em}
+.seg{display:flex;gap:4px;background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:3px;flex-wrap:wrap}
+.seg label{flex:1;position:relative;min-width:56px}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg span{display:flex;align-items:center;justify-content:center;gap:7px;padding:7px 10px;border-radius:9px;font-weight:700;font-size:14px;cursor:pointer;color:var(--ink-2)}
+.seg input:checked+span{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.1)}
+.seg input:focus-visible+span{outline:2px solid var(--focus)}
+.dot{width:10px;height:10px;border-radius:3px;display:inline-block;flex:none}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip-btn{border:1px dashed var(--line-strong);background:transparent;border-radius:999px;padding:4px 10px;font-size:12.5px;font-weight:600;cursor:pointer;color:var(--ink-2)}
+.chip-btn:hover{border-style:solid;color:var(--ink)}
+.check{display:flex;gap:9px;align-items:flex-start;font-size:14px;cursor:pointer}
+.check input{margin-top:3px;width:16px;height:16px;accent-color:var(--accent)}
+
+/* Page */
+.wrap{max-width:1200px;margin:0 auto;padding-inline:16px;padding-block:16px calc(92px + env(safe-area-inset-bottom,0px))}
+@media (min-width:900px){.wrap{padding-inline:28px;padding-block:24px 56px}}
+.view{display:grid;gap:18px}
+.view-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.view-head p{margin:4px 0 0;color:var(--muted);font-size:14px;max-width:62ch}
+.view-head .actions{display:flex;gap:8px;flex-wrap:wrap}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);min-width:0}
+.card-pad{padding:18px}
+@media (min-width:700px){.card-pad{padding:20px 22px}}
+.card-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+
+/* Hero balance */
+.hero{background:var(--hero-bg);color:var(--hero-fg);border-radius:20px;padding:22px 20px;display:grid;gap:20px;border:1px solid var(--hero-line);position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 27px,var(--hero-line) 27px 28px);opacity:.35;pointer-events:none;mask-image:linear-gradient(90deg,transparent 45%,#000)}
+.hero>*{position:relative;z-index:1}
+@media (min-width:780px){.hero{grid-template-columns:1.25fr 1fr;padding:28px 32px;align-items:center}}
+.hero .label{color:var(--hero-muted)}
+.hero-amount{font-family:var(--font-display);font-size:clamp(42px,11vw,68px);font-weight:800;letter-spacing:-.03em;line-height:1;margin-top:8px;font-variant-numeric:tabular-nums}
+.hero-amount .cur{font-size:.36em;font-weight:700;color:var(--hero-muted);margin-right:.35em;letter-spacing:.06em;vertical-align:.55em}
+.hero-sub{margin-top:10px;color:var(--hero-muted);font-size:14px}
+.hero-sub b{color:var(--hero-fg);font-weight:600}
+.split{margin-top:18px}
+.split-bar{display:flex;height:10px;border-radius:6px;overflow:hidden;gap:2px;background:var(--hero-line)}
+.split-bar i{display:block;height:100%}
+.split-legend{display:flex;justify-content:space-between;gap:10px;margin-top:8px;font-size:13px;color:var(--hero-muted);flex-wrap:wrap}
+.split-legend b{color:var(--hero-fg)}
+.facts{display:grid;gap:0;border-top:1px solid var(--hero-line)}
+@media (min-width:780px){.facts{border-top:0;border-left:1px solid var(--hero-line);padding-left:28px}}
+.fact{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:11px 0;border-bottom:1px solid var(--hero-line)}
+.fact:last-child{border-bottom:0}
+.fact span{color:var(--hero-muted);font-size:14px}
+.fact b{font-family:var(--font-display);font-size:18px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.fact b.warn{color:#ffb07c}.fact b.good{color:#7ee2a0}
+
+/* Member ledgers */
+.members{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))}
+.member{padding:18px;display:grid;gap:14px}
+@media (min-width:700px){.member{padding:20px 22px}}
+.member-top{display:flex;align-items:center;gap:10px}
+.mbadge{display:inline-grid;place-items:center;min-width:34px;height:34px;padding:0 6px;border-radius:10px;color:#fff;font:700 13px/1 var(--font-display);letter-spacing:.05em;flex:none}
+.mbadge.sm{min-width:26px;height:22px;border-radius:7px;font-size:11px;padding:0 5px}
+.member-total{font-family:var(--font-display);font-size:34px;font-weight:800;letter-spacing:-.02em;line-height:1.05;font-variant-numeric:tabular-nums}
+.member-total small{font-size:14px;font-weight:700;color:var(--muted);margin-right:6px;letter-spacing:.04em}
+.pill{display:inline-flex;align-items:center;gap:5px;padding:4px 10px 4px 8px;border-radius:999px;font-size:12.5px;font-weight:700;white-space:nowrap;margin-left:auto}
+.pill svg{width:12px;height:12px}
+.pill.ahead,.pill.ok{background:var(--good-bg);color:var(--good)}
+.pill.on-track{background:var(--good-bg);color:var(--good)}
+.pill.behind,.pill.warn{background:var(--warn-bg);color:var(--warn)}
+.pill.bad{background:var(--bad-bg);color:var(--bad)}
+.pill.neutral{background:var(--surface-2);color:var(--ink-2);border:1px solid var(--line)}
+.pill.inline{margin-left:0}
+.ledger-lines{display:grid;border-top:1px solid var(--line)}
+.ledger-lines div{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.ledger-lines div:last-child{border-bottom:0}
+.ledger-lines span{color:var(--ink-2)}
+.ledger-lines b{font-variant-numeric:tabular-nums;font-weight:700}
+.pos{color:var(--good)}.neg{color:var(--bad)}.warn-t{color:var(--warn)}
+.covered-line{font-size:13.5px;color:var(--ink-2)}
+.covered-line b{color:var(--ink)}
+.cov{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.cov .h{font-size:10.5px;color:var(--muted);text-align:center;font-weight:600}
+.cov .c{height:16px;border-radius:4px;background:var(--surface-2);border:1px solid var(--line)}
+.cov .c.none{background:transparent;border-color:transparent}
+.cov .c.full{background:var(--good-mark);border-color:var(--good-mark)}
+.cov .c.part{background:repeating-linear-gradient(135deg,var(--warn-mark) 0 3px,transparent 3px 6px);border-color:var(--warn-mark)}
+.cov .c.due{background:var(--bad-bg);border-color:var(--bad-mark)}
+.cov .c.pre{background:color-mix(in srgb,var(--good-mark) 35%,transparent);border-color:var(--good-mark)}
+.cov .c.today{box-shadow:0 0 0 2px var(--surface),0 0 0 3.5px var(--accent)}
+.cov-legend{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:var(--muted)}
+.cov-legend span{display:inline-flex;align-items:center;gap:5px}
+.cov-legend i{width:11px;height:11px;border-radius:3px;display:inline-block;border:1px solid var(--line)}
+
+.grid-2{display:grid;gap:14px}
+@media (min-width:900px){.grid-2{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}}
+.stack{display:grid;gap:12px}
+.row2{display:grid;gap:12px;grid-template-columns:1fr 1fr}
+@media (max-width:420px){.row2{grid-template-columns:1fr}}
+.preview{font-size:13.5px;color:var(--ink-2);background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:9px 11px;min-height:40px}
+.preview b{color:var(--ink)}
+
+/* Lists */
+.list{display:grid}
+.lrow{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:11px 4px;border-bottom:1px solid var(--line);cursor:pointer;background:none;border-left:0;border-right:0;border-top:0;text-align:left;width:100%}
+.lrow:last-child{border-bottom:0}
+.lrow:hover{background:var(--surface-2)}
+.lrow .t1{font-weight:600;font-size:14.5px}
+.lrow .t2{font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lrow .amt{font-family:var(--font-display);font-weight:700;font-size:16px;font-variant-numeric:tabular-nums;text-align:right}
+.lrow .amt small{display:block;font-family:var(--font-body);font-size:12px;font-weight:500;color:var(--muted)}
+
+/* Tables */
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--surface);box-shadow:var(--shadow)}
+table.tbl{border-collapse:separate;border-spacing:0;width:100%;font-size:13.5px;font-variant-numeric:tabular-nums}
+.tbl th{font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600;text-align:right;padding:10px 12px;background:var(--surface-2);border-bottom:1px solid var(--line);white-space:nowrap}
+.tbl th.l,.tbl td.l{text-align:left}
+.tbl th.grp{text-align:center;color:var(--ink);font-family:var(--font-display);font-size:12.5px;letter-spacing:.05em}
+.tbl td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+.tbl tbody tr:last-child td{border-bottom:0}
+.tbl td.sep,.tbl th.sep{border-left:1px solid var(--line)}
+.tbl tr.week td{background:var(--surface-2);font-size:12px;color:var(--ink-2);font-weight:600;text-align:left;padding:7px 12px}
+.tbl tr.sun td{background:var(--sun-bg)}
+.tbl tr.today td{background:color-mix(in srgb,var(--accent) 9%,var(--surface))}
+.tbl tr.today td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
+.tbl tr.future td{color:var(--muted)}
+.tbl tr.click{cursor:pointer}
+.tbl tr.click:hover td{background:var(--surface-2)}
+.tbl tfoot td{font-weight:700;background:var(--surface-2);border-top:1px solid var(--line-strong);border-bottom:0}
+.tbl td.wrapcell{white-space:normal;min-width:180px;max-width:300px}
+.sun-tag{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--sun-fg);background:color-mix(in srgb,var(--sun-fg) 14%,transparent);padding:2px 6px;border-radius:5px;margin-left:6px;vertical-align:1px}
+.today-tag{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent-ink);background:var(--accent);padding:2px 6px;border-radius:5px;margin-left:6px;vertical-align:1px}
+.st{display:inline-flex;align-items:center;gap:4px;font-weight:600;font-size:12.5px}
+.st.ok{color:var(--good)}.st.due{color:var(--bad)}.st.part{color:var(--warn)}.st.up{color:var(--muted);font-weight:500}.st.pre{color:var(--good)}
+.dep{display:inline-block;font-weight:700;color:var(--ink)}
+
+/* Day cards (phone calendar) */
+.days{display:grid;gap:8px}
+.wk{font-size:12px;font-weight:700;color:var(--ink-2);letter-spacing:.04em;padding:10px 2px 2px;display:flex;justify-content:space-between}
+.day{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;padding:12px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+.day.sun{background:var(--sun-bg);border-color:color-mix(in srgb,var(--sun-fg) 30%,var(--line))}
+.day.today{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.day.future{opacity:.8}
+.day-date{text-align:center;line-height:1.1}
+.day-date b{display:block;font-family:var(--font-display);font-size:24px;font-weight:800}
+.day-date span{font-size:12px;color:var(--muted);display:block}
+.day-date em{font-style:normal;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);display:block;margin-top:3px}
+.day.sun .day-date em{color:var(--sun-fg)}
+.day-rows{display:grid;gap:7px;min-width:0}
+.day-row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;font-size:13px}
+.day-row .nums{color:var(--ink-2);min-width:0}
+.day-row .nums b{color:var(--ink);font-weight:600}
+
+/* Toolbar / filters */
+.toolbar{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr));align-items:end}
+@media (min-width:760px){.toolbar{grid-template-columns:auto repeat(4,minmax(0,1fr)) auto auto}}
+.toolbar .seg{grid-column:1/-1}
+@media (min-width:760px){.toolbar .seg{grid-column:auto}}
+.toolbar .field>span{font-size:12px}
+.toolbar .input{min-height:38px;padding:7px 9px;font-size:14px}
+.month-sums{display:flex;gap:10px;overflow-x:auto;padding-bottom:2px}
+.msum{flex:none;padding:12px 14px;border-radius:12px;background:var(--surface);border:1px solid var(--line);min-width:220px}
+.msum b{font-family:var(--font-display);font-size:18px;display:block;margin:2px 0 4px;font-variant-numeric:tabular-nums}
+.msum div{display:flex;gap:10px;font-size:12.5px;color:var(--ink-2);flex-wrap:wrap}
+.only-wide{display:none}
+@media (min-width:860px){.only-wide{display:block}.only-narrow{display:none}}
+
+/* KPI tiles & chart */
+.kpis{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (min-width:900px){.kpis{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.kpi{padding:14px 16px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+.kpi b{display:block;font-family:var(--font-display);font-size:22px;font-weight:800;margin-top:4px;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.kpi small{font-size:12px;color:var(--muted)}
+.chart-box{position:relative}
+.chart-box svg{display:block;width:100%;height:auto;overflow:visible}
+.chart-box text{font-family:var(--font-body);font-size:11px;fill:var(--muted)}
+.chart-box .grid line{stroke:var(--line)}
+.chart-box .axis{stroke:var(--line-strong)}
+.tip{position:absolute;pointer-events:none;background:var(--surface);border:1px solid var(--line-strong);border-radius:10px;padding:8px 10px;font-size:12.5px;box-shadow:0 8px 24px rgba(0,0,0,.14);min-width:170px;z-index:5}
+.tip .tr{display:flex;justify-content:space-between;gap:14px;font-variant-numeric:tabular-nums}
+.tip .tr span{display:inline-flex;align-items:center;gap:6px;color:var(--ink-2)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--ink-2)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:16px;height:3px;border-radius:2px;display:inline-block}
+.legend i.dash{background:repeating-linear-gradient(90deg,currentColor 0 4px,transparent 4px 7px)!important;height:2px}
+
+/* Settings */
+.settings{display:grid;gap:14px}
+@media (min-width:980px){.settings{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.rule-opts{display:grid;gap:8px}
+.rule-opt{display:flex;gap:10px;align-items:flex-start;padding:11px 12px;border:1px solid var(--line);border-radius:12px;cursor:pointer}
+.rule-opt:has(input:checked){border-color:var(--accent);background:color-mix(in srgb,var(--accent) 6%,var(--surface))}
+.rule-opt input{margin-top:3px;accent-color:var(--accent)}
+.rule-opt b{display:block;font-size:14.5px}
+.rule-opt small{color:var(--muted);font-size:12.5px}
+.member-edit{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;padding:10px 0;border-bottom:1px dashed var(--line)}
+.member-edit .field{flex:1 1 130px}
+.member-edit .mbadge{margin-bottom:4px}
+.sticky-save{position:sticky;bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:5;display:flex;gap:8px;justify-content:flex-end;padding:10px;border-radius:14px;background:var(--surface);border:1px solid var(--line-strong);box-shadow:0 8px 24px rgba(0,0,0,.12)}
+@media (min-width:900px){.sticky-save{bottom:16px}}
+
+/* Bottom nav (phones) */
+.bottomnav{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--surface);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(6,1fr);padding:6px 2px calc(6px + env(safe-area-inset-bottom,0px))}
+.bottomnav button{border:0;background:none;display:grid;justify-items:center;gap:3px;font-size:11px;font-weight:600;color:var(--muted);padding:4px 0;cursor:pointer}
+.bottomnav svg{width:22px;height:22px}
+.bottomnav button[aria-current="page"]{color:var(--ink)}
+.bottomnav button[aria-current="page"] svg{color:var(--accent)}
+@media (min-width:900px){.bottomnav{display:none}}
+
+/* Share summary */
+.share-grid{display:grid;gap:14px;align-items:start}
+@media (min-width:980px){.share-grid{grid-template-columns:minmax(0,380px) minmax(0,1fr)}}
+.share-actions{display:grid;gap:8px;grid-template-columns:1fr 1fr}
+.share-actions .btn.primary{grid-column:1/-1;min-height:46px;font-size:15px}
+.share-menu{display:grid;gap:8px;grid-template-columns:1fr 1fr;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--surface-2)}
+.share-menu .label{grid-column:1/-1}
+.share-menu .btn{justify-content:flex-start}
+.share-menu .btn svg{width:18px;height:18px;flex:none}
+.share-figs{display:grid;border:1px solid var(--line);border-radius:12px;padding:4px 12px;background:var(--surface-2)}
+.share-figs div{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px dashed var(--line);font-size:13.5px}
+.share-figs div:last-child{border-bottom:0}
+.share-figs span{color:var(--ink-2)}
+.share-figs b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.phone{background:var(--surface-2);border:1px solid var(--line);border-radius:18px;padding:14px}
+.bubble{position:relative;margin:0 0 0 auto;max-width:520px;background:var(--bubble-bg);color:var(--ink);border-radius:14px 4px 14px 14px;padding:14px 16px 22px;font-family:var(--font-body);font-size:14px;line-height:1.55;white-space:pre-wrap;word-break:break-word;box-shadow:0 1px 1px rgba(0,0,0,.08);font-variant-numeric:tabular-nums}
+.bubble small{position:absolute;right:12px;bottom:5px;font-size:11px;color:var(--muted)}
+.bubble-wrap{max-height:72vh;overflow:auto;padding:2px}
+.share-meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin-top:10px}
+
+/* Modal */
+.overlay{position:fixed;inset:0;z-index:50;background:rgba(8,11,18,.5);display:flex;align-items:flex-end;justify-content:center;padding:0}
+@media (min-width:700px){.overlay{align-items:center;padding:24px}}
+.sheet{background:var(--surface);width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:20px 20px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom,0px));box-shadow:0 20px 60px rgba(0,0,0,.3)}
+@media (min-width:700px){.sheet{border-radius:20px;padding:22px 24px}}
+.sheet-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.sheet-foot{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:18px}
+.x{border:0;background:var(--surface-2);width:34px;height:34px;border-radius:10px;cursor:pointer;font-size:18px;line-height:1;color:var(--ink-2)}
+.err{color:var(--bad);font-size:13px;font-weight:600}
+.detail-amt{font-family:var(--font-display);font-size:36px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.stats3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0}
+.stats3 div{background:var(--surface-2);border-radius:12px;padding:10px 12px;border:1px solid var(--line)}
+.stats3 b{display:block;font-family:var(--font-display);font-size:18px;font-variant-numeric:tabular-nums}
+.stats3 small{font-size:11.5px;color:var(--muted);font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+.kv{display:grid;grid-template-columns:120px minmax(0,1fr);gap:8px 12px;font-size:14px;margin:0}
+.kv dt{color:var(--muted)}
+.kv dd{margin:0;word-break:break-word}
+.alloc-days{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.alloc-days span{font-size:12px;padding:3px 7px;border-radius:7px;background:var(--good-bg);color:var(--good);font-weight:600;font-variant-numeric:tabular-nums}
+.alloc-days span.pre{background:transparent;border:1px solid var(--good-mark)}
+.linkbtn{border:0;background:none;color:var(--accent);font-weight:600;cursor:pointer;padding:0;font-size:13px}
+
+/* Toast */
+.toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translateX(-50%) translateY(20px);opacity:0;z-index:60;background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:12px;font-weight:600;font-size:14px;box-shadow:0 10px 30px rgba(0,0,0,.25);transition:opacity .2s,transform .2s;max-width:calc(100% - 32px);display:flex;gap:10px;align-items:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@media (min-width:900px){.toast{bottom:28px}}
+.banner{padding:10px 14px;border-radius:12px;background:var(--warn-bg);color:var(--warn);font-size:13.5px;font-weight:600}
+.empty{padding:28px 18px;text-align:center;color:var(--muted)}
+.empty b{display:block;color:var(--ink);font-size:16px;margin-bottom:4px}
+.loading{padding:60px 16px;text-align:center;color:var(--muted)}
+body.readonly [data-write]{display:none!important}
+
+@media print{
+  .topbar,.bottomnav,.toast,.overlay,[data-noprint],.view:not(#v-reports){display:none!important}
+  #v-reports{display:grid!important}
+  body{background:#fff;color:#000}
+  .wrap{padding:0}
+  .card,.tbl-wrap,.kpi{box-shadow:none;border-color:#ccc}
+  .print-head{display:block!important}
+}
+.print-head{display:none}
+/* PIN lock */
+html:not(.unlocked) .topbar, html:not(.unlocked) #main, html:not(.unlocked) .bottomnav, html:not(.unlocked) #modalRoot{display:none}
+html.unlocked .lock{display:none}
+.lock{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:24px 16px;background:var(--bg);overflow:auto}
+.lock::before{content:"";position:fixed;inset:0;background:radial-gradient(60% 50% at 50% 0%,color-mix(in srgb,var(--accent) 14%,transparent),transparent 70%);pointer-events:none}
+.lock-card{position:relative;width:100%;max-width:360px;background:var(--surface);border:1px solid var(--line);border-radius:24px;box-shadow:0 24px 60px rgba(17,24,39,.14);padding:28px 24px 22px;display:grid;gap:18px;justify-items:center;text-align:center}
+.lock-mark{width:52px;height:52px;border-radius:15px;background:var(--hero-bg);color:var(--hero-fg);display:grid;place-items:center}
+.lock-title{font-family:var(--font-display);font-size:22px;font-weight:800;letter-spacing:-.01em}
+.lock-sub{color:var(--muted);font-size:14px;margin-top:2px}
+.pin-dots{display:flex;gap:14px;height:18px;align-items:center}
+.pin-dots i{width:14px;height:14px;border-radius:50%;border:2px solid var(--line-strong);transition:background .12s,border-color .12s,transform .12s}
+.pin-dots i.on{background:var(--ink);border-color:var(--ink);transform:scale(1.08)}
+.pin-dots.bad i{border-color:var(--bad-mark)}
+.pin-dots.bad i.on{background:var(--bad-mark)}
+.pin-dots.ok i{background:var(--good-mark);border-color:var(--good-mark)}
+.shake{animation:shake .38s}
+@keyframes shake{20%{transform:translateX(-9px)}40%{transform:translateX(8px)}60%{transform:translateX(-6px)}80%{transform:translateX(4px)}}
+.pin-msg{min-height:20px;font-size:13.5px;font-weight:600;color:var(--bad)}
+.keypad{display:grid;grid-template-columns:repeat(3,72px);gap:12px}
+.key{width:72px;height:60px;border-radius:16px;border:1px solid var(--line);background:var(--surface-2);font-family:var(--font-display);font-size:24px;font-weight:700;color:var(--ink);cursor:pointer;display:grid;place-items:center;transition:background .1s,transform .06s}
+.key:hover{background:color-mix(in srgb,var(--ink) 6%,var(--surface-2))}
+.key:active{transform:scale(.95)}
+.key[disabled]{opacity:.4;cursor:not-allowed}
+.key.ghost{background:transparent;border-color:transparent;font-size:14px;font-family:var(--font-body);font-weight:600;color:var(--ink-2)}
+.lock-foot{font-size:12px;color:var(--muted)}
+@media (max-height:640px){.lock-card{gap:12px;padding:20px}.key{height:50px}}
+/* ---------- Ciel Africa styling ---------- */
+body{font-size:15px;letter-spacing:-.003em}
+h1,h2,h3{letter-spacing:-.02em}
+h2{font-size:26px;font-weight:700}
+.view-head h2{display:flex;align-items:baseline;gap:.45em}
+.view-head h2::before{content:"<";color:var(--accent);font-weight:700}
+.label{letter-spacing:.1em;font-size:11px}
+.topbar{border-bottom:1px solid var(--line)}
+.topbar-inner{padding:12px 16px}
+@media (min-width:900px){.topbar-inner{padding:12px 28px}}
+.brand{gap:14px}
+.brand-logo{height:30px;width:auto;flex:none;display:block}
+.brand-div{width:1px;height:28px;background:var(--line-strong);flex:none}
+.brand-name{font-size:15.5px;font-weight:700;letter-spacing:-.01em}
+.brand-sub{font-size:11.5px;letter-spacing:.02em}
+@media (max-width:520px){.brand-logo{height:24px}.brand-div{height:24px}.brand-sub{display:none}}
+.tabs{background:transparent;border:0;padding:0;gap:4px}
+.tab{border-radius:0;padding:8px 10px;color:var(--ink-2);border-bottom:2px solid transparent}
+.tab[aria-current="page"]{background:none;box-shadow:none;color:var(--ink);border-bottom-color:var(--accent)}
+.btn{border-radius:6px;font-weight:600}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.primary:hover{opacity:1;filter:brightness(.94)}
+.btn:hover{border-color:var(--ink)}
+.input{border-radius:6px}
+.seg{border-radius:8px}.seg span{border-radius:6px}
+.card{border-radius:var(--r)}
+.hero{border-radius:14px;padding:26px 22px}
+@media (min-width:780px){.hero{padding:34px 36px}}
+.hero::after{opacity:.22}
+.hero::before{content:"<";position:absolute;right:-.06em;bottom:-.32em;font:700 clamp(220px,30vw,380px)/1 var(--font-display);color:var(--accent);opacity:.07;pointer-events:none;z-index:0}
+.hero .label{color:var(--accent)}
+.hero-amount{font-weight:700;letter-spacing:-.045em}
+.split-bar{border-radius:2px;height:8px}
+.fact b{font-weight:600}
+.member-total{font-weight:700;letter-spacing:-.035em}
+.mbadge{border-radius:6px;font-weight:700}
+.mbadge.sm{border-radius:5px}
+.pill{border-radius:4px}
+.kpi{border-radius:10px}
+.kpi b{font-weight:700}
+.tbl-wrap{border-radius:10px}
+.tbl th{letter-spacing:.08em;font-size:10.5px}
+.day{border-radius:10px}
+.msum{border-radius:10px}
+.rule-opt{border-radius:8px}
+.sheet{border-radius:16px 16px 0 0}
+@media (min-width:700px){.sheet{border-radius:14px}}
+.x{border-radius:6px}
+.toast{border-radius:8px}
+.chip-btn{border-radius:4px}
+.linkbtn{color:var(--ink);border-bottom:2px solid var(--accent);padding-bottom:1px;border-radius:0}
+.bottomnav button[aria-current="page"] svg{color:var(--accent)}
+.sticky-save{border-radius:10px}
+.phone{border-radius:12px}
+.cov .c{border-radius:3px}
+.today-chip i{border-radius:2px}
+.role-chip{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--ink-2);border:1px solid var(--line-strong);border-radius:4px;padding:4px 8px;white-space:nowrap}
+.settings>.card{align-content:start}
+.pin-row{display:grid;gap:12px;grid-template-columns:1fr 1fr}
+@media (max-width:420px){.pin-row{grid-template-columns:1fr}}
+.pin-input{font-family:var(--font-mono);letter-spacing:.5em;font-size:18px}
+.foot{max-width:1200px;margin:0 auto;padding:6px 16px 28px;font-size:12px;color:var(--muted);display:flex;gap:8px;align-items:center}
+@media (min-width:900px){.foot{padding-inline:28px}}
+.foot img{height:14px;width:auto;opacity:.7}
+@media (max-width:899px){.foot{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}.wrap{padding-bottom:16px}}
+/* lock screen */
+.lock{background:var(--bg)}
+.lock::before{background:radial-gradient(55% 45% at 50% 0%,color-mix(in srgb,var(--accent) 10%,transparent),transparent 70%)}
+.lock-card{border-radius:16px;box-shadow:0 30px 70px -30px rgba(20,20,20,.35)}
+.lock-logo{height:34px;width:auto;display:block;margin:2px auto 0}
+.lock-title{font-weight:700;display:flex;gap:.4em;justify-content:center;align-items:baseline}
+.lock-title::before{content:"<";color:var(--accent)}
+.key{border-radius:10px;font-weight:600}
+.pin-dots i.on{background:var(--accent);border-color:var(--accent)}
+@media print{.foot{display:none}}
+</style>
+</head>
+<body>
+<div class="lock" id="lock" role="dialog" aria-modal="true" aria-labelledby="lockTitle">
+  <div class="lock-card" id="lockCard">
+    <picture><source srcset="/ledger/logo-paper.png" media="(prefers-color-scheme: dark)"><img class="lock-logo" src="/ledger/logo-ink.png" alt="Ciel Africa"></picture>
+    <div>
+      <div class="lock-title" id="lockTitle">Savings Ledger</div>
+      <div class="lock-sub">Enter your 4-digit PIN to open</div>
+    </div>
+    <div class="pin-dots" id="pinDots" aria-live="polite" aria-label="0 of 4 digits entered"><i></i><i></i><i></i><i></i></div>
+    <div class="pin-msg" id="pinMsg" role="alert"></div>
+    <div class="keypad" id="keypad">
+      <button type="button" class="key" data-k="1">1</button><button type="button" class="key" data-k="2">2</button><button type="button" class="key" data-k="3">3</button>
+      <button type="button" class="key" data-k="4">4</button><button type="button" class="key" data-k="5">5</button><button type="button" class="key" data-k="6">6</button>
+      <button type="button" class="key" data-k="7">7</button><button type="button" class="key" data-k="8">8</button><button type="button" class="key" data-k="9">9</button>
+      <button type="button" class="key ghost" data-k="clear">Clear</button><button type="button" class="key" data-k="0">0</button>
+      <button type="button" class="key ghost" data-k="back" aria-label="Delete last digit"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 5H9l-6 7 6 7h12a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1z"/><path d="m16 10-4 4M12 10l4 4"/></svg></button>
+    </div>
+    <div class="lock-foot">You can also type the PIN on your keyboard</div>
+  </div>
+</div>
+<script>
+(function () {
+  /* PIN gate. The PIN is checked by the server, which hands back a session that lasts until the tab is closed (or 12 hours). */
+  var KEY = 'ledger-session', API = '/api/ledger';
+  var root = document.documentElement, entered = '', busy = false, lockedUntil = 0, timer = null;
+  function $(id) { return document.getElementById(id); }
+  function session() { try { return JSON.parse(sessionStorage.getItem(KEY) || 'null'); } catch (e) { return null; } }
+  if (session()) root.classList.add('unlocked');
+  function paint(state) {
+    var dots = $('pinDots'); if (!dots) return;
+    dots.className = 'pin-dots' + (state ? ' ' + state : '');
+    Array.prototype.forEach.call(dots.children, function (d, i) { d.className = i < entered.length || state === 'bad' ? 'on' : ''; });
+    dots.setAttribute('aria-label', entered.length + ' of 4 digits entered');
+  }
+  function setKeys(disabled) { Array.prototype.forEach.call(document.querySelectorAll('#keypad .key'), function (k) { k.disabled = disabled; }); }
+  function cooldown(sec) {
+    lockedUntil = Date.now() + sec * 1000;
+    clearInterval(timer); setKeys(true);
+    function tick() {
+      var left = Math.ceil((lockedUntil - Date.now()) / 1000);
+      if (left <= 0) { clearInterval(timer); setKeys(false); $('pinMsg').textContent = ''; return; }
+      $('pinMsg').textContent = 'Too many attempts. Try again in ' + (left > 90 ? Math.ceil(left / 60) + ' min' : left + 's') + '.';
+    }
+    tick(); timer = setInterval(tick, 250);
+  }
+  function wrong(wait) {
+    paint('bad');
+    var card = $('lockCard'); card.classList.remove('shake'); void card.offsetWidth; card.classList.add('shake');
+    setTimeout(function () { entered = ''; paint(); }, 450);
+    if (wait) cooldown(wait); else $('pinMsg').textContent = 'Incorrect PIN. Try again.';
+  }
+  function check() {
+    busy = true;
+    fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ op: 'login', pin: entered }) })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { status: r.status, j: j }; }); })
+      .then(function (x) {
+        busy = false;
+        if (x.status === 200 && x.j.token) {
+          paint('ok'); $('pinMsg').textContent = '';
+          try { sessionStorage.setItem(KEY, JSON.stringify({ token: x.j.token, role: x.j.role })); } catch (e) {}
+          setTimeout(function () { root.classList.add('unlocked'); entered = ''; paint(); window.scrollTo(0, 0); window.dispatchEvent(new Event('ledger:unlocked')); }, 180);
+          return;
+        }
+        if (x.status === 401 || x.status === 429) return wrong(x.j.wait || 0);
+        entered = ''; paint(); $('pinMsg').textContent = x.j.error || 'The ledger could not be reached. Try again.';
+      })
+      .catch(function () { busy = false; entered = ''; paint(); $('pinMsg').textContent = 'No connection. Check your internet and try again.'; });
+  }
+  function press(k) {
+    if (root.classList.contains('unlocked') || busy || Date.now() < lockedUntil) return;
+    if (k === 'back') entered = entered.slice(0, -1);
+    else if (k === 'clear') entered = '';
+    else if (/^[0-9]$/.test(k) && entered.length < 4) entered += k;
+    if (entered.length && /^(Incorrect|No connection)/.test($('pinMsg').textContent)) $('pinMsg').textContent = '';
+    paint();
+    if (entered.length === 4) setTimeout(check, 120);
+  }
+  document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('#keypad [data-k]'); if (b) press(b.getAttribute('data-k')); });
+  document.addEventListener('keydown', function (e) {
+    if (root.classList.contains('unlocked')) return;
+    if (/^[0-9]$/.test(e.key)) { press(e.key); e.preventDefault(); }
+    else if (e.key === 'Backspace') { press('back'); e.preventDefault(); }
+    else if (e.key === 'Escape') press('clear');
+  }, true);
+  window.ledgerSession = session;
+  window.ledgerLock = function (msg) {
+    try { sessionStorage.removeItem(KEY); } catch (e) {}
+    entered = ''; paint(); $('pinMsg').textContent = msg || '';
+    var m = document.getElementById('modalRoot'); if (m) m.innerHTML = '';
+    root.classList.remove('unlocked');
+    window.dispatchEvent(new Event('ledger:locked'));
+  };
+})();
+</script>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <picture><source srcset="/ledger/logo-paper.png" media="(prefers-color-scheme: dark)"><img class="brand-logo" src="/ledger/logo-ink.png" alt="Ciel Africa"></picture>
+      <span class="brand-div" aria-hidden="true"></span>
+      <div style="min-width:0">
+        <div class="brand-name">Savings Ledger</div>
+        <div class="brand-sub" id="brandSub">Joint savings account</div>
+      </div>
+    </div>
+    <nav class="tabs" aria-label="Sections">
+      <button class="tab" data-view="home">Dashboard</button>
+      <button class="tab" data-view="calendar">Calendar</button>
+      <button class="tab" data-view="tx">Transactions</button>
+      <button class="tab" data-view="reports">Reports</button>
+      <button class="tab" data-view="share">Share</button>
+      <button class="tab" data-view="settings">Settings</button>
+    </nav>
+    <span class="today-chip" id="todayChip"><i></i><span></span></span>
+    <span class="sync" id="syncChip"><i></i><span>Loading</span></span>
+    <span class="role-chip" id="roleChip" hidden>View only</span>
+    <button class="btn ghost" type="button" data-act="lock" aria-label="Lock ledger" title="Lock ledger">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span class="lock-lbl">Lock</span>
+    </button>
+    <button class="btn primary" data-act="quick" data-write>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Deposit
+    </button>
+  </div>
+</header>
+
+
+<main class="wrap" id="main">
+  <div class="loading" id="loading">Opening the ledger…</div>
+
+  <!-- DASHBOARD -->
+  <section class="view" id="v-home" hidden>
+    <div id="banner"></div>
+    <div class="hero" id="hero"></div>
+    <div class="members" id="memberCards"></div>
+    <div class="grid-2">
+      <div class="card card-pad" data-write>
+        <div class="card-head"><h3>Record a deposit</h3><span class="muted" style="font-size:13px">Updates everything instantly</span></div>
+        <div id="quickHost"></div>
+      </div>
+      <div class="card card-pad">
+        <div class="card-head"><h3>Recent deposits</h3><span style="display:flex;gap:14px;flex-wrap:wrap"><button class="linkbtn" data-view-link="share">Share summary</button><button class="linkbtn" data-view-link="tx">All transactions →</button></span></div>
+        <div id="recent"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CALENDAR -->
+  <section class="view" id="v-calendar" hidden>
+    <div class="view-head">
+      <div>
+        <h2>Daily deposit calendar</h2>
+        <p id="calIntro">What each member owes each day, what they deposited, and how deposits were spread across the days.</p>
+      </div>
+      <div class="actions">
+        <button class="btn sm" id="jumpToday">Jump to today</button>
+        <button class="btn sm" data-act="allocate" data-write>Allocate payment</button>
+      </div>
+    </div>
+    <div class="card card-pad" style="display:grid;gap:12px">
+      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between">
+        <div class="seg" id="calMember" role="radiogroup" aria-label="Member" style="flex:0 1 auto"></div>
+        <label class="check" style="font-size:13.5px"><input type="checkbox" id="calUpcoming" checked> Show the next 14 days</label>
+      </div>
+      <div class="cov-legend">
+        <span><i style="background:var(--good-mark);border-color:var(--good-mark)"></i>Covered</span>
+        <span><i style="background:repeating-linear-gradient(135deg,var(--warn-mark) 0 3px,transparent 3px 6px);border-color:var(--warn-mark)"></i>Partly covered</span>
+        <span><i style="background:var(--bad-bg);border-color:var(--bad-mark)"></i>Outstanding</span>
+        <span><i style="background:color-mix(in srgb,var(--good-mark) 35%,transparent);border-color:var(--good-mark)"></i>Prepaid</span>
+        <span><i style="background:var(--sun-bg);border-color:var(--sun-fg)"></i>Sunday</span>
+      </div>
+    </div>
+    <div id="calBody"></div>
+  </section>
+
+  <!-- TRANSACTIONS -->
+  <section class="view" id="v-tx" hidden>
+    <div class="view-head">
+      <div>
+        <h2>Transactions</h2>
+        <p>Every deposit into the account. Open one to see which days it paid for, edit it, or move it to different days.</p>
+      </div>
+      <div class="actions" data-write>
+        <button class="btn" data-act="allocate">Allocate payment</button>
+        <button class="btn primary" data-act="add">+ Add transaction</button>
+      </div>
+    </div>
+    <div class="month-sums" id="monthSums"></div>
+    <div class="card card-pad">
+      <div class="toolbar">
+        <div class="seg" id="fMember" role="radiogroup" aria-label="Member"></div>
+        <label class="field"><span>From</span><input class="input" type="date" id="fFrom"></label>
+        <label class="field"><span>To</span><input class="input" type="date" id="fTo"></label>
+        <label class="field"><span>Min amount</span><input class="input" type="number" inputmode="decimal" min="0" id="fMin" placeholder="0"></label>
+        <label class="field"><span>Max amount</span><input class="input" type="number" inputmode="decimal" min="0" id="fMax" placeholder="Any"></label>
+        <label class="field"><span>Status</span>
+          <select class="input" id="fStatus"><option value="">All</option><option value="allocated">Allocated</option><option value="unallocated">Unallocated</option></select></label>
+        <label class="field"><span>Sort</span>
+          <select class="input" id="fSort"><option value="desc">Newest first</option><option value="asc">Oldest first</option></select></label>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;gap:10px;flex-wrap:wrap">
+        <span class="muted" id="fCount" style="font-size:13px"></span>
+        <button class="linkbtn" id="fClear">Clear filters</button>
+      </div>
+    </div>
+    <div id="txBody"></div>
+  </section>
+
+  <!-- REPORTS -->
+  <section class="view" id="v-reports" hidden>
+    <div class="print-head" id="printHead"></div>
+    <div class="view-head">
+      <div>
+        <h2>Reports</h2>
+        <p>The bank balance is the sum of deposits. The schedule is what each member should have paid by today. The two are tracked separately.</p>
+      </div>
+    </div>
+    <div class="kpis" id="kpis"></div>
+    <div class="card card-pad">
+      <div class="card-head">
+        <h3>Deposit history</h3>
+        <label class="check" style="font-size:13.5px" data-noprint><input type="checkbox" id="showExpected" checked> Show schedule</label>
+      </div>
+      <div class="legend" id="chartLegend" style="margin-bottom:10px"></div>
+      <div class="chart-box" id="chart"></div>
+    </div>
+    <div class="card card-pad">
+      <div class="card-head">
+        <h3 id="periodTitle">Weekly report</h3>
+        <div class="seg" id="periodSeg" role="radiogroup" aria-label="Report period" data-noprint>
+          <label><input type="radio" name="period" value="day"><span>Daily</span></label>
+          <label><input type="radio" name="period" value="week" checked><span>Weekly</span></label>
+          <label><input type="radio" name="period" value="month"><span>Monthly</span></label>
+        </div>
+      </div>
+      <div id="periodBody"></div>
+    </div>
+    <div class="card card-pad" data-noprint>
+      <div class="card-head"><h3>Export &amp; backup</h3></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn" data-act="csv-tx">Export CSV · transactions</button>
+        <button class="btn" data-act="csv-days">Export CSV · daily schedule</button>
+        <button class="btn" data-act="json">Export JSON backup</button>
+        <button class="btn" data-act="import" data-write>Import JSON</button>
+        <button class="btn" data-act="print" id="printBtn">Print report</button>
+        <input type="file" id="importFile" accept="application/json,.json" hidden>
+      </div>
+      <p class="muted" style="font-size:13px;margin:10px 0 0" id="backupNote">The JSON backup holds every member, transaction, allocation choice and setting, so the ledger can be restored on another device.</p>
+    </div>
+  </section>
+
+  <!-- SHARE SUMMARY -->
+  <section class="view" id="v-share" hidden>
+    <div class="view-head">
+      <div>
+        <h2>Share summary</h2>
+        <p>A ready-to-send message for SMS or WhatsApp, worked out from the transactions and the deposit schedule up to the date you choose.</p>
+      </div>
+    </div>
+    <div class="share-grid">
+      <div class="card card-pad stack">
+        <label class="field"><span>Summary as of</span><input class="input" type="date" id="shDate"></label>
+        <div class="field"><span>Format</span>
+          <div class="seg" id="shFormat" role="radiogroup" aria-label="Summary format">
+            <label><input type="radio" name="shfmt" id="shfmt-full" value="full" checked><span>Full summary</span></label>
+            <label><input type="radio" name="shfmt" id="shfmt-short" value="short"><span>Short summary</span></label>
+          </div>
+        </div>
+        <label class="check"><input type="checkbox" id="shRefs"> <span>Include transaction references</span></label>
+        <div class="share-figs" id="shFigs"></div>
+        <div class="share-actions">
+          <button class="btn primary" type="button" id="shCopy">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>Copy SMS Summary</button>
+          <button class="btn" type="button" id="shShareBtn" aria-expanded="false" aria-controls="shMenu">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>Share</button>
+          <button class="btn" type="button" id="shTxt">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Download TXT</button>
+        </div>
+        <div class="share-menu" id="shMenu" hidden>
+          <span class="label">Send with</span>
+          <a class="btn" id="shWa" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>WhatsApp</a>
+          <a class="btn" id="shMail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Email</a>
+          <a class="btn" id="shSms"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg>SMS</a>
+          <button class="btn" type="button" id="shNative" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg>More apps</button>
+        </div>
+        <p class="muted" style="font-size:12.5px;margin:0" id="shNames"></p>
+      </div>
+      <div class="card card-pad">
+        <div class="card-head"><h3>Message preview</h3><button class="linkbtn" type="button" id="shSelect">Select text</button></div>
+        <div class="phone"><div class="bubble-wrap"><div class="bubble" id="shText" tabindex="0" aria-label="Summary message"></div></div></div>
+        <div class="share-meta"><span id="shCount"></span><span>Updates automatically when transactions or settings change</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SETTINGS -->
+  <section class="view" id="v-settings" hidden>
+    <div class="view-head">
+      <div>
+        <h2>Settings</h2>
+        <p>Changes to the schedule apply to every day since the start date, so expected amounts and allocations are recalculated.</p>
+      </div>
+    </div>
+    <form id="settingsForm" class="settings" autocomplete="off">
+      <div class="card card-pad stack">
+        <h3>Account</h3>
+        <div class="row2">
+          <label class="field"><span>Account start date</span><input class="input" type="date" id="sStart" required></label>
+          <label class="field"><span>Currency</span><input class="input" id="sCurrency" maxlength="6" required></label>
+        </div>
+        <label class="field"><span>Normal daily deposit</span>
+          <div class="amount-input"><b class="curLbl">KES</b><input class="input" type="number" inputmode="decimal" min="0" step="1" id="sDaily" required></div>
+          <small>Applies to every member on Monday to Saturday unless a member has their own amount below.</small></label>
+        <label class="field"><span>Account balance calculation</span>
+          <select class="input" id="sBalanceMode">
+            <option value="deposits">Total of all recorded deposits</option>
+            <option value="opening_plus">Opening balance + recorded deposits</option>
+          </select></label>
+        <label class="field" id="sOpeningWrap"><span>Opening balance</span>
+          <div class="amount-input"><b class="curLbl">KES</b><input class="input" type="number" inputmode="decimal" step="1" id="sOpening"></div></label>
+        <h3 style="margin-top:8px">Members</h3>
+        <div id="memberEdit"></div>
+        <div style="display:flex;gap:8px;align-items:end;flex-wrap:wrap">
+          <label class="field" style="flex:1;min-width:120px"><span>Add a member</span><input class="input" id="newMember" maxlength="6" placeholder="Initials"></label>
+          <button type="button" class="btn" id="addMember">Add member</button>
+        </div>
+      </div>
+      <div class="card card-pad stack">
+        <h3>Sunday deposit rule</h3>
+        <div class="rule-opts" id="ruleOpts"></div>
+        <div class="row2">
+          <label class="field"><span>Higher Sunday amount</span>
+            <div class="amount-input"><b class="curLbl">KES</b><input class="input" type="number" inputmode="decimal" min="0" step="1" id="sHigh"></div></label>
+          <label class="field"><span>Sunday responsible member</span><select class="input" id="sResp"></select></label>
+        </div>
+        <label class="check"><input type="checkbox" id="sAlt"> <span><b>Alternate each Sunday</b><br><small class="muted">The higher amount moves to the next member every week, starting with the responsible member on the first Sunday.</small></span></label>
+        <div id="customWrap" class="stack"></div>
+        <div class="preview" id="rulePreview"></div>
+      </div>
+      <div class="sticky-save" id="settingsBar" hidden data-write>
+        <span class="muted" style="margin-right:auto;align-self:center;font-size:13.5px">Unsaved changes</span>
+        <button type="button" class="btn" id="settingsDiscard">Discard</button>
+        <button type="submit" class="btn primary">Save settings</button>
+      </div>
+    </form>
+    <div class="settings">
+      <div class="card card-pad stack" data-write>
+        <h3>Access</h3>
+        <div class="pin-row">
+          <label class="field"><span>New PIN for you</span><input class="input pin-input" id="pinOwner" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="••••"><small>Full access</small></label>
+          <label class="field"><span>New view-only PIN</span><input class="input pin-input" id="pinViewer" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="••••"><small>Sees everything, changes nothing</small></label>
+        </div>
+        <label class="check"><input type="checkbox" id="pinSignOut"> <span>Sign out every other phone and computer</span></label>
+        <div class="err" id="pinErr" hidden></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn primary" id="pinSave">Update access</button><button type="button" class="btn" id="copyLink">Copy ledger link</button></div>
+      </div>
+      <div class="card card-pad stack">
+        <h3>Backup</h3>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn" data-act="json">Export JSON backup</button>
+          <button class="btn" data-act="import" data-write>Import JSON</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<nav class="bottomnav" aria-label="Sections">
+  <button data-view="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 10h18M8 15h3"/></svg>Home</button>
+  <button data-view="calendar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Calendar</button>
+  <button data-view="tx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Deposits</button>
+  <button data-view="reports"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Reports</button>
+  <button data-view="share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M9 10h6M9 14h4"/></svg>Share</button>
+  <button data-view="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Settings</button>
+</nav>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div id="modalRoot"></div>
+
+<script>
+/* Contribution ledger engine: pure functions, no DOM. Members, schedule and
+   allocations are all derived from {members, transactions, settings}. */
+var Ledger = (function () {
+  var DAY = 86400000;
+  function parse(s) { var p = String(s).split('-'); return Date.UTC(+p[0], +p[1] - 1, +p[2]); }
+  function fmt(t) { return new Date(t).toISOString().slice(0, 10); }
+  function addDays(s, n) { return fmt(parse(s) + n * DAY); }
+  function dow(s) { return new Date(parse(s)).getUTCDay(); }
+  function diffDays(a, b) { return Math.round((parse(b) - parse(a)) / DAY); }
+  function maxDate() { var m = null; for (var i = 0; i < arguments.length; i++) { var d = arguments[i]; if (d && (!m || d > m)) m = d; } return m; }
+  function minDate(a, b) { return !a ? b : !b ? a : (a < b ? a : b); }
+  function isDate(s) { return typeof s === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s) && !isNaN(parse(s)); }
+
+  var DEFAULT_SETTINGS = {
+    startDate: '2026-09-07',
+    dailyAmount: 200,
+    currency: 'KES',
+    sundayRule: 'one_high_other_normal', // one_high_other_normal | one_high_only | custom
+    sundayHighAmount: 1000,
+    sundayResponsible: null,             // member id; null = first member
+    sundayAlternate: false,
+    sundayCustom: {},
+    balanceMode: 'deposits',             // deposits | opening_plus
+    openingBalance: 0
+  };
+
+  function normSettings(s) {
+    var out = {}; var k;
+    for (k in DEFAULT_SETTINGS) out[k] = DEFAULT_SETTINGS[k];
+    for (k in (s || {})) if (s[k] !== undefined) out[k] = s[k];
+    out.dailyAmount = +out.dailyAmount || 0;
+    out.sundayHighAmount = +out.sundayHighAmount || 0;
+    out.openingBalance = +out.openingBalance || 0;
+    if (!isDate(out.startDate)) out.startDate = DEFAULT_SETTINGS.startDate;
+    return out;
+  }
+  function activeMembers(members) {
+    return (members || []).filter(function (m) { return m && m.active !== false; })
+      .slice().sort(function (a, b) { return (a.order || 0) - (b.order || 0) || String(a.code).localeCompare(String(b.code)); });
+  }
+  function txSort(a, b) {
+    if (a.date !== b.date) return a.date < b.date ? -1 : 1;
+    var c = String(a.createdAt || '').localeCompare(String(b.createdAt || ''));
+    return c || String(a.id).localeCompare(String(b.id));
+  }
+
+  /* Expected contribution for one member on one date. */
+  function expectedFor(member, members, date, s) {
+    var mStart = member.startDate && member.startDate > s.startDate ? member.startDate : s.startDate;
+    if (date < mStart) return 0;
+    var normal = member.dailyAmount != null && member.dailyAmount !== '' ? +member.dailyAmount : s.dailyAmount;
+    if (dow(date) !== 0) return normal;
+    if (s.sundayRule === 'custom') {
+      var v = s.sundayCustom ? s.sundayCustom[member.id] : null;
+      return v == null || v === '' ? normal : +v;
+    }
+    var idx = Math.max(0, members.findIndex(function (m) { return m.id === s.sundayResponsible; }));
+    if (s.sundayAlternate && members.length) {
+      var firstSunday = addDays(s.startDate, (7 - dow(s.startDate)) % 7);
+      var n = Math.floor(diffDays(firstSunday, date) / 7);
+      idx = (idx + n) % members.length;
+    }
+    var resp = members[idx];
+    if (resp && resp.id === member.id) return s.sundayHighAmount;
+    return s.sundayRule === 'one_high_other_normal' ? normal : 0;
+  }
+
+  function sundayResponsibleOn(members, date, s) {
+    if (dow(date) !== 0 || s.sundayRule === 'custom') return null;
+    var best = null;
+    members.forEach(function (m) { if (expectedFor(m, members, date, s) === s.sundayHighAmount) best = best || m; });
+    return best;
+  }
+
+  /* Main computation. today = 'YYYY-MM-DD' in the account's local time. */
+  function compute(state, today, opts) {
+    opts = opts || {};
+    var s = normSettings(state.settings);
+    var members = activeMembers(state.members);
+    var memberIds = members.map(function (m) { return m.id; });
+    var txs = (state.transactions || []).filter(function (t) { return t && isDate(t.date) && +t.amount > 0; }).slice().sort(txSort);
+    var start = s.startDate;
+    var days = [];
+    var index = {};
+
+    function pushDay() {
+      var date = days.length ? addDays(days[days.length - 1].date, 1) : start;
+      var d = { date: date, dow: dow(date), isSunday: dow(date) === 0, isToday: date === today, isFuture: date > today, m: {} };
+      members.forEach(function (m) {
+        d.m[m.id] = { expected: expectedFor(m, members, date, s), deposited: 0, allocated: 0, allocs: [] };
+      });
+      index[date] = days.length;
+      days.push(d);
+    }
+    function extendTo(date) { var guard = 0; while ((!days.length || days[days.length - 1].date < date) && guard++ < 40000) pushDay(); }
+
+    var lastTx = txs.length ? txs[txs.length - 1].date : start;
+    extendTo(maxDate(today, lastTx, start));
+
+    var info = {};
+    txs.forEach(function (t) {
+      info[t.id] = { allocs: [], allocated: 0, unallocated: 0, prepaid: 0, from: null, to: null, manualLeftover: 0 };
+      if (t.date >= start && index[t.date] != null && memberIds.indexOf(t.memberId) >= 0) days[index[t.date]].m[t.memberId].deposited += +t.amount;
+    });
+
+    function record(t, d, amt) {
+      var cell = d.m[t.memberId];
+      cell.allocated += amt;
+      cell.allocs.push({ txId: t.id, amount: amt });
+      var i = info[t.id];
+      i.allocs.push({ date: d.date, amount: amt });
+      i.allocated += amt;
+      i.from = minDate(i.from, d.date);
+      i.to = maxDate(i.to, d.date);
+    }
+
+    /* 1. Manual allocations fill their chosen date range first. */
+    var pool = [];
+    txs.forEach(function (t) {
+      var amount = +t.amount;
+      if (memberIds.indexOf(t.memberId) < 0) { info[t.id].unallocated = amount; return; }
+      var a = t.allocation || { method: 'auto' };
+      if (a.method === 'hold') { info[t.id].unallocated = amount; return; }
+      var remaining = amount;
+      if (a.method === 'manual' && isDate(a.from) && isDate(a.to) && a.to >= a.from) {
+        var portion = Math.min(remaining, +a.amount > 0 ? +a.amount : remaining);
+        var from = a.from < start ? start : a.from;
+        extendTo(a.to);
+        for (var k = index[from]; k != null && k < days.length && days[k].date <= a.to && portion > 0; k++) {
+          var c = days[k].m[t.memberId];
+          var cap = c.expected - c.allocated;
+          if (cap <= 0) continue;
+          var take = Math.min(cap, portion);
+          record(t, days[k], take);
+          portion -= take; remaining -= take;
+        }
+        info[t.id].manualLeftover = Math.max(0, (+a.amount > 0 ? Math.min(+a.amount, amount) : amount) - info[t.id].allocated);
+      }
+      if (remaining > 0) pool.push({ t: t, remaining: remaining });
+    });
+
+    /* 2. Automatic: oldest outstanding obligation first, then prepay future days. */
+    var cursor = {}; memberIds.forEach(function (id) { cursor[id] = 0; });
+    var LIMIT = 20000;
+    pool.forEach(function (p) {
+      var id = p.t.memberId;
+      while (p.remaining > 0) {
+        if (cursor[id] >= days.length) {
+          if (days.length > LIMIT) break;
+          extendTo(addDays(days[days.length - 1].date, 60));
+        }
+        var d = days[cursor[id]];
+        var c = d.m[id];
+        var cap = c.expected - c.allocated;
+        if (cap <= 0) { cursor[id]++; continue; }
+        var take = Math.min(cap, p.remaining);
+        record(p.t, d, take);
+        p.remaining -= take;
+      }
+      if (p.remaining > 0) info[p.t.id].unallocated += p.remaining;
+    });
+
+    /* Per-transaction summaries. */
+    txs.forEach(function (t) {
+      var i = info[t.id];
+      i.allocs.sort(function (a, b) { return a.date < b.date ? -1 : 1; });
+      i.prepaid = i.allocs.reduce(function (sum, a) { return sum + (a.date > today ? a.amount : 0); }, 0);
+      i.daysTouched = i.allocs.length;
+      i.daysCompleted = i.allocs.filter(function (a) { var c = days[index[a.date]].m[t.memberId]; return c.allocated >= c.expected; }).length;
+      i.status = i.unallocated >= +t.amount ? 'unallocated' : i.unallocated > 0 ? 'partial' : i.prepaid > 0 ? 'prepaid' : 'allocated';
+    });
+
+    /* Schedule position after each transaction (for "KES 0 outstanding" style lines). */
+    var expCum = {}, depCum = {};
+    memberIds.forEach(function (id) { expCum[id] = []; });
+    var running = {}; memberIds.forEach(function (id) { running[id] = 0; });
+    days.forEach(function (d) { memberIds.forEach(function (id) { running[id] += d.m[id].expected; expCum[id].push(running[id]); }); });
+    function expectedThrough(id, date) {
+      if (date < start) return 0;
+      var k = index[date]; if (k == null) k = days.length - 1;
+      return expCum[id][k] || 0;
+    }
+    memberIds.forEach(function (id) { depCum[id] = 0; });
+    txs.forEach(function (t) {
+      if (memberIds.indexOf(t.memberId) < 0) return;
+      depCum[t.memberId] += +t.amount;
+      info[t.id].positionAfter = depCum[t.memberId] - expectedThrough(t.memberId, t.date);
+    });
+
+    /* Member summaries. */
+    var todayIdx = today < start ? -1 : (index[today] != null ? index[today] : days.length - 1);
+    var summaries = {};
+    members.forEach(function (m) {
+      var id = m.id;
+      var mtx = txs.filter(function (t) { return t.memberId === id; });
+      var contributed = mtx.reduce(function (s2, t) { return s2 + +t.amount; }, 0);
+      var expectedToDate = todayIdx >= 0 ? expCum[id][todayIdx] : 0;
+      var outstanding = 0, daysDue = 0, daysCovered = 0, prepaid = 0, coveredThrough = null, firstGap = null;
+      for (var k = 0; k < days.length; k++) {
+        var c = days[k].m[id];
+        var full = c.allocated >= c.expected;
+        if (k <= todayIdx) {
+          if (c.expected > 0) { daysDue++; if (full) daysCovered++; }
+          outstanding += Math.max(0, c.expected - c.allocated);
+        } else prepaid += c.allocated;
+        if (firstGap == null) { if (full) { if (c.expected > 0 || k <= todayIdx) coveredThrough = days[k].date; } else firstGap = days[k].date; }
+      }
+      var unallocated = mtx.reduce(function (s2, t) { return s2 + info[t.id].unallocated; }, 0);
+      var variance = contributed - expectedToDate;
+      summaries[id] = {
+        member: m, contributed: contributed, expectedToDate: expectedToDate, variance: variance,
+        status: variance > 0 ? 'ahead' : variance < 0 ? 'behind' : 'on-track',
+        outstanding: outstanding, prepaid: prepaid, unallocated: unallocated,
+        daysDue: daysDue, daysCovered: daysCovered, coveredThrough: coveredThrough, nextDue: firstGap,
+        txCount: mtx.length, lastTx: mtx.length ? mtx[mtx.length - 1] : null
+      };
+    });
+
+    var deposits = txs.reduce(function (s2, t) { return s2 + +t.amount; }, 0);
+    var totals = {
+      deposits: deposits,
+      balance: (s.balanceMode === 'opening_plus' ? s.openingBalance : 0) + deposits,
+      expectedToDate: members.reduce(function (a, m) { return a + summaries[m.id].expectedToDate; }, 0),
+      outstanding: members.reduce(function (a, m) { return a + summaries[m.id].outstanding; }, 0),
+      prepaid: members.reduce(function (a, m) { return a + summaries[m.id].prepaid; }, 0),
+      unallocated: members.reduce(function (a, m) { return a + summaries[m.id].unallocated; }, 0)
+    };
+    var contribs = members.map(function (m) { return summaries[m.id].contributed; });
+    totals.difference = contribs.length ? Math.max.apply(null, contribs) - Math.min.apply(null, contribs) : 0;
+    totals.variance = deposits - totals.expectedToDate;
+
+    return { settings: s, members: members, transactions: txs, info: info, days: days, index: index,
+      summaries: summaries, totals: totals, today: today, todayIdx: todayIdx, expectedThrough: expectedThrough };
+  }
+
+  /* Period aggregation for reports. kind: day | week | month */
+  function periods(model, kind, throughDate) {
+    var out = [], map = {};
+    var s = model.settings;
+    function keyOf(date) {
+      if (kind === 'day') return date;
+      if (kind === 'month') return date.slice(0, 7);
+      var back = (dow(date) + 6) % 7; // weeks run Monday to Sunday
+      return addDays(date, -back);
+    }
+    function get(key) {
+      if (!map[key]) {
+        var p = { key: key, m: {}, deposits: 0, expected: 0 };
+        model.members.forEach(function (m) { p.m[m.id] = { expected: 0, deposited: 0 }; });
+        map[key] = p; out.push(p);
+      }
+      return map[key];
+    }
+    model.days.forEach(function (d) {
+      if (d.date > throughDate) return;
+      var p = get(keyOf(d.date));
+      p.last = d.date; if (!p.first) p.first = d.date;
+      model.members.forEach(function (m) { p.m[m.id].expected += d.m[m.id].expected; p.expected += d.m[m.id].expected; });
+    });
+    model.transactions.forEach(function (t) {
+      if (t.date > throughDate || !model.summaries[t.memberId]) return;
+      var p = get(keyOf(t.date < s.startDate ? s.startDate : t.date));
+      p.m[t.memberId].deposited += +t.amount; p.deposits += +t.amount;
+    });
+    out.sort(function (a, b) { return a.key < b.key ? -1 : 1; });
+    var run = s.balanceMode === 'opening_plus' ? s.openingBalance : 0;
+    out.forEach(function (p) { run += p.deposits; p.balance = run; });
+    return out;
+  }
+
+  /* Derived tables for export (Supabase/PostgreSQL-shaped rows). */
+  function derivedTables(model) {
+    var obligations = [], allocations = [];
+    model.days.forEach(function (d) {
+      model.members.forEach(function (m) {
+        var c = d.m[m.id];
+        obligations.push({ date: d.date, member_id: m.id, expected: c.expected, allocated: c.allocated, outstanding: Math.max(0, c.expected - c.allocated), is_sunday: d.isSunday });
+        c.allocs.forEach(function (a) { allocations.push({ transaction_id: a.txId, member_id: m.id, obligation_date: d.date, amount: a.amount }); });
+      });
+    });
+    return { daily_obligations: obligations, payment_allocations: allocations };
+  }
+
+  return { compute: compute, periods: periods, derivedTables: derivedTables, expectedFor: expectedFor, sundayResponsibleOn: sundayResponsibleOn,
+    normSettings: normSettings, activeMembers: activeMembers, addDays: addDays, diffDays: diffDays, dow: dow, parse: parse, fmt: fmt, isDate: isDate,
+    DEFAULT_SETTINGS: DEFAULT_SETTINGS };
+})();
+if (typeof module !== 'undefined') module.exports = Ledger;
+
+</script>
+<script>
+(function () {
+'use strict';
+var SEED = null;
+var BUILD = 'standalone';
+var STORE_KEY = 'contribution-ledger.v2';
+var DEFAULT_MEMBERS = [
+  { id: 'cl', code: 'CL', shareName: 'Lorna', order: 1, dailyAmount: null, active: true, startDate: null },
+  { id: 'lg', code: 'LG', shareName: 'Lucy', order: 2, dailyAmount: null, active: true, startDate: null }
+];
+var DEFAULT_SHARE_NAMES = { cl: 'Lorna', lg: 'Lucy' };
+var DEFAULT_SETTINGS = Object.assign({}, Ledger.DEFAULT_SETTINGS, { sundayRule: 'custom', sundayResponsible: 'cl', sundayCustom: { cl: 1000, lg: 1000 } });
+var MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+var MONTHS_LONG = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+var DOW = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+
+var state = { members: [], transactions: [], settings: {} };
+var model = null;
+var store = null;
+var downloads = null;
+var mode = 'loading';
+var view = 'home';
+var writable = true;
+var calMember = 'all';
+var txFilter = { member: 'all', from: '', to: '', min: '', max: '', status: '', sort: 'desc' };
+var period = 'week';
+var settingsDirty = false;
+var share = { date: '', format: 'full', refs: false, text: '' };
+var currentToday = todayStr();
+
+/* ---------- helpers ---------- */
+function $(s, r) { return (r || document).querySelector(s); }
+function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+function clone(x) { return JSON.parse(JSON.stringify(x)); }
+function todayStr() { var d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+function uid(p) { return (p || 'tx') + '-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+function cur() { return (model && model.settings.currency) || state.settings.currency || 'KES'; }
+function num(n) { n = +n || 0; return n.toLocaleString('en-US', { maximumFractionDigits: 2 }); }
+function money(n) { n = +n || 0; return (n < 0 ? '−' : '') + cur() + ' ' + num(Math.abs(n)); }
+function signed(n) { return n > 0 ? '+' + money(n) : money(n); }
+function dm(s, y) { if (!s) return '—'; var p = s.split('-'); return +p[2] + ' ' + MONTHS[+p[1] - 1] + (y ? ' ' + p[0] : ''); }
+function dayName(s) { return DOW[Ledger.dow(s)]; }
+function longDate(s) { return dayName(s) + ' ' + dm(s, true); }
+function range(a, b) {
+  if (!a) return '—';
+  if (!b || a === b) return dm(a);
+  if (a.slice(0, 7) === b.slice(0, 7)) return (+a.slice(8)) + '–' + dm(b);
+  return dm(a) + ' – ' + dm(b);
+}
+function plural(n, w) { return n + ' ' + w + (n === 1 ? '' : 's'); }
+function maskNames(text) { return String(text || '').replace(/[A-Za-z]{3,}(?:[ \t]+[A-Za-z]{3,})+/g, '•••'); }
+function shownDetails(t) { return t.maskNames === false ? (t.details || '') : maskNames(t.details); }
+function memberById(id) { return (model ? model.members : state.members).filter(function (m) { return m.id === id; })[0]; }
+function mcode(id) { var m = memberById(id) || state.members.filter(function (x) { return x.id === id; })[0]; return m ? m.code : '?'; }
+function mcolor(id) {
+  var list = Ledger.activeMembers(state.members.length ? state.members : DEFAULT_MEMBERS);
+  var i = Math.max(0, list.findIndex(function (m) { return m.id === id; }));
+  return 'var(--s' + ((i % 4) + 1) + ')';
+}
+function badge(id, sm) { return '<span class="mbadge' + (sm ? ' sm' : '') + '" style="background:' + mcolor(id) + '">' + esc(mcode(id)) + '</span>'; }
+function statusWords(s) {
+  if (s.status === 'ahead') return 'ahead by ' + money(s.variance);
+  if (s.status === 'behind') return 'behind by ' + money(-s.variance);
+  return 'on track';
+}
+var ICON = {
+  ahead: '<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 10V2M2.5 5.5 6 2l3.5 3.5"/></svg>',
+  'on-track': '<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6.5 5 9l5-6"/></svg>',
+  behind: '<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2v8M2.5 6.5 6 10l3.5-3.5"/></svg>'
+};
+function statusPill(st, extra) {
+  var label = st === 'ahead' ? 'Ahead' : st === 'behind' ? 'Behind' : 'On track';
+  return '<span class="pill ' + st + (extra ? ' ' + extra : '') + '">' + ICON[st] + label + '</span>';
+}
+function txStatusPill(i) {
+  if (i.status === 'unallocated') return '<span class="pill warn inline">Unallocated</span>';
+  if (i.status === 'partial') return '<span class="pill warn inline">Partly allocated</span>';
+  if (i.status === 'prepaid') return '<span class="pill ok inline">Allocated · prepaid</span>';
+  return '<span class="pill ok inline">Allocated</span>';
+}
+function allocText(t) {
+  var i = model.info[t.id];
+  if (!i || !i.from) return i && i.unallocated ? 'Not allocated yet' : '—';
+  var s = range(i.from, i.to) + ' · ' + plural(i.daysTouched, 'day');
+  if (i.unallocated > 0) s += ' · ' + money(i.unallocated) + ' held';
+  return s;
+}
+
+/* ---------- toast ---------- */
+var toastTimer;
+function toast(msg) {
+  var el = $('#toast');
+  el.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17l9-10"/></svg><span></span>';
+  el.lastChild.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function () { el.classList.remove('show'); }, 3200);
+}
+
+/* ---------- storage: Ciel Africa server (private, shared by both PINs) ---------- */
+var API = '/api/ledger';
+function authHeaders(extra) {
+  var s = window.ledgerSession && window.ledgerSession();
+  return Object.assign({ 'Authorization': 'Bearer ' + (s ? s.token : '') }, extra || {});
+}
+function api(method, body, query) {
+  return fetch(API + (query || ''), { method: method, headers: authHeaders(body ? { 'Content-Type': 'application/json' } : null), body: body ? JSON.stringify(body) : undefined, cache: 'no-store' })
+    .then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (j) {
+        if (r.status === 401) { var e1 = new Error('signin'); e1.code = 'signin'; throw e1; }
+        if (r.status === 403) { var e2 = new Error('readonly'); e2.code = 'readonly'; throw e2; }
+        if (!r.ok || j.ok === false) { var e3 = new Error(j.error || 'failed'); e3.code = 'failed'; throw e3; }
+        return j;
+      });
+    });
+}
+function ServerStore() {
+  var notify = function () {}, rev = 0, chain = Promise.resolve(), pending = 0, pollT = null;
+  function take(j) {
+    if (!j || !Array.isArray(j.transactions)) return false;
+    state.members = j.members && j.members.length ? j.members : clone(DEFAULT_MEMBERS);
+    state.transactions = j.transactions;
+    state.settings = Object.assign({}, DEFAULT_SETTINGS, j.settings || {});
+    rev = j.rev || 0;
+    applyRole(j.role);
+    return true;
+  }
+  function write(op, payload) {
+    pending++; setSync(true, 'Saving…');
+    var p = chain.then(function () { return api('POST', Object.assign({ op: op }, payload)); });
+    chain = p.catch(function () {});
+    return p.then(function (j) {
+      pending--;
+      take(j); if (!pending) { setSync(true, 'Saved'); notify(); }
+    }).catch(function (e) {
+      pending--;
+      handleWriteError(e);
+      return pull(true).then(function () { throw e; });
+    });
+  }
+  function pull(force) {
+    return api('GET', null, force || !rev ? '' : '?rev=' + rev).then(function (j) {
+      if (j.same) { applyRole(j.role); return false; }
+      take(j); setSync(true, 'Up to date'); notify(); return true;
+    }).catch(function (e) {
+      if (e.code === 'signin') { stop(); if (window.ledgerLock) window.ledgerLock('Your session ended. Enter your PIN again.'); }
+      else setSync(false, 'Offline');
+      throw e;
+    });
+  }
+  function poll() {
+    clearTimeout(pollT);
+    pollT = setTimeout(function () {
+      if (!document.hidden && !pending && !$('#modalRoot').firstChild && !settingsDirty) pull(false).catch(function () {}).then(poll); else poll();
+    }, 45000);
+  }
+  function stop() { clearTimeout(pollT); }
+  document.addEventListener('visibilitychange', function () { if (!document.hidden && store && store.kind === 'server' && !pending && rev) pull(false).catch(function () {}); });
+  return {
+    kind: 'server',
+    start: function (onChange) {
+      notify = onChange;
+      setSync(false, 'Loading');
+      return pull(true).then(function () { poll(); }).catch(function (e) {
+        if (e.code !== 'signin') { $('#loading').textContent = 'The ledger could not be loaded. Check your connection and refresh.'; }
+      });
+    },
+    stop: stop,
+    /* optimistic: show the change straight away, then confirm with the server */
+    saveTx: function (t) {
+      var i = state.transactions.findIndex(function (x) { return x.id === t.id; });
+      if (i >= 0) state.transactions[i] = t; else state.transactions.push(t);
+      notify(); return write('saveTx', { tx: t });
+    },
+    deleteTx: function (id) {
+      state.transactions = state.transactions.filter(function (x) { return x.id !== id; });
+      notify(); return write('deleteTx', { id: id });
+    },
+    saveSettingsMembers: function (s, ms) { state.settings = s; state.members = ms; notify(); return write('saveSettingsMembers', { settings: s, members: ms }); },
+    saveSettings: function (s) { state.settings = s; notify(); return write('saveSettings', { settings: s }); },
+    saveMembers: function (ms) { state.members = ms; notify(); return write('saveMembers', { members: ms }); },
+    replaceAll: function (d) { state.members = d.members; state.transactions = d.transactions; state.settings = d.settings; notify(); return write('replaceAll', { data: d }); }
+  };
+}
+var role = 'owner';
+function applyRole(r) {
+  if (!r) return;
+  role = r;
+  writable = r === 'owner';
+  document.body.classList.toggle('readonly', !writable);
+  $('#roleChip').hidden = writable;
+  $$('#settingsForm input, #settingsForm select, #settingsForm button').forEach(function (el) { el.disabled = !writable; });
+}
+function handleWriteError(e) {
+  var code = e && e.code;
+  if (code === 'readonly') { applyRole('viewer'); toast('You can view this ledger but not change it.'); }
+  else if (code === 'signin') { if (window.ledgerLock) window.ledgerLock('Your session ended. Enter your PIN again.'); }
+  else toast(e && e.message && e.message !== 'failed' ? e.message : 'That change did not save. Check your connection and try again.');
+  setSync(false, 'Not saved');
+}
+function setSync(live, text) {
+  var el = $('#syncChip'); el.classList.toggle('live', !!live); el.lastChild.textContent = text;
+}
+
+
+/* ---------- compute + render ---------- */
+function recompute() { model = Ledger.compute(state, currentToday); }
+function renderAll() {
+  recompute();
+  $('#loading').hidden = true;
+  $('#todayChip span').textContent = 'Today · ' + dayName(currentToday) + ' ' + dm(currentToday);
+  $('#brandSub').textContent = model.members.map(function (m) { return m.code; }).join(' · ') + ' · since ' + dm(model.settings.startDate, true);
+  $$('.curLbl').forEach(function (el) { el.textContent = cur(); });
+  renderSegs();
+  showView(view, true);
+  if (!settingsDirty) fillSettings();
+}
+function renderView() {
+  if (!model) return;
+  if (view === 'home') renderHome();
+  if (view === 'calendar') renderCalendar();
+  if (view === 'tx') renderTx();
+  if (view === 'reports') renderReports();
+  if (view === 'share') renderShare();
+  if (view === 'settings') renderSettingsLive();
+}
+function showView(v, keepScroll) {
+  view = v;
+  $$('.view').forEach(function (s) { s.hidden = s.id !== 'v-' + v; });
+  $$('[data-view]').forEach(function (b) { if (b.getAttribute('data-view') === v) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
+  renderView();
+  if (!keepScroll) window.scrollTo(0, 0);
+}
+
+/* ----- member segmented controls ----- */
+function segHTML(name, value, withAll) {
+  var opts = (withAll ? [{ id: 'all', code: 'All' }] : []).concat(model.members);
+  return opts.map(function (m, i) {
+    var id = name + '-' + m.id;
+    return '<label><input type="radio" name="' + name + '" id="' + id + '" value="' + esc(m.id) + '"' + (m.id === value ? ' checked' : '') + '><span>' +
+      (m.id === 'all' ? '' : '<i class="dot" style="background:' + mcolor(m.id) + '"></i>') + esc(m.code) + '</span></label>';
+  }).join('');
+}
+function renderSegs() {
+  $('#calMember').innerHTML = segHTML('calm', calMember, true);
+  $('#fMember').innerHTML = segHTML('fm', txFilter.member, true);
+  var host = $('#quickHost');
+  if (!host.firstChild) host.appendChild(buildQuickForm('dash'));
+  else refreshQuickMembers(host.firstChild);
+}
+
+/* ---------- DASHBOARD ---------- */
+function renderHome() {
+  var t = model.totals, ms = model.members, S = model.summaries;
+  var banner = '';
+  if (mode === 'local-fallback') banner = '<div class="banner">Shared storage is not available in this view, so changes stay in this browser only.</div>';
+  $('#banner').innerHTML = banner;
+  var lastTx = model.transactions[model.transactions.length - 1];
+  var split = ms.map(function (m) { var v = S[m.id].contributed; return '<i style="flex:' + Math.max(v, 0.0001) + ';background:' + mcolor(m.id) + '"></i>'; }).join('');
+  var legend = ms.map(function (m) {
+    var pct = t.deposits ? Math.round(S[m.id].contributed / t.deposits * 1000) / 10 : 0;
+    return '<span><i class="dot" style="background:' + mcolor(m.id) + '"></i> ' + esc(m.code) + ' <b>' + money(S[m.id].contributed) + '</b> · ' + pct + '%</span>';
+  }).join('');
+  var leader = ms.slice().sort(function (a, b) { return S[b.id].contributed - S[a.id].contributed; });
+  var diffNote = ms.length === 2 && t.difference > 0 ? leader[0].code + ' has deposited more' : 'Between highest and lowest';
+  $('#hero').innerHTML =
+    '<div>' +
+      '<div class="label">Current account balance</div>' +
+      '<div class="hero-amount"><span class="cur">' + esc(cur()) + '</span>' + num(t.balance) + '</div>' +
+      '<div class="hero-sub">Combined deposits <b>' + money(t.deposits) + '</b> · ' + plural(model.transactions.length, 'deposit') +
+        (lastTx ? ' · last on <b>' + dm(lastTx.date) + '</b> by ' + esc(mcode(lastTx.memberId)) : '') + '</div>' +
+      '<div class="split"><div class="split-bar">' + split + '</div><div class="split-legend">' + legend + '</div></div>' +
+    '</div>' +
+    '<div class="facts">' +
+      '<div class="fact"><span>Should have been paid by today</span><b>' + money(t.expectedToDate) + '</b></div>' +
+      '<div class="fact"><span>Outstanding to date</span><b class="' + (t.outstanding > 0 ? 'warn' : 'good') + '">' + money(t.outstanding) + '</b></div>' +
+      '<div class="fact"><span>Difference between members<br><small style="font-size:12px">' + esc(diffNote) + '</small></span><b>' + money(t.difference) + '</b></div>' +
+      (t.prepaid > 0 ? '<div class="fact"><span>Paid ahead for future days</span><b class="good">' + money(t.prepaid) + '</b></div>' : '') +
+      (t.unallocated > 0 ? '<div class="fact"><span>Held, not yet allocated</span><b class="warn">' + money(t.unallocated) + '</b></div>' : '') +
+    '</div>';
+
+  $('#memberCards').innerHTML = ms.map(function (m) {
+    var s = S[m.id];
+    var diffCls = s.variance > 0 ? 'pos' : s.variance < 0 ? 'neg' : '';
+    var covered = s.coveredThrough ? 'Covered through <b>' + dm(s.coveredThrough) + '</b>' : 'No days covered yet';
+    var next = s.nextDue ? (s.nextDue <= currentToday ? ' · owes from ' + dm(s.nextDue) : ' · next due ' + dm(s.nextDue)) : '';
+    return '<article class="card member">' +
+      '<div class="member-top">' + badge(m.id) + '<div><div class="label">Total deposited</div></div>' + statusPill(s.status) + '</div>' +
+      '<div class="member-total"><small>' + esc(cur()) + '</small>' + num(s.contributed) + '</div>' +
+      '<div class="ledger-lines">' +
+        '<div><span>Expected to date</span><b>' + money(s.expectedToDate) + '</b></div>' +
+        '<div><span>Actually deposited</span><b>' + money(s.contributed) + '</b></div>' +
+        '<div><span>Difference</span><b class="' + diffCls + '">' + signed(s.variance) + '</b></div>' +
+        '<div><span>Outstanding</span><b class="' + (s.outstanding > 0 ? 'neg' : '') + '">' + money(s.outstanding) + '</b></div>' +
+        (s.prepaid > 0 ? '<div><span>Prepaid for coming days</span><b class="pos">' + money(s.prepaid) + '</b></div>' : '') +
+      '</div>' +
+      '<div class="covered-line">' + covered + next + ' · ' + s.daysCovered + ' of ' + plural(s.daysDue, 'day') + ' paid</div>' +
+      coverageGrid(m.id) +
+      '<div style="display:flex;gap:8px;flex-wrap:wrap" data-write><button class="btn sm" data-act="quick" data-member="' + esc(m.id) + '">+ ' + esc(m.code) + ' deposit</button>' +
+      (s.outstanding > 0 ? '<button class="btn sm ghost" data-act="quick" data-member="' + esc(m.id) + '" data-amount="' + s.outstanding + '">Pay ' + money(s.outstanding) + ' due</button>' : '') + '</div>' +
+    '</article>';
+  }).join('');
+
+  var recent = model.transactions.slice().reverse().slice(0, 6);
+  $('#recent').innerHTML = recent.length ? '<div class="list">' + recent.map(txRowHTML).join('') + '</div>' :
+    '<div class="empty"><b>No deposits yet</b>Record the first deposit with the form or the Deposit button.</div>';
+  $$('.qform').forEach(updateQuickPreview);
+}
+function coverageGrid(mid) {
+  var d = model.days;
+  if (!d.length) return '';
+  var endIdx = Math.min(d.length - 1, Math.max(model.todayIdx, 0) + ((7 - ((Ledger.dow(currentToday) + 6) % 7)) - 1));
+  var endDate = d[endIdx].date;
+  var startDate = Ledger.addDays(endDate, -34);
+  var mon = Ledger.addDays(startDate, -((Ledger.dow(startDate) + 6) % 7));
+  var firstMon = Ledger.addDays(model.settings.startDate, -((Ledger.dow(model.settings.startDate) + 6) % 7));
+  if (mon < firstMon) mon = firstMon;
+  var cells = ['M', 'T', 'W', 'T', 'F', 'S', 'S'].map(function (h) { return '<span class="h">' + h + '</span>'; });
+  for (var dt = mon; dt <= endDate; dt = Ledger.addDays(dt, 1)) {
+    var k = model.index[dt];
+    if (k == null) { cells.push('<span class="c none"></span>'); continue; }
+    var c = d[k].m[mid];
+    var cls, tip;
+    var paid = c.allocated >= c.expected;
+    if (c.expected === 0) { cls = 'none'; tip = 'Nothing due'; }
+    else if (d[k].isFuture) { cls = paid ? 'pre' : (c.allocated > 0 ? 'part' : ''); tip = paid ? 'Prepaid' : 'Upcoming, ' + money(c.expected) + ' due'; }
+    else if (paid) { cls = 'full'; tip = 'Covered, ' + money(c.expected); }
+    else if (c.allocated > 0) { cls = 'part'; tip = money(c.allocated) + ' of ' + money(c.expected) + ' paid'; }
+    else { cls = 'due'; tip = money(c.expected) + ' outstanding'; }
+    if (dt === currentToday) cls += ' today';
+    cells.push('<span class="c ' + cls + '" title="' + esc(longDate(dt) + ' · ' + tip) + '"></span>');
+  }
+  return '<div><div class="label" style="margin-bottom:6px">Days covered · last 5 weeks</div><div class="cov" role="img" aria-label="Coverage of recent days">' + cells.join('') + '</div></div>';
+}
+function txRowHTML(t) {
+  var i = model.info[t.id] || {};
+  return '<button class="lrow" data-open="' + esc(t.id) + '">' + badge(t.memberId) +
+    '<span style="min-width:0"><span class="t1">' + esc(longDate(t.date)) + '</span><span class="t2" style="display:block">' +
+      (i.from ? 'Covers ' + esc(range(i.from, i.to)) + ' · ' + plural(i.daysTouched, 'day') : 'Not allocated') + (t.reference ? ' · <span class="mono">' + esc(t.reference) + '</span>' : '') + '</span></span>' +
+    '<span class="amt">' + money(t.amount) + '</span></button>';
+}
+
+/* ----- quick deposit form (dashboard + modal) ----- */
+function buildQuickForm(prefix, preset) {
+  preset = preset || {};
+  var f = document.createElement('form');
+  f.className = 'qform stack'; f.setAttribute('autocomplete', 'off'); f.dataset.prefix = prefix;
+  var first = preset.member || (model.members[0] && model.members[0].id);
+  f.innerHTML =
+    '<div class="seg qmembers" role="radiogroup" aria-label="Member">' + segHTML(prefix + '-mem', first, false) + '</div>' +
+    '<label class="field"><span>Amount</span><div class="amount-input"><b>' + esc(cur()) + '</b><input class="input" name="amount" id="' + prefix + '-amount" type="number" inputmode="decimal" min="1" step="any" placeholder="0" required value="' + (preset.amount ? esc(preset.amount) : '') + '"></div></label>' +
+    '<div class="chips qchips"></div>' +
+    '<div class="row2"><label class="field"><span>Date</span><input class="input" type="date" name="date" id="' + prefix + '-date" value="' + currentToday + '" required></label>' +
+    '<label class="field"><span>Reference</span><input class="input mono" name="ref" id="' + prefix + '-ref" placeholder="Optional"></label></div>' +
+    '<div class="preview" aria-live="polite"></div>' +
+    '<div class="err" hidden></div>' +
+    '<button class="btn primary" type="submit">Save deposit</button>';
+  f.addEventListener('input', function () { updateQuickPreview(f); });
+  f.addEventListener('change', function () { updateQuickPreview(f); });
+  f.addEventListener('click', function (e) {
+    var c = e.target.closest('[data-fill]'); if (!c) return;
+    f.querySelector('[name=amount]').value = c.getAttribute('data-fill'); updateQuickPreview(f);
+  });
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var mid = (f.querySelector('.qmembers input:checked') || {}).value;
+    var amt = Math.round(parseFloat(f.querySelector('[name=amount]').value) * 100) / 100;
+    var date = f.querySelector('[name=date]').value;
+    var err = f.querySelector('.err');
+    if (!mid) return showErr(err, 'Choose who made the deposit.');
+    if (!(amt > 0)) return showErr(err, 'Enter an amount greater than zero.');
+    if (!Ledger.isDate(date)) return showErr(err, 'Choose the deposit date.');
+    err.hidden = true;
+    var t = { id: uid('tx'), date: date, memberId: mid, amount: amt, reference: f.querySelector('[name=ref]').value.trim(), details: '', note: '', maskNames: false, source: 'manual', allocation: { method: 'auto' }, createdAt: new Date().toISOString() };
+    saveTx(t).then(function () {
+      toast(mcode(mid) + ' deposit of ' + money(amt) + ' recorded.');
+      f.querySelector('[name=amount]').value = ''; f.querySelector('[name=ref]').value = '';
+      f.querySelector('[name=date]').value = currentToday;
+      updateQuickPreview(f);
+      if (f.closest('.overlay')) closeModal();
+    });
+  });
+  setTimeout(function () { updateQuickPreview(f); }, 0);
+  return f;
+}
+function refreshQuickMembers(f) {
+  var sel = (f.querySelector('.qmembers input:checked') || {}).value;
+  var ids = model.members.map(function (m) { return m.id; });
+  f.querySelector('.qmembers').innerHTML = segHTML(f.dataset.prefix + '-mem', ids.indexOf(sel) >= 0 ? sel : ids[0], false);
+}
+function showErr(el, msg) { el.textContent = msg; el.hidden = false; return false; }
+function updateQuickPreview(f) {
+  if (!model) return;
+  var mid = (f.querySelector('.qmembers input:checked') || {}).value;
+  var s = model.summaries[mid]; if (!s) return;
+  var chips = [];
+  var due = Math.max(0, -s.variance);
+  if (due > 0) chips.push('<button type="button" class="chip-btn" data-fill="' + due + '">Due now · ' + money(due) + '</button>');
+  var start = s.nextDue && s.nextDue > currentToday ? s.nextDue : Ledger.addDays(currentToday, 1);
+  var wk = 0; for (var i = 0; i < 7; i++) { var dd = Ledger.addDays(start, i); var mm = memberById(mid); wk += Ledger.expectedFor(mm, model.members, dd, model.settings); }
+  chips.push('<button type="button" class="chip-btn" data-fill="' + (due + wk) + '">' + (due ? 'Due + next 7 days' : 'Next 7 days') + ' · ' + money(due + wk) + '</button>');
+  f.querySelector('.qchips').innerHTML = chips.join('');
+  var amt = parseFloat(f.querySelector('[name=amount]').value);
+  var date = f.querySelector('[name=date]').value;
+  var pv = f.querySelector('.preview');
+  if (!(amt > 0) || !Ledger.isDate(date)) {
+    pv.innerHTML = '<b>' + esc(mcode(mid)) + '</b> is ' + esc(statusWords(s)) + (s.nextDue ? '. Oldest unpaid day: <b>' + dm(s.nextDue) + '</b>.' : '.');
+    return;
+  }
+  var t = { id: '__preview', date: date, memberId: mid, amount: amt, createdAt: '9999', allocation: { method: 'auto' } };
+  var m2 = Ledger.compute({ members: state.members, settings: state.settings, transactions: state.transactions.concat([t]) }, currentToday);
+  var i2 = m2.info.__preview, s2 = m2.summaries[mid];
+  pv.innerHTML = 'Covers <b>' + esc(range(i2.from, i2.to)) + '</b> · ' + plural(i2.daysTouched, 'day') + '. ' + esc(mcode(mid)) + ' would be <b>' + esc(statusWords(s2)) + '</b>.';
+}
+
+/* ---------- CALENDAR ---------- */
+function renderCalendar() {
+  var upcoming = $('#calUpcoming').checked;
+  var lastAlloc = model.settings.startDate;
+  model.days.forEach(function (d) { model.members.forEach(function (m) { if (d.m[m.id].allocated > 0 && d.date > lastAlloc) lastAlloc = d.date; }); });
+  var end = upcoming ? Ledger.addDays(currentToday, 14) : currentToday;
+  if (upcoming && lastAlloc > end) end = lastAlloc;
+  var days = model.days.filter(function (d) { return d.date <= end; });
+  if (end > (model.days.length ? model.days[model.days.length - 1].date : '')) {
+    days = days.concat(upcomingDays(days.length ? Ledger.addDays(days[days.length - 1].date, 1) : model.settings.startDate, end));
+  }
+  var ms = calMember === 'all' ? model.members : model.members.filter(function (m) { return m.id === calMember; });
+  if (!days.length) { $('#calBody').innerHTML = '<div class="card empty"><b>The schedule starts on ' + esc(dm(model.settings.startDate, true)) + '</b>Days will appear here from then.</div>'; return; }
+
+  // wide table
+  var head1 = '<tr><th class="l" rowspan="2">Date</th><th class="l" rowspan="2">Day</th>' + ms.map(function (m) { return '<th class="grp sep" colspan="4">' + badge(m.id, true) + '</th>'; }).join('') + '</tr>';
+  var head2 = '<tr>' + ms.map(function () { return '<th class="sep">Expected</th><th>Deposited</th><th>Allocated</th><th>Balance</th>'; }).join('') + '</tr>';
+  var rows = [], cards = [];
+  var wkTotals = null;
+  days.forEach(function (d, idx) {
+    var isMon = d.dow === 1 || idx === 0;
+    if (isMon) {
+      var weekEnd = Ledger.addDays(d.date, (7 - d.dow) % 7);
+      var wkExp = ms.map(function (m) {
+        var e = 0, p = 0;
+        days.forEach(function (x) { if (x.date >= d.date && x.date <= weekEnd) { e += x.m[m.id].expected; p += x.m[m.id].deposited; } });
+        return m.code + ' ' + num(p) + ' / ' + num(e);
+      }).join(' · ');
+      rows.push('<tr class="week"><td colspan="' + (2 + ms.length * 4) + '">Week of ' + esc(dm(d.date)) + ' <span class="muted" style="font-weight:500">· deposited / expected: ' + esc(wkExp) + '</span></td></tr>');
+      cards.push('<div class="wk"><span>Week of ' + esc(dm(d.date)) + '</span></div>');
+    }
+    var cls = (d.isSunday ? 'sun ' : '') + (d.date === currentToday ? 'today ' : '') + (d.date > currentToday ? 'future' : '');
+    var tr = '<tr class="' + cls + '" id="cal-' + d.date + '"><td class="l"><b>' + esc(dm(d.date)) + '</b>' + (d.date === currentToday ? '<span class="today-tag">Today</span>' : '') + '</td><td class="l">' + dayName(d.date) + (d.isSunday ? '<span class="sun-tag">Sun rule</span>' : '') + '</td>';
+    var cardRows = '';
+    ms.forEach(function (m) {
+      var c = d.m[m.id];
+      var st = cellStatus(d, c);
+      tr += '<td class="sep">' + num(c.expected) + '</td><td>' + (c.deposited ? '<span class="dep">' + num(c.deposited) + '</span>' : '<span class="muted">—</span>') + '</td><td>' + (c.allocated ? num(c.allocated) : '<span class="muted">0</span>') + '</td><td>' + st.html + '</td>';
+      cardRows += '<div class="day-row">' + badge(m.id, true) + '<span class="nums">Exp <b>' + num(c.expected) + '</b> · Alloc <b>' + num(c.allocated) + '</b>' + (c.deposited ? ' · Deposited <b>' + num(c.deposited) + '</b>' : '') + '</span>' + st.html + '</div>';
+    });
+    rows.push(tr + '</tr>');
+    cards.push('<div class="day ' + cls + '" id="calc-' + d.date + '"><div class="day-date"><b>' + (+d.date.slice(8)) + '</b><span>' + MONTHS[+d.date.slice(5, 7) - 1] + '</span><em>' + (d.date === currentToday ? 'Today' : dayName(d.date)) + '</em></div><div class="day-rows">' + cardRows + '</div></div>');
+  });
+  var foot = '<tr><td class="l" colspan="2">To date</td>' + ms.map(function (m) {
+    var s = model.summaries[m.id];
+    var alloc = 0; model.days.forEach(function (d) { if (d.date <= currentToday) alloc += d.m[m.id].allocated; });
+    return '<td class="sep">' + num(s.expectedToDate) + '</td><td>' + num(s.contributed) + '</td><td>' + num(alloc) + '</td><td class="' + (s.outstanding ? 'neg' : 'pos') + '">' + (s.outstanding ? '−' + num(s.outstanding) : '✓ 0') + '</td>';
+  }).join('') + '</tr>';
+  $('#calBody').innerHTML =
+    '<div class="only-wide tbl-wrap"><table class="tbl"><thead>' + head1 + head2 + '</thead><tbody>' + rows.join('') + '</tbody><tfoot>' + foot + '</tfoot></table></div>' +
+    '<div class="only-narrow days">' + cards.join('') + '</div>';
+  var rule = describeSunday(ruleSettings());
+  $('#calIntro').textContent = 'What each member owes each day, what they deposited, and how deposits were spread across the days. Sundays: ' + rule + '.';
+}
+function upcomingDays(from, to) {
+  var out = [];
+  for (var dt = from; dt <= to; dt = Ledger.addDays(dt, 1)) {
+    var d = { date: dt, dow: Ledger.dow(dt), isSunday: Ledger.dow(dt) === 0, isFuture: dt > currentToday, m: {} };
+    model.members.forEach(function (m) { d.m[m.id] = { expected: Ledger.expectedFor(m, model.members, dt, model.settings), deposited: 0, allocated: 0, allocs: [] }; });
+    out.push(d);
+  }
+  return out;
+}
+function cellStatus(d, c) {
+  var v = c.allocated - c.expected;
+  if (c.expected === 0 && c.allocated === 0) return { html: '<span class="st up">Nothing due</span>' };
+  if (d.date > currentToday) {
+    if (v >= 0) return { html: '<span class="st pre">✓ Prepaid</span>' };
+    if (c.allocated > 0) return { html: '<span class="st part">' + num(c.allocated) + ' prepaid</span>' };
+    return { html: '<span class="st up">Upcoming</span>' };
+  }
+  if (v >= 0) return { html: '<span class="st ok">✓ Covered</span>' };
+  if (c.allocated > 0) return { html: '<span class="st part">−' + num(-v) + ' due</span>' };
+  return { html: '<span class="st due">−' + num(-v) + (d.date === currentToday ? ' due today' : ' due') + '</span>' };
+}
+
+/* ---------- TRANSACTIONS ---------- */
+function filteredTx() {
+  var f = txFilter;
+  var list = model.transactions.filter(function (t) {
+    var i = model.info[t.id];
+    if (f.member !== 'all' && t.memberId !== f.member) return false;
+    if (f.from && t.date < f.from) return false;
+    if (f.to && t.date > f.to) return false;
+    if (f.min !== '' && +t.amount < +f.min) return false;
+    if (f.max !== '' && +t.amount > +f.max) return false;
+    if (f.status === 'allocated' && !(i.status === 'allocated' || i.status === 'prepaid')) return false;
+    if (f.status === 'unallocated' && !(i.status === 'unallocated' || i.status === 'partial')) return false;
+    return true;
+  });
+  if (f.sort === 'desc') list = list.slice().reverse();
+  return list;
+}
+function renderTx() {
+  // monthly totals
+  var months = {};
+  model.transactions.forEach(function (t) {
+    var k = t.date.slice(0, 7);
+    if (!months[k]) { months[k] = { total: 0, n: 0, m: {} }; }
+    months[k].total += +t.amount; months[k].n++;
+    months[k].m[t.memberId] = (months[k].m[t.memberId] || 0) + +t.amount;
+  });
+  var keys = Object.keys(months).sort().reverse();
+  $('#monthSums').innerHTML = keys.map(function (k) {
+    var mo = months[k];
+    return '<div class="msum"><span class="label">' + MONTHS_LONG[+k.slice(5) - 1] + ' ' + k.slice(0, 4) + '</span><b>' + money(mo.total) + '</b><div>' +
+      model.members.map(function (m) { return '<span><i class="dot" style="background:' + mcolor(m.id) + '"></i> ' + esc(m.code) + ' ' + num(mo.m[m.id] || 0) + '</span>'; }).join('') +
+      '<span>' + plural(mo.n, 'deposit') + '</span></div></div>';
+  }).join('');
+
+  var list = filteredTx();
+  var sum = list.reduce(function (a, t) { return a + +t.amount; }, 0);
+  $('#fCount').textContent = plural(list.length, 'transaction') + ' · ' + money(sum);
+  if (!list.length) {
+    $('#txBody').innerHTML = '<div class="card empty"><b>' + (model.transactions.length ? 'No transactions match these filters' : 'No transactions yet') + '</b>' + (model.transactions.length ? 'Clear the filters to see everything.' : 'Add the first deposit with “Add transaction”.') + '</div>';
+    return;
+  }
+  var rows = list.map(function (t) {
+    var i = model.info[t.id];
+    return '<tr class="click" data-open="' + esc(t.id) + '" tabindex="0"><td class="l">' + esc(dm(t.date, true)) + '</td><td class="l">' + badge(t.memberId, true) + '</td><td><b>' + money(t.amount) + '</b></td>' +
+      '<td class="l mono">' + (t.reference ? esc(t.reference) : '<span class="muted">—</span>') + '</td>' +
+      '<td class="l wrapcell">' + esc(shownDetails(t)) + (t.note ? '<div class="muted" style="font-size:12px">' + esc(t.note) + '</div>' : '') + '</td>' +
+      '<td class="l">' + esc(allocText(t)) + '</td><td class="l">' + txStatusPill(i) + '</td></tr>';
+  }).join('');
+  var cards = list.map(function (t) {
+    var i = model.info[t.id];
+    return '<button class="lrow" data-open="' + esc(t.id) + '">' + badge(t.memberId) +
+      '<span style="min-width:0"><span class="t1">' + esc(longDate(t.date)) + '</span>' +
+      '<span class="t2" style="display:block">' + esc(allocText(t)) + '</span>' +
+      '<span class="t2" style="display:block">' + (t.reference ? '<span class="mono">' + esc(t.reference) + '</span> · ' : '') + esc(shownDetails(t) || t.note || '') + '</span></span>' +
+      '<span class="amt">' + money(t.amount) + '<small>' + (i.status === 'unallocated' ? 'Unallocated' : i.status === 'partial' ? 'Partly allocated' : 'Allocated') + '</small></span></button>';
+  }).join('');
+  $('#txBody').innerHTML =
+    '<div class="only-wide tbl-wrap"><table class="tbl"><thead><tr><th class="l">Date</th><th class="l">Member</th><th>Amount</th><th class="l">Reference</th><th class="l">Description</th><th class="l">Allocated to</th><th class="l">Status</th></tr></thead><tbody>' + rows +
+    '</tbody><tfoot><tr><td class="l" colspan="2">Shown</td><td>' + money(sum) + '</td><td colspan="4"></td></tr></tfoot></table></div>' +
+    '<div class="only-narrow card card-pad"><div class="list">' + cards + '</div></div>';
+}
+
+/* ---------- REPORTS ---------- */
+function renderReports() {
+  var t = model.totals, S = model.summaries;
+  var tiles = [
+    ['Total account balance', money(t.balance), model.settings.balanceMode === 'opening_plus' ? 'Opening balance + deposits' : 'Sum of all deposits'],
+  ];
+  model.members.forEach(function (m) { tiles.push([m.code + ' total', money(S[m.id].contributed), plural(S[m.id].txCount, 'deposit')]); });
+  tiles.push(['Total expected', money(t.expectedToDate), 'Schedule up to ' + dm(currentToday)]);
+  tiles.push(['Total actually deposited', money(t.deposits), 'All recorded deposits']);
+  tiles.push(['Total outstanding', money(t.outstanding), t.outstanding ? 'Unpaid scheduled days' : 'Every due day is covered']);
+  model.members.forEach(function (m) {
+    var s = S[m.id];
+    tiles.push([m.code + ' variance', '<span class="' + (s.variance > 0 ? 'pos' : s.variance < 0 ? 'neg' : '') + '">' + signed(s.variance) + '</span>', statusWords(s).replace(/^./, function (c) { return c.toUpperCase(); })]);
+  });
+  $('#kpis').innerHTML = tiles.map(function (x) { return '<div class="kpi"><span class="label">' + esc(x[0]) + '</span><b>' + x[1] + '</b><small>' + esc(x[2]) + '</small></div>'; }).join('');
+  $('#printHead').innerHTML = '<h1 style="font-size:22px">Savings Ledger report</h1><p>' + esc(model.members.map(function (m) { return m.code; }).join(' · ')) + ' · ' + esc(longDate(currentToday)) + '</p>';
+  renderChart();
+  renderPeriods();
+}
+function renderPeriods() {
+  var through = currentToday;
+  var ps = Ledger.periods(model, period, through);
+  $('#periodTitle').textContent = period === 'day' ? 'Daily report' : period === 'week' ? 'Weekly report' : 'Monthly report';
+  var ms = model.members;
+  var head = '<tr><th class="l" rowspan="2">' + (period === 'day' ? 'Date' : period === 'week' ? 'Week (Mon–Sun)' : 'Month') + '</th>' +
+    ms.map(function (m) { return '<th class="grp sep" colspan="3">' + badge(m.id, true) + '</th>'; }).join('') + '<th class="grp sep" colspan="2">Account</th></tr><tr>' +
+    ms.map(function () { return '<th class="sep">Expected</th><th>Deposited</th><th>Variance</th>'; }).join('') + '<th class="sep">Deposits</th><th>Balance</th></tr>';
+  var rows = ps.slice().reverse().map(function (p) {
+    var label = period === 'day' ? dayName(p.key) + ' ' + dm(p.key) : period === 'week' ? range(p.key, Ledger.addDays(p.key, 6)) : MONTHS_LONG[+p.key.slice(5) - 1] + ' ' + p.key.slice(0, 4);
+    var sun = period === 'day' && Ledger.dow(p.key) === 0;
+    return '<tr class="' + (sun ? 'sun' : '') + (p.key === currentToday ? ' today' : '') + '"><td class="l">' + esc(label) + '</td>' + ms.map(function (m) {
+      var x = p.m[m.id]; var v = x.deposited - x.expected;
+      return '<td class="sep">' + num(x.expected) + '</td><td>' + (x.deposited ? num(x.deposited) : '<span class="muted">—</span>') + '</td><td class="' + (v > 0 ? 'pos' : v < 0 ? 'neg' : '') + '">' + (v > 0 ? '+' : v < 0 ? '−' : '') + num(Math.abs(v)) + '</td>';
+    }).join('') + '<td class="sep">' + num(p.deposits) + '</td><td><b>' + num(p.balance) + '</b></td></tr>';
+  }).join('');
+  var foot = '<tr><td class="l">Total</td>' + ms.map(function (m) {
+    var e = 0, d = 0; ps.forEach(function (p) { e += p.m[m.id].expected; d += p.m[m.id].deposited; });
+    var v = d - e;
+    return '<td class="sep">' + num(e) + '</td><td>' + num(d) + '</td><td class="' + (v > 0 ? 'pos' : v < 0 ? 'neg' : '') + '">' + (v > 0 ? '+' : v < 0 ? '−' : '') + num(Math.abs(v)) + '</td>';
+  }).join('') + '<td class="sep">' + num(model.totals.deposits) + '</td><td>' + num(model.totals.balance) + '</td></tr>';
+  $('#periodBody').innerHTML = ps.length ? '<div class="tbl-wrap" style="box-shadow:none"><table class="tbl"><thead>' + head + '</thead><tbody>' + rows + '</tbody><tfoot>' + foot + '</tfoot></table></div>' :
+    '<div class="empty"><b>Nothing to report yet</b>Reports fill in from the start date.</div>';
+}
+
+/* ----- chart ----- */
+var chartData = null;
+function renderChart() {
+  var box = $('#chart');
+  var showExp = $('#showExpected').checked;
+  var lastTx = model.transactions.length ? model.transactions[model.transactions.length - 1].date : currentToday;
+  var end = lastTx > currentToday ? lastTx : currentToday;
+  var days = model.days.filter(function (d) { return d.date <= end; });
+  var ms = model.members;
+  var legend = ms.map(function (m) { return '<span><i style="background:' + mcolor(m.id) + '"></i>' + esc(m.code) + ' deposits</span>'; }).join('') +
+    '<span><i style="background:var(--ink)"></i>Combined balance</span>' +
+    (showExp ? ms.map(function (m) { return '<span style="color:' + mcolor(m.id) + '"><i class="dash"></i><span style="color:var(--ink-2)">' + esc(m.code) + ' schedule</span></span>'; }).join('') : '');
+  $('#chartLegend').innerHTML = legend;
+  if (days.length < 2) { box.innerHTML = '<div class="empty">The chart appears after the second day of the schedule.</div>'; return; }
+  var pre = {}; ms.forEach(function (m) { pre[m.id] = 0; });
+  model.transactions.forEach(function (t) { if (t.date < model.settings.startDate && pre[t.memberId] != null) pre[t.memberId] += +t.amount; });
+  var opening = model.settings.balanceMode === 'opening_plus' ? model.settings.openingBalance : 0;
+  var series = {}, exp = {}, total = [];
+  ms.forEach(function (m) { series[m.id] = []; exp[m.id] = []; });
+  var run = {}, erun = {}; ms.forEach(function (m) { run[m.id] = pre[m.id]; erun[m.id] = 0; });
+  days.forEach(function (d) {
+    var tot = opening;
+    ms.forEach(function (m) { run[m.id] += d.m[m.id].deposited; erun[m.id] += d.m[m.id].expected; series[m.id].push(run[m.id]); exp[m.id].push(erun[m.id]); tot += run[m.id]; });
+    total.push(tot);
+  });
+  var W = Math.max(300, box.clientWidth || 600), narrow = W < 560;
+  var H = narrow ? 240 : 300, L = 54, R = narrow ? 44 : 78, T = 12, B = 28;
+  var maxV = Math.max.apply(null, total.concat(showExp ? ms.map(function (m) { return exp[m.id][exp[m.id].length - 1]; }) : [0]).concat([1]));
+  var step = niceStep(maxV / 4); var yMax = Math.ceil(maxV / step) * step;
+  var n = days.length;
+  var x = function (i) { return L + (W - L - R) * (i / (n - 1)); };
+  var y = function (v) { return T + (H - T - B) * (1 - v / yMax); };
+  var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Cumulative deposits over time"><g class="grid">';
+  for (var v = 0; v <= yMax + 0.001; v += step) svg += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + y(v) + '" y2="' + y(v) + '"/><text x="' + (L - 8) + '" y="' + (y(v) + 4) + '" text-anchor="end">' + shortNum(v) + '</text>';
+  svg += '</g><line class="axis" x1="' + L + '" x2="' + (W - R) + '" y1="' + y(0) + '" y2="' + y(0) + '"/>';
+  var every = narrow ? 14 : 7;
+  days.forEach(function (d, i) { if (d.dow === 1 && (i % every === 0 || every === 7) || i === 0) { if (i === 0 || d.dow === 1 && (narrow ? Math.round(i / 7) % 2 === 0 : true)) svg += '<text x="' + x(i) + '" y="' + (H - 8) + '" text-anchor="middle">' + dm(d.date) + '</text>'; } });
+  var ti = days.findIndex(function (d) { return d.date === currentToday; });
+  if (ti >= 0) svg += '<line x1="' + x(ti) + '" x2="' + x(ti) + '" y1="' + T + '" y2="' + y(0) + '" stroke="var(--accent)" stroke-dasharray="3 3"/><text x="' + x(ti) + '" y="' + (T + 10) + '" text-anchor="' + (ti > n * 0.85 ? 'end' : 'middle') + '" style="fill:var(--accent);font-weight:600" dx="' + (ti > n * 0.85 ? -4 : 0) + '">Today</text>';
+  function stepPath(arr) { var p = 'M' + x(0) + ' ' + y(arr[0]); for (var i = 1; i < arr.length; i++) p += 'H' + x(i) + 'V' + y(arr[i]); return p; }
+  function linePath(arr) { return arr.map(function (v, i) { return (i ? 'L' : 'M') + x(i) + ' ' + y(v); }).join(''); }
+  if (showExp) ms.forEach(function (m) { svg += '<path d="' + linePath(exp[m.id]) + '" fill="none" stroke="' + mcolor(m.id) + '" stroke-width="1.5" stroke-dasharray="4 4" opacity=".75"/>'; });
+  ms.forEach(function (m) { svg += '<path d="' + stepPath(series[m.id]) + '" fill="none" stroke="' + mcolor(m.id) + '" stroke-width="2" stroke-linejoin="round"/>'; });
+  svg += '<path d="' + stepPath(total) + '" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/>';
+  // direct end labels, nudged apart
+  var ends = ms.map(function (m) { return { label: m.code, v: series[m.id][n - 1], c: mcolor(m.id) }; }).concat([{ label: narrow ? 'All' : 'Combined', v: total[n - 1], c: 'var(--ink)' }]);
+  ends.sort(function (a, b) { return y(a.v) - y(b.v); });
+  var lastY = -99;
+  ends.forEach(function (e) { var yy = Math.max(y(e.v) + 4, lastY + 13); lastY = yy; svg += '<circle cx="' + x(n - 1) + '" cy="' + y(e.v) + '" r="3.5" fill="' + e.c + '" stroke="var(--surface)" stroke-width="2"/><text x="' + (x(n - 1) + 8) + '" y="' + yy + '" style="fill:var(--ink-2);font-weight:600">' + esc(e.label) + '</text>'; });
+  svg += '<g id="hover" style="display:none"><line id="hLine" y1="' + T + '" y2="' + y(0) + '" stroke="var(--line-strong)"/></g>';
+  svg += '<rect id="hit" x="' + L + '" y="' + T + '" width="' + (W - L - R) + '" height="' + (H - T - B) + '" fill="transparent"/></svg><div class="tip" id="tip" hidden></div>';
+  box.innerHTML = svg;
+  chartData = { days: days, series: series, exp: exp, total: total, x: x, y: y, W: W, n: n, L: L, R: R, showExp: showExp };
+  var hit = $('#hit', box);
+  function move(ev) {
+    var rect = box.querySelector('svg').getBoundingClientRect();
+    var px = (ev.clientX - rect.left) * (W / rect.width);
+    var i = Math.round((px - L) / ((W - L - R) / (n - 1))); i = Math.max(0, Math.min(n - 1, i));
+    var g = $('#hover', box); g.style.display = '';
+    $('#hLine', box).setAttribute('x1', x(i)); $('#hLine', box).setAttribute('x2', x(i));
+    $$('.hdot', box).forEach(function (d) { d.remove(); });
+    var dots = ms.map(function (m) { return [series[m.id][i], mcolor(m.id)]; }).concat([[total[i], 'var(--ink)']]);
+    dots.forEach(function (d) { var c = document.createElementNS('http://www.w3.org/2000/svg', 'circle'); c.setAttribute('class', 'hdot'); c.setAttribute('cx', x(i)); c.setAttribute('cy', y(d[0])); c.setAttribute('r', 4.5); c.setAttribute('fill', d[1]); c.setAttribute('stroke', 'var(--surface)'); c.setAttribute('stroke-width', 2); g.appendChild(c); });
+    var tip = $('#tip', box);
+    tip.innerHTML = '<div style="font-weight:700;margin-bottom:4px">' + esc(longDate(days[i].date)) + '</div>' + ms.map(function (m) {
+      return '<div class="tr"><span><i class="dot" style="background:' + mcolor(m.id) + '"></i>' + esc(m.code) + '</span><b>' + money(series[m.id][i]) + '</b></div>' +
+        (showExp ? '<div class="tr" style="font-size:11.5px"><span style="padding-left:16px">schedule</span><span>' + money(exp[m.id][i]) + '</span></div>' : '');
+    }).join('') + '<div class="tr" style="border-top:1px solid var(--line);margin-top:4px;padding-top:4px"><span>Balance</span><b>' + money(total[i]) + '</b></div>';
+    tip.hidden = false;
+    var bw = box.clientWidth, sx = x(i) * (rect.width / W);
+    var left = sx + 14; if (left + 190 > bw) left = sx - 14 - tip.offsetWidth;
+    tip.style.left = Math.max(0, left) + 'px'; tip.style.top = '10px';
+  }
+  hit.addEventListener('pointermove', move);
+  hit.addEventListener('pointerdown', move);
+  hit.addEventListener('pointerleave', function () { $('#hover', box).style.display = 'none'; $('#tip', box).hidden = true; });
+}
+function niceStep(raw) { if (raw <= 0) return 1; var p = Math.pow(10, Math.floor(Math.log10(raw))); var f = raw / p; return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 2.5 ? 2.5 : f <= 5 ? 5 : 10) * p; }
+function shortNum(v) { return v >= 1e6 ? (v / 1e6).toFixed(v % 1e6 ? 1 : 0) + 'M' : v >= 1000 ? (v / 1000).toFixed(v % 1000 ? 1 : 0) + 'k' : String(v); }
+
+/* ---------- SETTINGS ---------- */
+function ruleLabels(s) {
+  var c = s.currency || 'KES';
+  return {
+    one_high_other_normal: ['One member pays ' + c + ' ' + num(s.sundayHighAmount) + ', other pays ' + c + ' ' + num(s.dailyAmount), 'The responsible member pays the higher amount; everyone else pays the normal daily amount.'],
+    one_high_only: ['Only one member pays ' + c + ' ' + num(s.sundayHighAmount), 'The responsible member pays the higher amount; nobody else owes anything that Sunday.'],
+    custom: ['Custom', 'Set a Sunday amount for each member.']
+  };
+}
+function ruleSettings() { return settingsDirty ? readSettingsForm() : Ledger.normSettings(state.settings); }
+function describeSunday(s) {
+  var ms = Ledger.activeMembers(state.members);
+  if (s.sundayRule === 'custom') return ms.map(function (m) { var v = s.sundayCustom && s.sundayCustom[m.id]; return m.code + ' ' + cur() + ' ' + num(v == null || v === '' ? s.dailyAmount : v); }).join(', ');
+  var resp = ms.filter(function (m) { return m.id === s.sundayResponsible; })[0] || ms[0];
+  var who = s.sundayAlternate ? 'alternating, starting with ' + (resp ? resp.code : '') : (resp ? resp.code : '');
+  return who + ' pays ' + cur() + ' ' + num(s.sundayHighAmount) + (s.sundayRule === 'one_high_other_normal' ? ', others ' + cur() + ' ' + num(s.dailyAmount) : ', others nothing');
+}
+function fillSettings() {
+  var s = Ledger.normSettings(state.settings);
+  $('#sStart').value = s.startDate; $('#sCurrency').value = s.currency; $('#sDaily').value = s.dailyAmount;
+  $('#sBalanceMode').value = s.balanceMode; $('#sOpening').value = s.openingBalance;
+  $('#sHigh').value = s.sundayHighAmount; $('#sAlt').checked = !!s.sundayAlternate;
+  var ms = Ledger.activeMembers(state.members);
+  $('#sResp').innerHTML = ms.map(function (m) { return '<option value="' + esc(m.id) + '"' + (m.id === s.sundayResponsible ? ' selected' : '') + '>' + esc(m.code) + '</option>'; }).join('');
+  var labels = ruleLabels(s);
+  $('#ruleOpts').innerHTML = Object.keys(labels).map(function (k) {
+    return '<label class="rule-opt"><input type="radio" name="sRule" value="' + k + '"' + (s.sundayRule === k ? ' checked' : '') + '><span><b>' + esc(labels[k][0]) + '</b><small>' + esc(labels[k][1]) + '</small></span></label>';
+  }).join('');
+  $('#customWrap').innerHTML = '<div class="row2">' + ms.map(function (m) {
+    var v = s.sundayCustom && s.sundayCustom[m.id] != null ? s.sundayCustom[m.id] : s.dailyAmount;
+    return '<label class="field"><span>' + esc(m.code) + ' pays on Sundays</span><div class="amount-input"><b class="curLbl">' + esc(s.currency) + '</b><input class="input" type="number" min="0" step="1" data-custom="' + esc(m.id) + '" value="' + esc(v) + '"></div></label>';
+  }).join('') + '</div>';
+  $('#memberEdit').innerHTML = ms.map(function (m) {
+    return '<div class="member-edit">' + badge(m.id) +
+      '<label class="field"><span>Initials</span><input class="input" data-mcode="' + esc(m.id) + '" maxlength="6" value="' + esc(m.code) + '"></label>' +
+      '<label class="field"><span>Name in shared summaries</span><input class="input" data-mname="' + esc(m.id) + '" maxlength="24" placeholder="' + esc(m.code) + '" value="' + esc(shareName(m)) + '"></label>' +
+      '<label class="field"><span>Own daily amount</span><input class="input" type="number" min="0" step="1" data-mdaily="' + esc(m.id) + '" placeholder="Uses normal" value="' + (m.dailyAmount == null ? '' : esc(m.dailyAmount)) + '"></label></div>';
+  }).join('');
+  settingsDirty = false; $('#settingsBar').hidden = true;
+  renderSettingsLive();
+}
+function readSettingsForm() {
+  var base = Ledger.normSettings(state.settings);
+  var custom = {}; $$('[data-custom]').forEach(function (i) { custom[i.getAttribute('data-custom')] = i.value === '' ? null : +i.value; });
+  var rule = ($('input[name=sRule]:checked') || {}).value || base.sundayRule;
+  return Object.assign({}, base, {
+    startDate: $('#sStart').value || base.startDate,
+    currency: ($('#sCurrency').value || 'KES').trim().toUpperCase(),
+    dailyAmount: +$('#sDaily').value || 0,
+    balanceMode: $('#sBalanceMode').value,
+    openingBalance: +$('#sOpening').value || 0,
+    sundayRule: rule,
+    sundayHighAmount: +$('#sHigh').value || 0,
+    sundayResponsible: $('#sResp').value || base.sundayResponsible,
+    sundayAlternate: $('#sAlt').checked,
+    sundayCustom: custom
+  });
+}
+function renderSettingsLive() {
+  var s = settingsDirty ? readSettingsForm() : Ledger.normSettings(state.settings);
+  $('#customWrap').hidden = s.sundayRule !== 'custom';
+  $('#sOpeningWrap').hidden = s.balanceMode !== 'opening_plus';
+  $('#sResp').closest('.field').style.opacity = s.sundayRule === 'custom' ? .5 : 1;
+  $('#sAlt').disabled = s.sundayRule === 'custom';
+  var ms = Ledger.activeMembers(state.members);
+  var dt = Ledger.addDays(currentToday, (7 - Ledger.dow(currentToday)) % 7 || 7);
+  var lines = [];
+  for (var k = 0; k < 2; k++) {
+    var d = Ledger.addDays(dt, k * 7);
+    lines.push('<b>Sun ' + dm(d) + ':</b> ' + ms.map(function (m) { return esc(m.code) + ' ' + esc(s.currency) + ' ' + num(Ledger.expectedFor(m, ms, d, s)); }).join(' · '));
+  }
+  var trial = Ledger.compute({ members: state.members, transactions: state.transactions, settings: s }, currentToday);
+  $('#rulePreview').innerHTML = lines.join('<br>') + '<br><span class="muted">With these settings, expected by today: ' + ms.map(function (m) { return esc(m.code) + ' ' + money(trial.summaries[m.id].expectedToDate); }).join(' · ') + '</span>';
+}
+
+/* ---------- saving ---------- */
+function saveTx(t) {
+  if (!writable) { toast('You can view this ledger but not change it.'); return Promise.reject(); }
+  var p = store.saveTx(t);
+  if (store.kind === 'local') renderAll();
+  return p;
+}
+function deleteTx(id) {
+  var p = store.deleteTx(id);
+  if (store.kind === 'local') renderAll();
+  return p;
+}
+
+/* ---------- modals ---------- */
+var lastFocus = null;
+function openModal(title, bodyEl, opts) {
+  opts = opts || {};
+  lastFocus = document.activeElement;
+  var root = $('#modalRoot');
+  root.innerHTML = '<div class="overlay" role="dialog" aria-modal="true" aria-label="' + esc(title) + '"><div class="sheet"><div class="sheet-head"><h3>' + esc(title) + '</h3><button class="x" aria-label="Close" data-close>×</button></div><div class="sheet-body"></div></div></div>';
+  var body = root.querySelector('.sheet-body');
+  if (typeof bodyEl === 'string') body.innerHTML = bodyEl; else body.appendChild(bodyEl);
+  var ov = root.firstChild;
+  ov.addEventListener('click', function (e) { if (e.target === ov || e.target.closest('[data-close]')) closeModal(); });
+  setTimeout(function () { var f = body.querySelector(opts.focus || 'input:not([type=radio]):not([type=hidden]),select,textarea,button'); if (f) f.focus(); }, 30);
+  return body;
+}
+function closeModal() { $('#modalRoot').innerHTML = ''; if (lastFocus && lastFocus.focus) try { lastFocus.focus(); } catch (e) {} }
+function confirmBox(title, msg, okLabel, danger) {
+  return new Promise(function (resolve) {
+    var body = openModal(title, '<p style="margin:0 0 4px;color:var(--ink-2)">' + msg + '</p><div class="sheet-foot"><button class="btn" data-no>Cancel</button><button class="btn ' + (danger ? 'danger' : 'primary') + '" data-yes>' + esc(okLabel) + '</button></div>', { focus: '[data-no]' });
+    body.querySelector('[data-no]').onclick = function () { closeModal(); resolve(false); };
+    body.querySelector('[data-yes]').onclick = function () { closeModal(); resolve(true); };
+  });
+}
+function openQuick(memberId, amount) {
+  var f = buildQuickForm('modal', { member: memberId, amount: amount });
+  openModal('Record a deposit', f, { focus: '[name=amount]' });
+}
+
+/* Add / edit transaction */
+function openTxForm(existing) {
+  var t = existing ? clone(existing) : { id: uid('tx'), date: currentToday, memberId: model.members[0].id, amount: '', reference: '', details: '', note: '', maskNames: true, source: 'manual', allocation: { method: 'auto' }, createdAt: new Date().toISOString() };
+  var a = t.allocation || { method: 'auto' };
+  var f = document.createElement('form'); f.className = 'stack'; f.setAttribute('autocomplete', 'off');
+  f.innerHTML =
+    (t.source === 'import' ? '<div class="banner" style="background:var(--surface-2);color:var(--ink-2)">This deposit came from the imported bank records. Change it only to correct a mistake.</div>' : '') +
+    '<div class="row2"><label class="field"><span>Date</span><input class="input" type="date" name="date" value="' + esc(t.date) + '" required></label>' +
+    '<div class="field"><span>Member</span><div class="seg">' + segHTML('txm', t.memberId, false) + '</div></div></div>' +
+    '<label class="field"><span>Amount</span><div class="amount-input"><b>' + esc(cur()) + '</b><input class="input" name="amount" type="number" inputmode="decimal" min="1" step="any" value="' + esc(t.amount) + '" required></div></label>' +
+    '<label class="field"><span>Transaction / reference number</span><input class="input mono" name="reference" value="' + esc(t.reference) + '" placeholder="e.g. UIE1C69ACJ"></label>' +
+    '<label class="field"><span>Description / details</span><textarea class="input" name="details" placeholder="Bank or M-Pesa narration">' + esc(t.details) + '</textarea></label>' +
+    '<label class="check"><input type="checkbox" name="maskNames"' + (t.maskNames !== false ? ' checked' : '') + '> <span>Hide personal names in the details <small class="muted">(the text is kept as entered and shown with names replaced by •••)</small></span></label>' +
+    '<label class="field"><span>Note <small>optional</small></span><input class="input" name="note" value="' + esc(t.note) + '"></label>' +
+    '<div class="field"><span>Allocation method</span><div class="seg" id="allocSeg">' +
+      '<label><input type="radio" name="method" value="auto"' + (a.method !== 'manual' ? ' checked' : '') + '><span>Automatic</span></label>' +
+      '<label><input type="radio" name="method" value="manual"' + (a.method === 'manual' ? ' checked' : '') + '><span>Manual</span></label></div>' +
+      '<small>Automatic pays the member’s oldest unpaid days first. Manual lets you pick the days.</small></div>' +
+    '<div class="stack" id="manualBox"><div class="row2"><label class="field"><span>Starting date</span><input class="input" type="date" name="from" value="' + esc(a.from || '') + '"></label>' +
+    '<label class="field"><span>Ending date</span><input class="input" type="date" name="to" value="' + esc(a.to || '') + '"></label></div>' +
+    '<label class="field"><span>Amount for these days <small>blank = whole deposit</small></span><input class="input" type="number" min="0" step="any" name="allocAmount" value="' + (a.amount ? esc(a.amount) : '') + '"></label></div>' +
+    '<div class="preview" aria-live="polite"></div><div class="err" hidden></div>' +
+    '<div class="sheet-foot"><button type="button" class="btn" data-close>Cancel</button><button class="btn primary" type="submit">' + (existing ? 'Save changes' : 'Add transaction') + '</button></div>';
+  function read() {
+    var m = f.method.value;
+    return Object.assign({}, t, {
+      date: f.date.value, memberId: (f.querySelector('input[name=txm]:checked') || {}).value, amount: Math.round(parseFloat(f.amount.value) * 100) / 100,
+      reference: f.reference.value.trim(), details: f.details.value, note: f.note.value.trim(), maskNames: f.maskNames.checked,
+      allocation: m === 'manual' ? { method: 'manual', from: f.from.value, to: f.to.value, amount: f.allocAmount.value ? +f.allocAmount.value : null } : { method: 'auto' }
+    });
+  }
+  function sync() {
+    var x = read();
+    f.querySelector('#manualBox').hidden = x.allocation.method !== 'manual';
+    var pv = f.querySelector('.preview');
+    if (!(x.amount > 0) || !Ledger.isDate(x.date) || !x.memberId) { pv.textContent = 'Enter the date, member and amount to see which days this pays for.'; return; }
+    if (x.allocation.method === 'manual' && !(Ledger.isDate(x.allocation.from) && Ledger.isDate(x.allocation.to))) { pv.textContent = 'Pick the starting and ending dates for this deposit.'; return; }
+    pv.innerHTML = allocPreview(x);
+  }
+  f.addEventListener('input', sync); f.addEventListener('change', sync);
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var x = read(), err = f.querySelector('.err');
+    if (!Ledger.isDate(x.date)) return showErr(err, 'Choose the deposit date.');
+    if (!x.memberId) return showErr(err, 'Choose the member.');
+    if (!(x.amount > 0)) return showErr(err, 'Enter an amount greater than zero.');
+    if (x.allocation.method === 'manual') {
+      if (!Ledger.isDate(x.allocation.from) || !Ledger.isDate(x.allocation.to)) return showErr(err, 'Pick both a starting and an ending date, or switch to Automatic.');
+      if (x.allocation.to < x.allocation.from) return showErr(err, 'The ending date must be on or after the starting date.');
+    }
+    saveTx(x).then(function () { closeModal(); toast(existing ? 'Transaction updated.' : mcode(x.memberId) + ' deposit of ' + money(x.amount) + ' recorded.'); });
+  });
+  openModal(existing ? 'Edit transaction' : 'Add transaction', f, { focus: '[name=amount]' });
+  sync();
+}
+function allocPreview(x) {
+  var list = state.transactions.filter(function (t) { return t.id !== x.id; }).concat([x]);
+  var m2 = Ledger.compute({ members: state.members, settings: state.settings, transactions: list }, currentToday);
+  var i = m2.info[x.id], s = m2.summaries[x.memberId];
+  if (!i) return '';
+  var out = i.from ? 'Covers <b>' + esc(range(i.from, i.to)) + '</b> · ' + plural(i.daysTouched, 'day') + ' · ' + money(i.allocated) + ' allocated' : 'Not allocated to any day';
+  if (i.unallocated) out += ' · <b>' + money(i.unallocated) + '</b> held unallocated';
+  if (x.allocation && x.allocation.method === 'manual' && i.manualLeftover > 0) out += '<br><span class="warn-t">' + money(i.manualLeftover) + ' did not fit in the chosen dates and goes to the oldest unpaid days instead.</span>';
+  out += '<br>' + esc(mcode(x.memberId)) + ' would be <b>' + esc(statusWords(s)) + '</b>, outstanding ' + money(s.outstanding) + '.';
+  return out;
+}
+
+/* View transaction */
+function openTxView(id) {
+  var t = model.transactions.filter(function (x) { return x.id === id; })[0]; if (!t) return;
+  var i = model.info[t.id];
+  var outstandingAfter = Math.max(0, -(i.positionAfter || 0));
+  var aheadAfter = Math.max(0, i.positionAfter || 0);
+  var a = t.allocation || { method: 'auto' };
+  var method = a.method === 'manual' ? 'Manual · ' + range(a.from, a.to) + (a.amount ? ' · ' + money(a.amount) : '') : a.method === 'hold' ? 'Held, not allocated' : 'Automatic · oldest unpaid days first';
+  var html =
+    '<div style="display:flex;align-items:center;gap:10px">' + badge(t.memberId) + '<div><div class="detail-amt">' + money(t.amount) + '</div><div class="muted" style="font-size:14px">' + esc(longDate(t.date)) + '</div></div></div>' +
+    '<div class="stats3"><div><small>Days covered</small><b>' + i.daysTouched + '</b></div><div><small>Paid</small><b>' + money(t.amount) + '</b></div><div><small>' + (aheadAfter ? 'Ahead after' : 'Outstanding after') + '</small><b class="' + (outstandingAfter ? 'neg' : 'pos') + '">' + money(aheadAfter || outstandingAfter) + '</b></div></div>' +
+    '<dl class="kv">' +
+      '<dt>Reference</dt><dd class="mono">' + (t.reference ? esc(t.reference) : '—') + '</dd>' +
+      '<dt>Details</dt><dd><span id="detText">' + (esc(shownDetails(t)) || '—') + '</span>' + (t.details && t.maskNames !== false && maskNames(t.details) !== t.details ? ' <button class="linkbtn" id="revealBtn">Show original</button>' : '') + '</dd>' +
+      (t.note ? '<dt>Note</dt><dd>' + esc(t.note) + '</dd>' : '') +
+      '<dt>Allocation</dt><dd>' + esc(method) + '</dd>' +
+      '<dt>Status</dt><dd>' + txStatusPill(i) + '</dd>' +
+      '<dt>Pays for</dt><dd>' + (i.allocs.length ? '<div class="alloc-days">' + i.allocs.map(function (x) { return '<span class="' + (x.date > currentToday ? 'pre' : '') + '">' + esc(dayName(x.date) + ' ' + dm(x.date)) + ' · ' + num(x.amount) + '</span>'; }).join('') + '</div>' : '—') + '</dd>' +
+      (t.source === 'import' ? '<dt>Source</dt><dd>Imported bank record</dd>' : '') +
+    '</dl>' +
+    '<div class="sheet-foot" data-write><button class="btn ghost" data-del style="color:var(--bad);margin-right:auto">Delete</button><button class="btn" data-realloc>Reallocate</button><button class="btn primary" data-edit>Edit</button></div>';
+  var body = openModal('Transaction', html, { focus: '[data-close]' });
+  var rb = body.querySelector('#revealBtn');
+  if (rb) rb.onclick = function () { body.querySelector('#detText').textContent = t.details; rb.remove(); };
+  body.querySelector('[data-edit]').onclick = function () { closeModal(); openTxForm(t); };
+  body.querySelector('[data-realloc]').onclick = function () { closeModal(); openAllocate(t.memberId, t.id); };
+  body.querySelector('[data-del]').onclick = function () {
+    closeModal();
+    confirmBox('Delete this transaction?', esc(mcode(t.memberId)) + '’s deposit of <b>' + money(t.amount) + '</b> on ' + esc(dm(t.date, true)) + ' will be removed, and the balance and schedule recalculated. This cannot be undone.', 'Delete transaction', true)
+      .then(function (ok) { if (ok) deleteTx(t.id).then(function () { toast('Transaction deleted.'); }); });
+  };
+}
+
+/* Allocate payment */
+function openAllocate(memberId, txId) {
+  memberId = memberId || model.members[0].id;
+  var f = document.createElement('form'); f.className = 'stack'; f.setAttribute('autocomplete', 'off');
+  f.innerHTML =
+    '<div class="field"><span>Member</span><div class="seg">' + segHTML('alm', memberId, false) + '</div></div>' +
+    '<label class="field"><span>Transaction</span><select class="input" name="tx"></select></label>' +
+    '<div class="field"><span>How to allocate</span><div class="rule-opts">' +
+      '<label class="rule-opt"><input type="radio" name="how" value="auto"><span><b>Automatic</b><small>Pay the oldest unpaid days first, then days ahead.</small></span></label>' +
+      '<label class="rule-opt"><input type="radio" name="how" value="manual"><span><b>Specific days</b><small>Choose the dates this deposit pays for.</small></span></label>' +
+      '<label class="rule-opt"><input type="radio" name="how" value="hold"><span><b>Leave unallocated</b><small>Count it in the balance but do not apply it to any day yet.</small></span></label>' +
+    '</div></div>' +
+    '<div class="stack" id="alManual"><label class="field"><span>Amount</span><div class="amount-input"><b>' + esc(cur()) + '</b><input class="input" type="number" min="0" step="any" name="amount"></div></label>' +
+    '<div class="row2"><label class="field"><span>Starting date</span><input class="input" type="date" name="from"></label><label class="field"><span>Ending date</span><input class="input" type="date" name="to"></label></div></div>' +
+    '<div class="preview" aria-live="polite"></div><div class="err" hidden></div>' +
+    '<div class="sheet-foot"><button type="button" class="btn" data-close>Cancel</button><button class="btn primary" type="submit">Save allocation</button></div>';
+  var body;
+  function fillTx(selId) {
+    var mid = (f.querySelector('input[name=alm]:checked') || {}).value;
+    var list = model.transactions.filter(function (t) { return t.memberId === mid; }).slice().reverse();
+    f.tx.innerHTML = list.length ? list.map(function (t) { return '<option value="' + esc(t.id) + '"' + (t.id === selId ? ' selected' : '') + '>' + esc(dm(t.date, true) + ' · ' + money(t.amount) + (t.reference ? ' · ' + t.reference : '')) + '</option>'; }).join('') : '<option value="">No deposits for this member</option>';
+    loadTx();
+  }
+  function loadTx() {
+    var t = model.transactions.filter(function (x) { return x.id === f.tx.value; })[0];
+    if (!t) { sync(); return; }
+    var a = t.allocation || { method: 'auto' };
+    f.querySelector('input[name=how][value=' + (a.method || 'auto') + ']').checked = true;
+    var s = model.summaries[t.memberId];
+    f.amount.value = a.amount || t.amount;
+    f.from.value = a.from || (s && s.nextDue && s.nextDue <= t.date ? s.nextDue : (model.info[t.id].from || t.date));
+    f.to.value = a.to || (model.info[t.id].to || t.date);
+    sync();
+  }
+  function read() {
+    var t = model.transactions.filter(function (x) { return x.id === f.tx.value; })[0]; if (!t) return null;
+    var how = (f.querySelector('input[name=how]:checked') || {}).value || 'auto';
+    var alloc = how === 'manual' ? { method: 'manual', from: f.from.value, to: f.to.value, amount: +f.amount.value > 0 ? Math.min(+f.amount.value, +t.amount) : null } : { method: how };
+    return Object.assign(clone(t), { allocation: alloc });
+  }
+  function sync() {
+    var x = read();
+    var how = (f.querySelector('input[name=how]:checked') || {}).value;
+    f.querySelector('#alManual').hidden = how !== 'manual';
+    var pv = f.querySelector('.preview');
+    if (!x) { pv.textContent = 'This member has no deposits to allocate.'; return; }
+    if (how === 'manual' && !(Ledger.isDate(f.from.value) && Ledger.isDate(f.to.value) && f.to.value >= f.from.value)) { pv.textContent = 'Pick a starting date and an ending date on or after it.'; return; }
+    pv.innerHTML = allocPreview(x);
+  }
+  f.addEventListener('change', function (e) {
+    if (e.target.name === 'alm') fillTx(); else if (e.target.name === 'tx') loadTx(); else sync();
+  });
+  f.addEventListener('input', sync);
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var x = read(), err = f.querySelector('.err');
+    if (!x) return showErr(err, 'Choose a deposit to allocate.');
+    if (x.allocation.method === 'manual' && !(Ledger.isDate(x.allocation.from) && Ledger.isDate(x.allocation.to) && x.allocation.to >= x.allocation.from)) return showErr(err, 'Pick a starting date and an ending date on or after it.');
+    saveTx(x).then(function () { closeModal(); toast('Allocation saved for ' + mcode(x.memberId) + '’s ' + money(x.amount) + ' deposit.'); });
+  });
+  body = openModal('Allocate payment', f, { focus: 'select' });
+  fillTx(txId);
+}
+
+/* ---------- export / import ---------- */
+function saveFile(name, text, mime) {
+  if (downloads) {
+    return downloads.save({ filename: name, data: text }).then(function () { toast(name + ' saved.'); }).catch(function (e) {
+      if (e && e.code === 'declined') return;
+      toast(e && e.code === 'rate_limited' ? 'A save is already waiting for your answer.' : 'This file could not be saved here.');
+    });
+  }
+  try {
+    var blob = new Blob([text], { type: mime });
+    var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
+    document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+    toast(name + ' downloaded.');
+  } catch (e) { toast('This file could not be saved here.'); }
+}
+function csvCell(v) { v = v == null ? '' : String(v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }
+function exportTxCsv() {
+  var rows = [['id', 'date', 'member', 'amount', 'currency', 'reference', 'description', 'note', 'allocation_method', 'allocated_from', 'allocated_to', 'days_covered', 'allocated', 'unallocated', 'status', 'source']];
+  model.transactions.forEach(function (t) {
+    var i = model.info[t.id], a = t.allocation || {};
+    rows.push([t.id, t.date, mcode(t.memberId), t.amount, cur(), t.reference, shownDetails(t), t.note, a.method || 'auto', i.from || '', i.to || '', i.daysTouched, i.allocated, i.unallocated, i.status, t.source || '']);
+  });
+  saveFile('ledger-transactions-' + currentToday + '.csv', rows.map(function (r) { return r.map(csvCell).join(','); }).join('\n'), 'text/csv');
+}
+function exportDaysCsv() {
+  var ms = model.members;
+  var head = ['date', 'day'];
+  ms.forEach(function (m) { head.push(m.code + '_expected', m.code + '_deposited', m.code + '_allocated', m.code + '_variance'); });
+  var rows = [head];
+  model.days.filter(function (d) { return d.date <= currentToday; }).forEach(function (d) {
+    var r = [d.date, dayName(d.date)];
+    ms.forEach(function (m) { var c = d.m[m.id]; r.push(c.expected, c.deposited, c.allocated, c.allocated - c.expected); });
+    rows.push(r);
+  });
+  saveFile('ledger-daily-schedule-' + currentToday + '.csv', rows.map(function (r) { return r.map(csvCell).join(','); }).join('\n'), 'text/csv');
+}
+function exportJson() {
+  var derived = Ledger.derivedTables(model);
+  var data = {
+    app: 'contribution-ledger', schemaVersion: 1, exportedAt: new Date().toISOString(),
+    members: state.members, settings: state.settings, transactions: state.transactions,
+    daily_obligations: derived.daily_obligations, payment_allocations: derived.payment_allocations
+  };
+  saveFile('ledger-backup-' + currentToday + '.json', JSON.stringify(data, null, 2), 'application/json');
+}
+function validateBackup(d) {
+  if (!d || typeof d !== 'object' || !Array.isArray(d.transactions) || !Array.isArray(d.members)) return 'This file is not a ledger backup. Choose a JSON file exported from this app.';
+  if (!d.members.length) return 'The backup has no members.';
+  var ids = {}; d.members.forEach(function (m) { ids[m.id] = 1; });
+  for (var k = 0; k < d.transactions.length; k++) {
+    var t = d.transactions[k];
+    if (!t.id || !Ledger.isDate(t.date) || !(+t.amount > 0) || !ids[t.memberId]) return 'Transaction ' + (k + 1) + ' in the backup is incomplete (needs id, date, member and amount).';
+  }
+  return null;
+}
+function importJson(file) {
+  var r = new FileReader();
+  r.onload = function () {
+    var d; try { d = JSON.parse(r.result); } catch (e) { toast('That file is not valid JSON.'); return; }
+    var problem = validateBackup(d); if (problem) { toast(problem); return; }
+    var total = d.transactions.reduce(function (a, t) { return a + +t.amount; }, 0);
+    confirmBox('Replace the ledger with this backup?', 'The backup' + (d.exportedAt ? ' from <b>' + esc(dm(d.exportedAt.slice(0, 10), true)) + '</b>' : '') + ' has ' + plural(d.transactions.length, 'transaction') + ' totalling <b>' + money(total) + '</b> for ' + esc(d.members.map(function (m) { return m.code; }).join(', ')) + '. Everything currently in the ledger will be replaced.', 'Replace ledger', true)
+      .then(function (ok) {
+        if (!ok) return;
+        var clean = { members: d.members, transactions: d.transactions, settings: Object.assign({}, DEFAULT_SETTINGS, d.settings || {}) };
+        store.replaceAll(clean).then(function () { if (store.kind === 'local') renderAll(); settingsDirty = false; fillSettings(); toast('Backup restored: ' + plural(d.transactions.length, 'transaction') + '.'); });
+      });
+  };
+  r.readAsText(file);
+}
+function reportHtml() {
+  var t = model.totals, S = model.summaries, ms = model.members;
+  var rows = model.transactions.slice().reverse().map(function (x) { return '<tr><td>' + esc(dm(x.date, true)) + '</td><td>' + esc(mcode(x.memberId)) + '</td><td class="r">' + money(x.amount) + '</td><td>' + esc(x.reference || '') + '</td><td>' + esc(allocText(x)) + '</td></tr>'; }).join('');
+  var weeks = Ledger.periods(model, 'week', currentToday).map(function (p) { return '<tr><td>' + esc(range(p.key, Ledger.addDays(p.key, 6))) + '</td>' + ms.map(function (m) { return '<td class="r">' + num(p.m[m.id].expected) + '</td><td class="r">' + num(p.m[m.id].deposited) + '</td>'; }).join('') + '<td class="r">' + num(p.balance) + '</td></tr>'; }).join('');
+  return '<!doctype html><html><head><meta charset="utf-8"><title>Savings Ledger report ' + currentToday + '</title><style>body{font-family:system-ui,sans-serif;color:#111;margin:32px;max-width:900px}h1{font-size:22px;margin:0}p{color:#555}table{border-collapse:collapse;width:100%;margin:10px 0 24px;font-size:13px}td,th{border-bottom:1px solid #ddd;padding:6px 8px;text-align:left}.r{text-align:right}.k{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}.k div{border:1px solid #ddd;border-radius:8px;padding:10px}.k b{display:block;font-size:18px}@media print{body{margin:12mm}}</style></head><body>' +
+    '<h1>Savings Ledger report</h1><p>' + esc(ms.map(function (m) { return m.code; }).join(' · ')) + ' · as of ' + esc(longDate(currentToday)) + ' · ' + esc(describeSunday(model.settings)) + ' on Sundays</p>' +
+    '<div class="k"><div>Account balance<b>' + money(t.balance) + '</b></div>' + ms.map(function (m) { return '<div>' + esc(m.code) + ' total<b>' + money(S[m.id].contributed) + '</b></div>'; }).join('') + '<div>Total expected<b>' + money(t.expectedToDate) + '</b></div><div>Total outstanding<b>' + money(t.outstanding) + '</b></div>' +
+    ms.map(function (m) { return '<div>' + esc(m.code) + ' variance<b>' + signed(S[m.id].variance) + '</b></div>'; }).join('') + '</div>' +
+    '<h2 style="font-size:16px">Weekly</h2><table><tr><th>Week</th>' + ms.map(function (m) { return '<th class="r">' + esc(m.code) + ' expected</th><th class="r">' + esc(m.code) + ' deposited</th>'; }).join('') + '<th class="r">Balance</th></tr>' + weeks + '</table>' +
+    '<h2 style="font-size:16px">Transactions</h2><table><tr><th>Date</th><th>Member</th><th class="r">Amount</th><th>Reference</th><th>Allocated to</th></tr>' + rows + '</table></body></html>';
+}
+
+
+/* ---------- SHARE SUMMARY ---------- */
+var MONTHS_UP = MONTHS_LONG.map(function (x) { return x.toUpperCase(); });
+function shareName(m) { return (m && m.shareName && String(m.shareName).trim()) || (m && DEFAULT_SHARE_NAMES[m.id]) || (m ? m.code : ''); }
+function smsMoney(n) { n = Math.round((+n || 0) * 100) / 100; return (n < 0 ? '-' : '') + cur() + ' ' + num(Math.abs(n)); }
+function dd(s) { return s.slice(8) + ' ' + MONTHS[+s.slice(5, 7) - 1]; }
+function fullDate(s) { return (+s.slice(8)) + ' ' + MONTHS_LONG[+s.slice(5, 7) - 1] + ' ' + s.slice(0, 4); }
+function posWords(v) { return v > 0 ? 'Above schedule by ' + smsMoney(v) : v < 0 ? 'Below schedule by ' + smsMoney(-v) : 'On schedule'; }
+function acctWords(v) { return v > 0 ? 'above scheduled deposits' : v < 0 ? 'below scheduled deposits' : 'on schedule'; }
+function txRef(t) {
+  if (t.reference && String(t.reference).trim()) return String(t.reference).trim();
+  if (t.details && t.maskNames === false && String(t.details).trim()) return String(t.details).trim();
+  return '';
+}
+/* Everything is recomputed from the stored transactions and settings, up to and including asOf. */
+function summaryData(asOf) {
+  var txs = state.transactions.filter(function (t) { return t && Ledger.isDate(t.date) && t.date <= asOf && +t.amount > 0; });
+  var m = Ledger.compute({ members: state.members, settings: state.settings, transactions: txs }, asOf);
+  var people = m.members.map(function (mem) {
+    var s = m.summaries[mem.id];
+    return { id: mem.id, name: shareName(mem), contributed: s.contributed, expected: s.expectedToDate, variance: s.variance, outstanding: s.outstanding };
+  });
+  var expected = people.reduce(function (a, p) { return a + p.expected; }, 0);
+  return { asOf: asOf, model: m, people: people, txs: m.transactions, combined: m.totals.deposits, actual: m.totals.balance, expected: expected, variance: m.totals.balance - expected };
+}
+function buildSummaryText(d, format, withRefs) {
+  var L = [];
+  var nameOf = {}; d.people.forEach(function (p) { nameOf[p.id] = p.name; });
+  if (format === 'short') {
+    L.push('SAVINGS SUMMARY — ' + (+d.asOf.slice(8)) + ' ' + MONTHS[+d.asOf.slice(5, 7) - 1].toUpperCase() + ' ' + d.asOf.slice(0, 4), '');
+    d.people.forEach(function (p) { L.push(p.name + ': ' + smsMoney(p.contributed)); });
+    L.push('Combined: ' + smsMoney(d.combined), '');
+    L.push('Expected total: ' + smsMoney(d.expected));
+    L.push('Actual total: ' + smsMoney(d.actual));
+    L.push('Variance: ' + smsMoney(d.variance) + ' (' + acctWords(d.variance) + ')', '');
+    d.people.forEach(function (p) { L.push(p.name + ': ' + smsMoney(p.expected) + ' expected / ' + smsMoney(p.contributed) + ' deposited'); });
+    L.push('', 'Individual Balances');
+    d.people.forEach(function (p) { L.push(p.name + ': ' + smsMoney(p.variance) + ' (' + (p.variance > 0 ? 'above schedule' : p.variance < 0 ? 'below schedule' : 'on schedule') + ')'); });
+    L.push('', 'Transactions recorded: ' + d.txs.length);
+    return L.join('\n');
+  }
+  L.push('SAVINGS ACCOUNT SUMMARY', 'As at: ' + fullDate(d.asOf), '', 'Transactions');
+  if (!d.txs.length) L.push('No deposits recorded up to this date.');
+  else {
+    /* One section per person, in the order they first deposited. */
+    var multiYear = d.txs[0].date.slice(0, 4) !== d.txs[d.txs.length - 1].date.slice(0, 4);
+    var first = {}; d.txs.forEach(function (t, k) { if (first[t.memberId] == null) first[t.memberId] = k; });
+    var order = d.people.slice().sort(function (a, b) {
+      var fa = first[a.id] == null ? 1e9 : first[a.id], fb = first[b.id] == null ? 1e9 : first[b.id]; return fa - fb;
+    });
+    order.forEach(function (p, idx) {
+      var mine = d.txs.filter(function (t) { return t.memberId === p.id; });
+      if (idx) L.push('');
+      L.push(p.name + ':');
+      if (!mine.length) { L.push('No deposits yet'); return; }
+      mine.forEach(function (t) {
+        var ref = withRefs ? txRef(t) : '';
+        L.push('• ' + dd(t.date) + (multiYear ? ' ' + t.date.slice(0, 4) : '') + ' — ' + smsMoney(t.amount) + (ref ? ' (Ref: ' + ref + ')' : ''));
+      });
+    });
+  }
+  L.push('', 'Deposit Totals');
+  d.people.forEach(function (p) { L.push(p.name + ': ' + smsMoney(p.contributed)); });
+  L.push('Combined: ' + smsMoney(d.combined));
+  L.push('', 'Account Reconciliation');
+  L.push('Expected by ' + dd(d.asOf) + ': ' + smsMoney(d.expected));
+  L.push('Actual: ' + smsMoney(d.actual));
+  L.push('Variance: ' + smsMoney(d.variance) + ' (' + acctWords(d.variance) + ')');
+  L.push('', 'Individual Position');
+  d.people.forEach(function (p) { L.push(p.name + ': ' + smsMoney(p.contributed) + ' deposited / ' + smsMoney(p.expected) + ' expected'); });
+  L.push('', 'Status');
+  d.people.forEach(function (p) { L.push(p.name + ': ' + posWords(p.variance)); });
+  L.push('', 'Outstanding');
+  d.people.forEach(function (p) { L.push(p.name + ': ' + smsMoney(p.outstanding)); });
+  L.push('', 'Total deposited: ' + smsMoney(d.combined));
+  return L.join('\n');
+}
+function renderShare() {
+  var inp = $('#shDate');
+  if (!share.date) share.date = currentToday;
+  if (inp.value !== share.date) inp.value = share.date;
+  $('#shRefs').checked = share.refs;
+  $('#shfmt-' + share.format).checked = true;
+  var d = summaryData(share.date);
+  share.text = buildSummaryText(d, share.format, share.refs);
+  $('#shText').textContent = share.text;
+  var words = share.text.length.toLocaleString('en-US') + ' characters · ' + plural(d.txs.length, 'transaction');
+  $('#shCount').textContent = words;
+  var vCls = d.variance > 0 ? 'pos' : d.variance < 0 ? 'neg' : '';
+  $('#shFigs').innerHTML =
+    '<div><span>Expected by ' + esc(dm(d.asOf)) + '</span><b>' + money(d.expected) + '</b></div>' +
+    '<div><span>Actual balance</span><b>' + money(d.actual) + '</b></div>' +
+    '<div><span>Variance</span><b class="' + vCls + '">' + signed(d.variance) + '</b></div>' +
+    d.people.map(function (p) { return '<div><span>' + esc(p.name) + '</span><b class="' + (p.variance < 0 ? 'neg' : p.variance > 0 ? 'pos' : '') + '">' + esc(posWords(p.variance).replace(/-KES/, 'KES')) + '</b></div>'; }).join('');
+  $('#shNames').textContent = 'Names in the message: ' + d.people.map(function (p) { return p.name + ' (' + mcode(p.id) + ')'; }).join(', ') + '. Change them in Settings.';
+  var subject = 'Savings account summary — ' + fullDate(d.asOf);
+  var enc = encodeURIComponent(share.text);
+  $('#shWa').href = 'https://wa.me/?text=' + enc;
+  $('#shMail').href = 'mailto:?subject=' + encodeURIComponent(subject) + '&body=' + enc;
+  $('#shSms').href = 'sms:?&body=' + enc;
+  $('#shNative').hidden = !navigator.share;
+}
+function selectSummary() {
+  var el = $('#shText');
+  try { var r = document.createRange(); r.selectNodeContents(el); var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r); } catch (e) {}
+}
+function copyText(text, okMsg) {
+  function fallback() {
+    var ok = false;
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.left = '0'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.focus(); ta.select();
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    ta.remove();
+    if (ok) toast(okMsg);
+    else { selectSummary(); toast('The summary is selected. Press Ctrl+C to copy it.'); }
+  }
+  try {
+    if (navigator.clipboard && window.isSecureContext !== false) navigator.clipboard.writeText(text).then(function () { toast(okMsg); }, fallback);
+    else fallback();
+  } catch (e) { fallback(); }
+}
+$('#shDate').addEventListener('change', function () { if (Ledger.isDate(this.value)) { share.date = this.value; renderShare(); } });
+$('#shFormat').addEventListener('change', function (e) { share.format = e.target.value; renderShare(); });
+$('#shRefs').addEventListener('change', function () { share.refs = this.checked; renderShare(); });
+$('#shCopy').addEventListener('click', function () { copyText(share.text, (share.format === 'short' ? 'Short summary' : 'Summary') + ' copied. Paste it into SMS or WhatsApp.'); });
+$('#shSelect').addEventListener('click', selectSummary);
+$('#shShareBtn').addEventListener('click', function () {
+  var menu = $('#shMenu'); menu.hidden = !menu.hidden;
+  this.setAttribute('aria-expanded', String(!menu.hidden));
+});
+$('#shNative').addEventListener('click', function () {
+  navigator.share({ title: 'Savings account summary', text: share.text }).catch(function (e) { if (!e || e.name !== 'AbortError') toast('Sharing is not available here. Use Copy or WhatsApp instead.'); });
+});
+$('#shTxt').addEventListener('click', function () {
+  saveFile('savings-summary-' + (share.format === 'short' ? 'short-' : '') + share.date + '.txt', share.text.replace(/\n/g, '\r\n'), 'text/plain;charset=utf-8');
+});
+
+/* ---------- events ---------- */
+document.addEventListener('click', function (e) {
+  var v = e.target.closest('[data-view]'); if (v && !e.target.closest('.overlay')) { showView(v.getAttribute('data-view')); return; }
+  var vl = e.target.closest('[data-view-link]'); if (vl) { showView(vl.getAttribute('data-view-link')); return; }
+  var op = e.target.closest('[data-open]'); if (op && !e.target.closest('.overlay')) { openTxView(op.getAttribute('data-open')); return; }
+  var act = e.target.closest('[data-act]'); if (!act) return;
+  var a = act.getAttribute('data-act');
+  if (a === 'lock') { if (window.ledgerLock) window.ledgerLock(); location.reload(); return; }
+  if (a === 'quick') openQuick(act.getAttribute('data-member'), act.getAttribute('data-amount'));
+  else if (a === 'add') openTxForm(null);
+  else if (a === 'allocate') openAllocate(txFilter.member !== 'all' ? txFilter.member : null);
+  else if (a === 'csv-tx') exportTxCsv();
+  else if (a === 'csv-days') exportDaysCsv();
+  else if (a === 'json') exportJson();
+  else if (a === 'import') $('#importFile').click();
+  else if (a === 'print') { showView('reports'); setTimeout(function () { window.print(); }, 60); }
+  else if (a === 'reset') confirmBox('Restore the preloaded data?', 'All transactions and settings in this browser will be replaced with the ' + SEED.transactions.length + ' preloaded deposits (' + money(SEED.transactions.reduce(function (x, t) { return x + t.amount; }, 0)) + ').', 'Restore', true).then(function (ok) {
+    if (ok) store.replaceAll(clone(SEED)).then(function () { settingsDirty = false; renderAll(); fillSettings(); toast('Preloaded data restored.'); });
+  });
+});
+document.addEventListener('keydown', function (e) {
+  if (e.key === 'Escape' && $('#modalRoot').firstChild) closeModal();
+  if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('tr[data-open]')) { e.preventDefault(); openTxView(e.target.getAttribute('data-open')); }
+});
+$('#importFile').addEventListener('change', function () { if (this.files[0]) importJson(this.files[0]); this.value = ''; });
+$('#calMember').addEventListener('change', function (e) { calMember = e.target.value; renderCalendar(); });
+$('#calUpcoming').addEventListener('change', renderCalendar);
+$('#jumpToday').addEventListener('click', function () {
+  var el = document.getElementById(window.matchMedia('(min-width:860px)').matches ? 'cal-' + currentToday : 'calc-' + currentToday);
+  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+});
+$('#fMember').addEventListener('change', function (e) { txFilter.member = e.target.value; renderTx(); });
+[['#fFrom', 'from'], ['#fTo', 'to'], ['#fMin', 'min'], ['#fMax', 'max'], ['#fStatus', 'status'], ['#fSort', 'sort']].forEach(function (p) {
+  $(p[0]).addEventListener('input', function () { txFilter[p[1]] = this.value; renderTx(); });
+});
+$('#fClear').addEventListener('click', function () {
+  txFilter = { member: 'all', from: '', to: '', min: '', max: '', status: '', sort: 'desc' };
+  $('#fFrom').value = $('#fTo').value = $('#fMin').value = $('#fMax').value = $('#fStatus').value = ''; $('#fSort').value = 'desc';
+  renderSegs(); renderTx();
+});
+$('#periodSeg').addEventListener('change', function (e) { period = e.target.value; renderPeriods(); });
+$('#showExpected').addEventListener('change', renderChart);
+var settingsForm = $('#settingsForm');
+settingsForm.addEventListener('input', function () { settingsDirty = true; $('#settingsBar').hidden = false; renderSettingsLive(); });
+settingsForm.addEventListener('change', function () { settingsDirty = true; $('#settingsBar').hidden = false; renderSettingsLive(); });
+$('#settingsDiscard').addEventListener('click', function () { settingsDirty = false; fillSettings(); });
+settingsForm.addEventListener('submit', function (e) {
+  e.preventDefault();
+  var s = readSettingsForm();
+  if (!Ledger.isDate(s.startDate)) { toast('Choose a valid start date.'); return; }
+  var members = clone(state.members).map(function (m) {
+    var c = $('[data-mcode="' + m.id + '"]'), d = $('[data-mdaily="' + m.id + '"]'), nm = $('[data-mname="' + m.id + '"]');
+    if (nm) m.shareName = nm.value.trim();
+    if (c && c.value.trim()) m.code = c.value.trim().toUpperCase();
+    if (d) m.dailyAmount = d.value === '' ? null : +d.value;
+    return m;
+  });
+  settingsDirty = false; $('#settingsBar').hidden = true;
+  store.saveSettingsMembers(s, members).then(function () { toast('Settings saved. Schedule recalculated.'); });
+});
+$('#addMember').addEventListener('click', function () {
+  var code = $('#newMember').value.trim().toUpperCase();
+  if (!code) { toast('Type the new member’s initials first.'); return; }
+  if (state.members.some(function (m) { return String(m.code).toUpperCase() === code; })) { toast(code + ' is already a member.'); return; }
+  var m = { id: code.toLowerCase().replace(/[^a-z0-9]/g, '') + '-' + Math.random().toString(36).slice(2, 5), code: code, order: state.members.length + 1, dailyAmount: null, active: true, startDate: currentToday };
+  confirmBox('Add ' + esc(code) + ' as a member?', esc(code) + ' will owe the normal daily deposit from today, ' + esc(dm(currentToday, true)) + '. Earlier days stay unchanged.', 'Add member', false).then(function (ok) {
+    if (!ok) return;
+    store.saveMembers(state.members.concat([m])).then(function () { $('#newMember').value = ''; if (store.kind === 'local') renderAll(); settingsDirty = false; fillSettings(); toast(code + ' added.'); });
+  });
+});
+var resizeT;
+window.addEventListener('resize', function () { clearTimeout(resizeT); resizeT = setTimeout(function () { if (view === 'reports' && model) renderChart(); }, 150); });
+setInterval(function () { var t = todayStr(); if (t !== currentToday) { if (share.date === currentToday) share.date = t; currentToday = t; $$('.qform [name=date]').forEach(function (i) { if (!i.value || i.value < t) i.value = t; }); renderAll(); } }, 60000);
+
+/* ---------- boot ---------- */
+function onData() {
+  if (!model) { var hash = (location.hash || '').replace('#', ''); if (['home', 'calendar', 'tx', 'reports', 'share', 'settings'].indexOf(hash) >= 0) view = hash; }
+  renderAll();
+}
+function boot() {
+  if (store && store.stop) store.stop();
+  store = ServerStore(); mode = 'server';
+  var s = window.ledgerSession && window.ledgerSession(); if (s) applyRole(s.role);
+  store.start(onData);
+}
+$('#pinSave').addEventListener('click', function () {
+  var o = $('#pinOwner').value.trim(), v = $('#pinViewer').value.trim(), out = $('#pinSignOut').checked, err = $('#pinErr');
+  if (!o && !v && !out) return showErr(err, 'Type a new PIN first.');
+  if (o && !/^\d{4}$/.test(o)) return showErr(err, 'Your PIN must be 4 digits.');
+  if (v && !/^\d{4}$/.test(v)) return showErr(err, 'The view-only PIN must be 4 digits.');
+  if (o && v && o === v) return showErr(err, 'Use two different PINs.');
+  err.hidden = true;
+  var body = { op: 'access' }; if (o) body.ownerPin = o; if (v) body.viewerPin = v; if (out) body.signOutAll = true;
+  api('POST', body).then(function (j) {
+    if (j.token) try { sessionStorage.setItem('ledger-session', JSON.stringify({ token: j.token, role: 'owner' })); } catch (e) {}
+    $('#pinOwner').value = $('#pinViewer').value = ''; $('#pinSignOut').checked = false;
+    toast(o && v ? 'Both PINs updated.' : o ? 'Your PIN is updated.' : v ? 'View-only PIN updated.' : 'Every other device is signed out.');
+  }).catch(function (e) { showErr(err, e && e.message && e.message !== 'failed' && e.code !== 'signin' ? e.message : 'Access did not update. Try again.'); });
+});
+$$('.pin-input').forEach(function (i) { i.addEventListener('input', function () { this.value = this.value.replace(/\D/g, '').slice(0, 4); }); });
+$('#copyLink').addEventListener('click', function () { copyText(location.origin + '/ledger', 'Ledger link copied.'); });
+window.addEventListener('ledger:unlocked', boot);
+window.addEventListener('ledger:locked', function () { if (store && store.stop) store.stop(); });
+if (window.ledgerSession && window.ledgerSession()) boot();
+
+})();
+
+</script>
+
+</body>
+</html>
