@@ -1,5 +1,5 @@
 {
- "v": 55,
+ "v": 56,
  "note": "Ready-made Ciel Africa designs. They appear in Ciel Admin → Instagram → Planner; edits there are saved separately and win over this file.",
  "items": [
   {
@@ -3823,10 +3823,10 @@
    "title": "Story · myth vs fact, 1 of 3",
    "caption": "",
    "src": [
-    "/assets/ig/s/mf-1.jpg"
+    "/assets/ig/s/mf-1-v2.jpg"
    ],
    "thumb": [
-    "/assets/ig/t/s-mf-1.jpg"
+    "/assets/ig/t/s-mf-1-v2.jpg"
    ],
    "seq": 205,
    "note": "Poll sticker: “Knew that” / “News to me”",
@@ -3838,10 +3838,10 @@
    "title": "Story · myth vs fact, 2 of 3",
    "caption": "",
    "src": [
-    "/assets/ig/s/mf-2.jpg"
+    "/assets/ig/s/mf-2-v2.jpg"
    ],
    "thumb": [
-    "/assets/ig/t/s-mf-2.jpg"
+    "/assets/ig/t/s-mf-2-v2.jpg"
    ],
    "seq": 206,
    "note": "Poll sticker: “True” / “Never thought of it”",
@@ -3853,10 +3853,10 @@
    "title": "Story · myth vs fact, 3 of 3",
    "caption": "",
    "src": [
-    "/assets/ig/s/mf-3.jpg"
+    "/assets/ig/s/mf-3-v2.jpg"
    ],
    "thumb": [
-    "/assets/ig/t/s-mf-3.jpg"
+    "/assets/ig/t/s-mf-3-v2.jpg"
    ],
    "seq": 207,
    "note": "Questions sticker: “What would you automate?” · Link sticker: cielafrica.com/quote",
