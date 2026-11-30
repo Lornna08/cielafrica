@@ -1,5 +1,5 @@
 {
- "v": 53,
+ "v": 54,
  "note": "Ready-made Ciel Africa designs. They appear in Ciel Admin → Instagram → Planner; edits there are saved separately and win over this file.",
  "items": [
   {
@@ -2877,10 +2877,10 @@
    "title": "Highlight cover · Work",
    "caption": "",
    "src": [
-    "/assets/ig/h/work.jpg"
+    "/assets/ig/h/work-v2.jpg"
    ],
    "thumb": [
-    "/assets/ig/t/h-work.jpg"
+    "/assets/ig/t/h-work-v2.jpg"
    ],
    "seq": 1
   },
@@ -2890,10 +2890,10 @@
    "title": "Highlight cover · Services",
    "caption": "",
    "src": [
-    "/assets/ig/h/services.jpg"
+    "/assets/ig/h/services-v2.jpg"
    ],
    "thumb": [
-    "/assets/ig/t/h-services.jpg"
+    "/assets/ig/t/h-services-v2.jpg"
    ],
    "seq": 2
   },
@@ -2903,23 +2903,23 @@
    "title": "Highlight cover · Tips",
    "caption": "",
    "src": [
-    "/assets/ig/h/tips.jpg"
+    "/assets/ig/h/tips-v2.jpg"
    ],
    "thumb": [
-    "/assets/ig/t/h-tips.jpg"
+    "/assets/ig/t/h-tips-v2.jpg"
    ],
    "seq": 3
   },
   {
    "id": "b-hl-books",
    "kind": "highlight",
-   "title": "Highlight cover · Books",
+   "title": "Highlight cover · Photo Books",
    "caption": "",
    "src": [
-    "/assets/ig/h/books.jpg"
+    "/assets/ig/h/photobooks-v2.jpg"
    ],
    "thumb": [
-    "/assets/ig/t/h-books.jpg"
+    "/assets/ig/t/h-photobooks-v2.jpg"
    ],
    "seq": 4
   },
@@ -2929,10 +2929,10 @@
    "title": "Highlight cover · Contact",
    "caption": "",
    "src": [
-    "/assets/ig/h/contact.jpg"
+    "/assets/ig/h/contact-v2.jpg"
    ],
    "thumb": [
-    "/assets/ig/t/h-contact.jpg"
+    "/assets/ig/t/h-contact-v2.jpg"
    ],
    "seq": 5
   },
@@ -3495,6 +3495,287 @@
    ],
    "seq": 183,
    "shareToFeed": true
+  },
+  {
+   "id": "b-hl-templates",
+   "kind": "highlight",
+   "caption": "",
+   "seq": 184,
+   "title": "Highlight cover · Templates",
+   "src": [
+    "/assets/ig/h/templates-v2.jpg"
+   ],
+   "thumb": [
+    "/assets/ig/t/h-templates-v2.jpg"
+   ]
+  },
+  {
+   "id": "b-hl-domains",
+   "kind": "highlight",
+   "caption": "",
+   "seq": 185,
+   "title": "Highlight cover · Domains",
+   "src": [
+    "/assets/ig/h/domains-v2.jpg"
+   ],
+   "thumb": [
+    "/assets/ig/t/h-domains-v2.jpg"
+   ]
+  },
+  {
+   "id": "b-s-hl-pb-1",
+   "kind": "story",
+   "title": "Highlight · Photo Books, 1 of 3",
+   "caption": "",
+   "src": [
+    "/assets/ig/s/hl-pb-1.jpg"
+   ],
+   "thumb": [
+    "/assets/ig/t/s-hl-pb-1.jpg"
+   ],
+   "seq": 186,
+   "note": "Add to the “Photo Books” highlight",
+   "sticker": false
+  },
+  {
+   "id": "b-s-hl-pb-2",
+   "kind": "story",
+   "title": "Highlight · Photo Books, 2 of 3",
+   "caption": "",
+   "src": [
+    "/assets/ig/s/hl-pb-2.jpg"
+   ],
+   "thumb": [
+    "/assets/ig/t/s-hl-pb-2.jpg"
+   ],
+   "seq": 187,
+   "note": "Add to the “Photo Books” highlight",
+   "sticker": false
+  },
+  {
+   "id": "b-s-hl-pb-3",
+   "kind": "story",
+   "title": "Highlight · Photo Books, 3 of 3",
+   "caption": "",
+   "src": [
+    "/assets/ig/s/hl-pb-3.jpg"
+   ],
+   "thumb": [
+    "/assets/ig/t/s-hl-pb-3.jpg"
+   ],
+   "seq": 188,
+   "note": "Add to the “Photo Books” highlight · Link sticker: cielafrica.com/photobooks",
+   "sticker": true
+  },
+  {
+   "id": "b-s-hl-tp-1",
+   "kind": "story",
+   "title": "Highlight · Templates, 1 of 3",
+   "caption": "",
+   "src": [
+    "/assets/ig/s/hl-tp-1.jpg"
+   ],
+   "thumb": [
+    "/assets/ig/t/s-hl-tp-1.jpg"
+   ],
+   "seq": 189,
+   "note": "Add to the “Templates” highlight",
+   "sticker": false
+  },
+  {
+   "id": "b-s-hl-tp-2",
+   "kind": "story",
+   "title": "Highlight · Templates, 2 of 3",
+   "caption": "",
+   "src": [
+    "/assets/ig/s/hl-tp-2.jpg"
+   ],
+   "thumb": [
+    "/assets/ig/t/s-hl-tp-2.jpg"
+   ],
+   "seq": 190,
+   "note": "Add to the “Templates” highlight",
+   "sticker": false
+  },
+  {
+   "id": "b-s-hl-tp-3",
+   "kind": "story",
+   "title": "Highlight · Templates, 3 of 3",
+   "caption": "",
+   "src": [
+    "/assets/ig/s/hl-tp-3.jpg"
+   ],
+   "thumb": [
+    "/assets/ig/t/s-hl-tp-3.jpg"
+   ],
+   "seq": 191,
+   "note": "Add to the “Templates” highlight · Link sticker: cielafrica.com/templates",
+   "sticker": true
+  },
+  {
+   "id": "b-s-hl-wk-1",
+   "kind": "story",
+   "title": "Highlight · Work, 1 of 3",
+   "caption": "",
+   "src": [
+    "/assets/ig/s/hl-wk-1.jpg"
+   ],
+   "thumb": [
+    "/assets/ig/t/s-hl-wk-1.jpg"
+   ],
+   "seq": 192,
+   "note": "Add to the “Work” highlight",
+   "sticker": false
+  },
+  {
+   "id": "b-s-hl-wk-2",
+   "kind": "story",
+   "title": "Highlight · Work, 2 of 3",
+   "caption": "",
+   "src": [
+    "/assets/ig/s/hl-wk-2.jpg"
+   ],
+   "thumb": [
+    "/assets/ig/t/s-hl-wk-2.jpg"
+   ],
+   "seq": 193,
+   "note": "Add to the “Work” highlight",
+   "sticker": false
+  },
+  {
+   "id": "b-s-hl-wk-3",
+   "kind": "story",
+   "title": "Highlight · Work, 3 of 3",
+   "caption": "",
+   "src": [
+    "/assets/ig/s/hl-wk-3.jpg"
+   ],
+   "thumb": [
+    "/assets/ig/t/s-hl-wk-3.jpg"
+   ],
+   "seq": 194,
+   "note": "Add to the “Work” highlight · Link sticker: cielafrica.com/work",
+   "sticker": true
+  },
+  {
+   "id": "b-s-hl-sv-1",
+   "kind": "story",
+   "title": "Highlight · Services, 1 of 3",
+   "caption": "",
+   "src": [
+    "/assets/ig/s/hl-sv-1.jpg"
+   ],
+   "thumb": [
+    "/assets/ig/t/s-hl-sv-1.jpg"
+   ],
+   "seq": 195,
+   "note": "Add to the “Services” highlight",
+   "sticker": false
+  },
+  {
+   "id": "b-s-hl-sv-2",
+   "kind": "story",
+   "title": "Highlight · Services, 2 of 3",
+   "caption": "",
+   "src": [
+    "/assets/ig/s/hl-sv-2.jpg"
+   ],
+   "thumb": [
+    "/assets/ig/t/s-hl-sv-2.jpg"
+   ],
+   "seq": 196,
+   "note": "Add to the “Services” highlight",
+   "sticker": false
+  },
+  {
+   "id": "b-s-hl-sv-3",
+   "kind": "story",
+   "title": "Highlight · Services, 3 of 3",
+   "caption": "",
+   "src": [
+    "/assets/ig/s/hl-sv-3.jpg"
+   ],
+   "thumb": [
+    "/assets/ig/t/s-hl-sv-3.jpg"
+   ],
+   "seq": 197,
+   "note": "Add to the “Services” highlight · Link sticker: cielafrica.com/quote",
+   "sticker": true
+  },
+  {
+   "id": "b-s-hl-dm-1",
+   "kind": "story",
+   "title": "Highlight · Domains, 1 of 3",
+   "caption": "",
+   "src": [
+    "/assets/ig/s/hl-dm-1.jpg"
+   ],
+   "thumb": [
+    "/assets/ig/t/s-hl-dm-1.jpg"
+   ],
+   "seq": 198,
+   "note": "Add to the “Domains” highlight",
+   "sticker": false
+  },
+  {
+   "id": "b-s-hl-dm-2",
+   "kind": "story",
+   "title": "Highlight · Domains, 2 of 3",
+   "caption": "",
+   "src": [
+    "/assets/ig/s/hl-dm-2.jpg"
+   ],
+   "thumb": [
+    "/assets/ig/t/s-hl-dm-2.jpg"
+   ],
+   "seq": 199,
+   "note": "Add to the “Domains” highlight",
+   "sticker": false
+  },
+  {
+   "id": "b-s-hl-dm-3",
+   "kind": "story",
+   "title": "Highlight · Domains, 3 of 3",
+   "caption": "",
+   "src": [
+    "/assets/ig/s/hl-dm-3.jpg"
+   ],
+   "thumb": [
+    "/assets/ig/t/s-hl-dm-3.jpg"
+   ],
+   "seq": 200,
+   "note": "Add to the “Domains” highlight · Link sticker: cielafrica.com/domains",
+   "sticker": true
+  },
+  {
+   "id": "b-s-hl-ct-1",
+   "kind": "story",
+   "title": "Highlight · Contact, 1 of 2",
+   "caption": "",
+   "src": [
+    "/assets/ig/s/hl-ct-1.jpg"
+   ],
+   "thumb": [
+    "/assets/ig/t/s-hl-ct-1.jpg"
+   ],
+   "seq": 201,
+   "note": "Add to the “Contact” highlight",
+   "sticker": false
+  },
+  {
+   "id": "b-s-hl-ct-2",
+   "kind": "story",
+   "title": "Highlight · Contact, 2 of 2",
+   "caption": "",
+   "src": [
+    "/assets/ig/s/hl-ct-2.jpg"
+   ],
+   "thumb": [
+    "/assets/ig/t/s-hl-ct-2.jpg"
+   ],
+   "seq": 202,
+   "note": "Add to the “Contact” highlight · Link sticker: cielafrica.com/contact",
+   "sticker": true
   }
  ],
  "retired": [
