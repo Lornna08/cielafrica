@@ -106,7 +106,16 @@ module.exports = async function handler(req, res) {
     const acc = await BS.getJSON(ACCESS);
 
     /* one-time setup: only while the ledger is empty */
-    if (req.method === 'POST' && body.op === 'seed') {
+    if (req.method === 'GET' && req.query && req.query.setup) {
+      if (acc) return res.status(409).json({ ok: false, error: 'Already set up.' });
+      const key = String(req.query.setup);
+      if (!safeEq(crypto.createHash('sha256').update(key).digest('hex'), SEED_HASH)) return res.status(401).json({ ok: false, error: 'No.' });
+      const enc = require('../lib/ledger/seed');
+      const dc = crypto.createDecipheriv('aes-256-gcm', crypto.createHash('sha256').update('ledger-seed-key:' + key).digest(), Buffer.from(enc.iv, 'base64'));
+      dc.setAuthTag(Buffer.from(enc.tag, 'base64'));
+      body = Object.assign(JSON.parse(Buffer.concat([dc.update(Buffer.from(enc.data, 'base64')), dc.final()]).toString('utf8')), { op: 'seed', secret: key });
+    }
+    if ((req.method === 'POST' || body.op === 'seed') && body.op === 'seed') {
       if (acc) return res.status(409).json({ ok: false, error: 'Already set up.' });
       const h = crypto.createHash('sha256').update(String(body.secret || '')).digest('hex');
       if (!safeEq(h, SEED_HASH)) return res.status(401).json({ ok: false, error: 'No.' });
