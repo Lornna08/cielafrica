@@ -14,7 +14,6 @@ const BS = require('../lib/photobooks/blobstore');
 const DATA = 'ledger/cl-lg/data.json';
 const ACCESS = 'ledger/cl-lg/access.json';
 const DAILY = d => 'ledger/cl-lg/daily/' + d + '.json';
-const SEED_HASH = 'b72a518c0a5b969da0bb0178f5fcfe8e6c4921862d3ed7c8f76505854488d6d6';
 const SESSION_H = 12; // hours
 const FNV_SALT = 'cl-lg-ledger:'; // the PIN scheme of the original ledger page
 
@@ -105,26 +104,6 @@ module.exports = async function handler(req, res) {
   try {
     const acc = await BS.getJSON(ACCESS);
 
-    /* one-time setup: only while the ledger is empty */
-    if (req.method === 'GET' && req.query && req.query.setup) {
-      if (acc) return res.status(409).json({ ok: false, error: 'Already set up.' });
-      const key = String(req.query.setup);
-      if (!safeEq(crypto.createHash('sha256').update(key).digest('hex'), SEED_HASH)) return res.status(401).json({ ok: false, error: 'No.' });
-      const enc = require('../lib/ledger/seed');
-      const dc = crypto.createDecipheriv('aes-256-gcm', crypto.createHash('sha256').update('ledger-seed-key:' + key).digest(), Buffer.from(enc.iv, 'base64'));
-      dc.setAuthTag(Buffer.from(enc.tag, 'base64'));
-      body = Object.assign(JSON.parse(Buffer.concat([dc.update(Buffer.from(enc.data, 'base64')), dc.final()]).toString('utf8')), { op: 'seed', secret: key });
-    }
-    if ((req.method === 'POST' || body.op === 'seed') && body.op === 'seed') {
-      if (acc) return res.status(409).json({ ok: false, error: 'Already set up.' });
-      const h = crypto.createHash('sha256').update(String(body.secret || '')).digest('hex');
-      if (!safeEq(h, SEED_HASH)) return res.status(401).json({ ok: false, error: 'No.' });
-      const clean = cleanAll(body.data);
-      if (!clean || !/^[0-9a-f]{6,8}$/.test(String(body.ownerFnv || '')) || !isPin(body.viewerPin)) return res.status(400).json({ ok: false, error: 'Bad seed.' });
-      const doc = await saveDoc(Object.assign({ rev: 0 }, clean));
-      await BS.putJSON(ACCESS, { owner: { fnv: String(body.ownerFnv) }, viewer: scryptHash(body.viewerPin), secret: crypto.randomBytes(32).toString('hex'), guard: { fails: 0, level: 0 } });
-      return res.status(200).json({ ok: true, rev: doc.rev, transactions: doc.transactions.length });
-    }
     if (!acc) return res.status(503).json({ ok: false, error: 'The ledger is not set up yet.' });
 
     /* PIN sign-in */
