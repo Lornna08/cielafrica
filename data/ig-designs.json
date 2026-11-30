@@ -1,5 +1,5 @@
 {
- "v": 51,
+ "v": 52,
  "note": "Ready-made Ciel Africa designs. They appear in Ciel Admin → Instagram → Planner; edits there are saved separately and win over this file.",
  "items": [
   {
@@ -3435,6 +3435,36 @@
     "/assets/ig/t/p-noir-cr-v1.jpg"
    ],
    "seq": 179
+  },
+  {
+   "id": "b-r-dms",
+   "kind": "reel",
+   "title": "Let your website answer the DMs",
+   "caption": "“How much?” “Do you deliver?” “Can I pay M-Pesa?” 📩 If you answer the same questions all day, your website should be doing it for you: prices on every product, delivery areas, and M-Pesa checkout that confirms the order.\n\n🌐 https://cielafrica.com\n✉️ hello@cielafrica.com\n📞 +254117959105\n\n#SmallBusinessKenya #WebDesignKenya #NairobiBusiness #MpesaCheckout #CielAfrica",
+   "video": "/assets/ig/r/dms-v1.mp4",
+   "src": [
+    "/assets/ig/r/dms-v1-cover.jpg"
+   ],
+   "thumb": [
+    "/assets/ig/t/r-dms-v1-cover.jpg"
+   ],
+   "seq": 180,
+   "shareToFeed": true
+  },
+  {
+   "id": "b-r-fast",
+   "kind": "reel",
+   "title": "Fast sites sell",
+   "caption": "Two shops, same plants. One opened in 0.4 seconds, the other was still loading at 3. ⏱️ Most people don't wait. We build websites that open fast and get the sale.\n\n🌐 https://cielafrica.com\n✉️ hello@cielafrica.com\n📞 +254117959105\n\n#WebsiteSpeed #EcommerceKenya #WebDesign #NairobiBusiness #CielAfrica",
+   "video": "/assets/ig/r/fast-v1.mp4",
+   "src": [
+    "/assets/ig/r/fast-v1-cover.jpg"
+   ],
+   "thumb": [
+    "/assets/ig/t/r-fast-v1-cover.jpg"
+   ],
+   "seq": 181,
+   "shareToFeed": true
   }
  ],
  "retired": [
