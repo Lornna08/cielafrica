@@ -1,5 +1,5 @@
 {
- "v": 64,
+ "v": 65,
  "note": "Ready-made Ciel Africa designs. They appear in Ciel Admin → Instagram → Planner; edits there are saved separately and win over this file.",
  "items": [
   {
@@ -3876,58 +3876,6 @@
    ],
    "seq": 208,
    "shareToFeed": true
-  },
-  {
-   "id": "b-p-rl-crumb",
-   "kind": "post",
-   "title": "Cake cravings at 10 p.m.? Order before bed.",
-   "caption": "Cake cravings at 10 p.m.? 🍰 With a website, your customers order before bed and you wake up to a full order book.\n\nCrumb & Co. is a bakery website concept we designed: menu, prices, delivery times and M-Pesa checkout, all in a few taps.\n\n🌐 https://cielafrica.com\n✉️ hello@cielafrica.com\n📞 +254117959105\n\n#CielAfrica #BakeryKenya #CakesNairobi #WebDesignKenya #OrderOnline #SmallBusinessKenya #NairobiBusiness #MPesa",
-   "src": [
-    "/assets/ig/p/crumb-rl-v1.jpg"
-   ],
-   "thumb": [
-    "/assets/ig/t/p-crumb-rl-v1.jpg"
-   ],
-   "seq": 209
-  },
-  {
-   "id": "b-p-rl-paperbound",
-   "kind": "post",
-   "title": "Browse the shelves from the sofa.",
-   "caption": "Browse the shelves from the sofa. 📚 A bookshop website lets readers search your stock, see staff picks and get books delivered the next day.\n\nPaperbound Books is a concept we designed for bookshops and stationers who want to sell beyond their front door.\n\n🌐 https://cielafrica.com\n✉️ hello@cielafrica.com\n📞 +254117959105\n\n#CielAfrica #BookshopKenya #NairobiReads #WebDesignKenya #OnlineShopKenya #SmallBusinessKenya #NairobiBusiness #EcommerceKenya",
-   "src": [
-    "/assets/ig/p/paperbound-rl-v1.jpg"
-   ],
-   "thumb": [
-    "/assets/ig/t/p-paperbound-rl-v1.jpg"
-   ],
-   "seq": 210
-  },
-  {
-   "id": "b-p-rl-workhaus",
-   "kind": "post",
-   "title": "Book your desk before the lift.",
-   "caption": "Book your desk before the lift arrives. 🏢 A coworking website that shows free desks, meeting rooms and offices, and takes payment in one tap.\n\nWorkhaus is a concept we designed for coworking spaces, studios and anything people book by the hour or day.\n\n🌐 https://cielafrica.com\n✉️ hello@cielafrica.com\n📞 +254117959105\n\n#CielAfrica #CoworkingNairobi #BookingWebsite #WebDesignKenya #Westlands #SmallBusinessKenya #NairobiBusiness #WorkspaceKenya",
-   "src": [
-    "/assets/ig/p/workhaus-rl-v1.jpg"
-   ],
-   "thumb": [
-    "/assets/ig/t/p-workhaus-rl-v1.jpg"
-   ],
-   "seq": 211
-  },
-  {
-   "id": "b-p-rl-northstar",
-   "kind": "post",
-   "title": "Consultations booked between meetings.",
-   "caption": "Consultations booked between meetings. 📅 Your clients pick a time that suits them, and it lands straight in your calendar. No back-and-forth calls.\n\nNorthstar Tax is a concept we designed for accountants, lawyers, consultants and clinics who sell their time.\n\n🌐 https://cielafrica.com\n✉️ hello@cielafrica.com\n📞 +254117959105\n\n#CielAfrica #AccountantsKenya #ProfessionalServices #BookingWebsite #WebDesignKenya #SmallBusinessKenya #NairobiBusiness #KenyanEntrepreneurs",
-   "src": [
-    "/assets/ig/p/northstar-rl-v1.jpg"
-   ],
-   "thumb": [
-    "/assets/ig/t/p-northstar-rl-v1.jpg"
-   ],
-   "seq": 212
   }
  ],
  "retired": [
