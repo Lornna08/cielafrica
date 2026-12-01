@@ -1,5 +1,5 @@
 {
- "v": 58,
+ "v": 59,
  "note": "Ready-made Ciel Africa designs. They appear in Ciel Admin → Instagram → Planner; edits there are saved separately and win over this file.",
  "items": [
   {
@@ -3861,6 +3861,21 @@
    "seq": 207,
    "note": "Questions sticker: “What would you automate?” · Link sticker: cielafrica.com/quote",
    "sticker": true
+  },
+  {
+   "id": "b-r-rosewood",
+   "kind": "reel",
+   "title": "One website. Every screen.",
+   "caption": "One website. Every screen. 💻📱\n\nYour customers browse on a laptop at work, then buy on their phone on the way home. With a Ciel website it's the same shop, the same bag and the same smooth checkout on every screen.\n\nBuilt once. Fits everywhere. Tap the link in bio to start yours.\n\n🌐 https://cielafrica.com\n✉️ hello@cielafrica.com\n📞 +254117959105\n\n#CielAfrica #WebDesignKenya #ResponsiveDesign #NairobiBusiness #EcommerceKenya #FashionBrandKenya #MobileFirst #SmallBusinessKenya #WebsiteDesign #KenyanEntrepreneurs",
+   "video": "/assets/ig/r/rosewood-v1.mp4",
+   "src": [
+    "/assets/ig/r/rosewood-v1-cover.jpg"
+   ],
+   "thumb": [
+    "/assets/ig/t/r-rosewood-v1-cover.jpg"
+   ],
+   "seq": 208,
+   "shareToFeed": true
   }
  ],
  "retired": [
