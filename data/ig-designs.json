@@ -1,5 +1,5 @@
 {
- "v": 59,
+ "v": 60,
  "note": "Ready-made Ciel Africa designs. They appear in Ciel Admin → Instagram → Planner; edits there are saved separately and win over this file.",
  "items": [
   {
@@ -3863,16 +3863,16 @@
    "sticker": true
   },
   {
-   "id": "b-r-rosewood",
+   "id": "b-r-kestrel",
    "kind": "reel",
-   "title": "One website. Every screen.",
-   "caption": "One website. Every screen. 💻📱\n\nYour customers browse on a laptop at work, then buy on their phone on the way home. With a Ciel website it's the same shop, the same bag and the same smooth checkout on every screen.\n\nBuilt once. Fits everywhere. Tap the link in bio to start yours.\n\n🌐 https://cielafrica.com\n✉️ hello@cielafrica.com\n📞 +254117959105\n\n#CielAfrica #WebDesignKenya #ResponsiveDesign #NairobiBusiness #EcommerceKenya #FashionBrandKenya #MobileFirst #SmallBusinessKenya #WebsiteDesign #KenyanEntrepreneurs",
-   "video": "/assets/ig/r/rosewood-v1.mp4",
+   "title": "Kestrel, a car hire website on laptop and phone (concept)",
+   "caption": "Plan on the laptop. Book on the phone. 💻📱\n\nYour customers don't stay on one screen, so your website shouldn't either. Kestrel is a car hire website concept we built: search the fleet on a big screen, pick the car and extras on your phone, and the booking shows up everywhere you're signed in.\n\nOne website. Every screen. Let's build yours.\n\n🌐 https://cielafrica.com\n✉️ hello@cielafrica.com\n📞 +254117959105\n\n#CielAfrica #WebDesignKenya #ResponsiveDesign #CarHireKenya #NairobiBusiness #BookingWebsite #MobileFirst #SmallBusinessKenya #WebsiteDesign #KenyanEntrepreneurs",
+   "video": "/assets/ig/r/kestrel-v1.mp4",
    "src": [
-    "/assets/ig/r/rosewood-v1-cover.jpg"
+    "/assets/ig/r/kestrel-v1-cover.jpg"
    ],
    "thumb": [
-    "/assets/ig/t/r-rosewood-v1-cover.jpg"
+    "/assets/ig/t/r-kestrel-v1-cover.jpg"
    ],
    "seq": 208,
    "shareToFeed": true
