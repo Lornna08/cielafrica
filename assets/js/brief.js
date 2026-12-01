@@ -41,8 +41,11 @@
 
   /* ---------- where they came from ---------- */
   var q = new URLSearchParams(location.search);
-  var refName = (q.get('template') || q.get('product') || q.get('service') || q.get('project') || '').slice(0, 120);
-  var kind = q.get('template') ? 'template' : q.get('product') ? 'product' : q.get('service') ? 'service' : '';
+  var picked = (q.get('design') || '').split('|').map(function (x) { return x.trim(); }).filter(Boolean).slice(0, 6);
+  var DZ = (window.CIEL_DESIGNS || []).filter(function (x) { return picked.some(function (n) { return n.toLowerCase() === x.name.toLowerCase(); }); });
+  DZ = DZ.filter(function (x, i) { return DZ.map(function (y) { return y.name; }).indexOf(x.name) === i; });
+  var refName = (picked.length ? picked.join(', ') : (q.get('template') || q.get('product') || q.get('service') || q.get('project') || '')).slice(0, 200);
+  var kind = picked.length ? 'design' : q.get('template') ? 'template' : q.get('product') ? 'product' : q.get('service') ? 'service' : '';
   var ref = null;
   if (kind === 'template') ref = (C.templates || []).filter(function (t) { return t.name.toLowerCase() === refName.toLowerCase(); })[0] || null;
   if (kind === 'product') ref = (C.products || []).filter(function (t) { return t.name.toLowerCase() === refName.toLowerCase(); })[0] || null;
@@ -59,7 +62,13 @@
   function fromRef() {
     if (!refName) return; F.ref = refName;
     if (F.type) return;
-    if (kind === 'template') { F.type = 'A website'; F.cat = 'Start from one of your website templates'; }
+    if (kind === 'design') {
+      var apps = DZ.length && DZ.every(function (x) { return x.cat === 'Apps & systems'; });
+      var CAT = { 'Food & drink': 'Restaurant, café or food business', 'Shops': 'Online store (e-commerce)', 'Bookings & travel': 'Booking and appointments website', 'Property & interiors': 'Real estate and property listings' };
+      F.type = apps ? 'A mobile app (Android and iPhone)' : 'A website'; F.cat = apps ? '' : (CAT[(DZ[0] || {}).cat] || '');
+      if (!F.about) F.about = 'I’d like my project to look and feel like these designs from your Work page: ' + refName + '. ';
+    }
+    else if (kind === 'template') { F.type = 'A website'; F.cat = 'Start from one of your website templates'; }
     else if (kind === 'product') { F.type = 'A digital product'; F.cat = 'One of your shop products'; }
     else { var g = guess(refName); F.type = g[0]; F.cat = g[1]; }
   }
@@ -312,7 +321,7 @@
     var looking = tName ? tName.charAt(0).toUpperCase() + tName.slice(1) + (F.cat ? ' — ' + F.cat : '') : '';
     var feats = (F.features || []).filter(function (x, i, a) { return a.indexOf(x) === i; });
     var sk = sizeKey();
-    return [['Looking for', looking], [kind === 'product' ? 'Product' : kind === 'service' ? 'Service' : kind === 'template' ? 'Template' : 'About', F.ref], ['Project stage', F.stage], ['Industry', F.industry], ['Project description', F.about], ['Domain', domainLine()],
+    return [['Looking for', looking], [kind === 'design' ? 'Designs picked' : kind === 'product' ? 'Product' : kind === 'service' ? 'Service' : kind === 'template' ? 'Template' : 'About', F.ref], ['Project stage', F.stage], ['Industry', F.industry], ['Project description', F.about], ['Domain', domainLine()],
       ['Must-haves', feats.join(', ')], [sk ? SIZE[sk][0].replace(/\?$/, '') : 'Size', sk ? F.size : ''], ['Also must', F.musts], ['Current website', F.site], ['Sites they admire', F.inspo],
       ['Budget', budgetLine()], ['Launch', F.when], ['Content ready', F.content], ['Heard about us', F.heard], ['Anything else', F.note], ['Company', F.company], ['Role', F.role], ['Reach me by', F.reach]].filter(function (x) { return x[1]; });
   }
@@ -349,7 +358,8 @@
   if (refName && ctx) {
     var img = ref && ref.image ? '<span class="bf-ctx__img"><img src="' + esc(ref.image) + '" alt=""></span>' : '';
     var live = ref && ref.demo ? '<a class="bf-link" href="' + esc(ref.demo) + '" target="_blank" rel="noopener">See it live' + I(IC.ext, 14) + '</a>' : '';
-    ctx.innerHTML = img + '<div><p class="bf-kicker">You’re asking about</p><h2>' + esc(refName) + '</h2>' + live + '</div>';
+    if (kind === 'design') img = DZ.length ? '<span class="bf-ctx__dz">' + DZ.map(function (x) { return '<i style="background-image:url(' + esc(x.img) + ')"></i>'; }).join('') + '</span>' : '';
+    ctx.innerHTML = img + '<div><p class="bf-kicker">' + (kind === 'design' ? 'Designs you picked' : 'You’re asking about') + '</p><h2>' + esc(refName) + '</h2>' + live + '</div>';
     ctx.hidden = false;
   }
 

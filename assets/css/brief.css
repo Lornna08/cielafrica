@@ -283,3 +283,6 @@
   .bf-dpick{display:grid;grid-template-columns:30px minmax(0,1fr) 32px;row-gap:.35rem}.bf-dpick__x{grid-row:1;grid-column:3}.bf-dpick .bf-link{grid-row:2;grid-column:2;justify-self:start}
   .bf-ds__go span{display:none}
 }
+.bf-ctx__dz{display:flex;flex:none}
+.bf-ctx__dz i{width:52px;height:65px;border-radius:8px;background-size:cover;background-position:center;box-shadow:0 0 0 2px var(--paper-2);margin-left:-14px}
+.bf-ctx__dz i:first-child{margin-left:0}

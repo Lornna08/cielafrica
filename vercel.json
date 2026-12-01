@@ -352,6 +352,24 @@
           "value": "application/manifest+json"
         }
       ]
+    },
+    {
+      "source": "/assets/img/designs/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noimageindex"
+        }
+      ]
+    },
+    {
+      "source": "/assets/ig/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noimageindex"
+        }
+      ]
     }
   ],
   "rewrites": [
