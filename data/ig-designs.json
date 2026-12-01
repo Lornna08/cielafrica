@@ -1,5 +1,5 @@
 {
- "v": 68,
+ "v": 69,
  "note": "Ready-made Ciel Africa designs. They appear in Ciel Admin → Instagram → Planner; edits there are saved separately and win over this file.",
  "items": [
   {
@@ -3917,16 +3917,16 @@
    "seq": 211
   },
   {
-   "id": "b-r-coastline",
+   "id": "b-r-homes",
    "kind": "reel",
-   "title": "Coastline, a bus booking website on web and phone (concept)",
-   "caption": "No queue at the stage. Just a link. 🚌\n\nPassengers search the route, pick a seat on a live seat map, pay with M-Pesa and get a QR ticket on their phone. Your office sees every seat fill in real time.\n\nCoastline is a bus booking website concept we designed for transport companies, shuttles and tour operators.\n\n🌐 https://cielafrica.com\n✉️ hello@cielafrica.com\n📞 +254117959105\n\n#CielAfrica #WebDesignKenya #TransportKenya #BusBooking #NairobiToMombasa #MPesa #SmallBusinessKenya #NairobiBusiness",
-   "video": "/assets/ig/r/coastline-v1.mp4",
+   "title": "Haven & Key, a luxury homes website on web and phone (concept)",
+   "caption": "Walk every room before you visit. 🏡\n\nBuyers browse real listings, swipe through every room, and book a viewing in three taps. Your agents see each booking on the website the second it happens.\n\nHaven & Key is a real estate website concept we designed for agencies, developers and property managers.\n\n🌐 https://cielafrica.com\n✉️ hello@cielafrica.com\n📞 +254117959105\n\n#CielAfrica #WebDesignKenya #RealEstateKenya #NairobiHomes #KarenNairobi #PropertyKenya #SmallBusinessKenya #NairobiBusiness",
+   "video": "/assets/ig/r/homes-v1.mp4",
    "src": [
-    "/assets/ig/r/coastline-v1-cover.jpg"
+    "/assets/ig/r/homes-v1-cover.jpg"
    ],
    "thumb": [
-    "/assets/ig/t/r-coastline-v1-cover.jpg"
+    "/assets/ig/t/r-homes-v1-cover.jpg"
    ],
    "seq": 212,
    "shareToFeed": true
