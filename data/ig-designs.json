@@ -1,5 +1,5 @@
 {
- "v": 65,
+ "v": 66,
  "note": "Ready-made Ciel Africa designs. They appear in Ciel Admin → Instagram → Planner; edits there are saved separately and win over this file.",
  "items": [
   {
@@ -3876,6 +3876,45 @@
    ],
    "seq": 208,
    "shareToFeed": true
+  },
+  {
+   "id": "b-p-cr-hamper",
+   "kind": "post",
+   "title": "Christmas gifting, wrapped and sent.",
+   "caption": "Christmas gifting, wrapped and sent. 🎁 December is the busiest month for gift shops, and the ones with a website take orders all day and night.\n\nHampers, delivery dates, a handwritten note and M-Pesa checkout, all on one page your customers can share.\n\n🌐 https://cielafrica.com\n✉️ hello@cielafrica.com\n📞 +254117959105\n\n#CielAfrica #ChristmasKenya #GiftShopKenya #HampersNairobi #WebDesignKenya #OnlineShopKenya #SmallBusinessKenya #MPesa",
+   "src": [
+    "/assets/ig/p/hamper-cr-v1.jpg"
+   ],
+   "thumb": [
+    "/assets/ig/t/p-hamper-cr-v1.jpg"
+   ],
+   "seq": 209
+  },
+  {
+   "id": "b-p-cr-dayclub",
+   "kind": "post",
+   "title": "Sun’s out. Bookings in.",
+   "caption": "Sun's out. Bookings in. 🏖️ Day passes, cabanas and sunset cruises, booked before your guests even reach the coast.\n\nA website for beach clubs and resorts that sells your best spots while you look after the people already there.\n\n🌐 https://cielafrica.com\n✉️ hello@cielafrica.com\n📞 +254117959105\n\n#CielAfrica #DianiBeach #KenyaCoast #BeachClubKenya #BookingWebsite #WebDesignKenya #TourismKenya #SmallBusinessKenya",
+   "src": [
+    "/assets/ig/p/dayclub-cr-v1.jpg"
+   ],
+   "thumb": [
+    "/assets/ig/t/p-dayclub-cr-v1.jpg"
+   ],
+   "seq": 210
+  },
+  {
+   "id": "b-p-cr-leaf",
+   "kind": "post",
+   "title": "Plant shopping, minus the traffic.",
+   "caption": "Plant shopping, minus the traffic. 🪴 Let your customers browse your plants, pick a pot and pay with M-Pesa, with same-day delivery across Nairobi.\n\nA website for plant shops and nurseries that grows with you.\n\n🌐 https://cielafrica.com\n✉️ hello@cielafrica.com\n📞 +254117959105\n\n#CielAfrica #PlantShopKenya #NairobiPlants #WebDesignKenya #OnlineShopKenya #SmallBusinessKenya #NairobiBusiness #MPesa",
+   "src": [
+    "/assets/ig/p/leaf-cr-v1.jpg"
+   ],
+   "thumb": [
+    "/assets/ig/t/p-leaf-cr-v1.jpg"
+   ],
+   "seq": 211
   }
  ],
  "retired": [
