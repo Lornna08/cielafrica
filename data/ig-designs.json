@@ -1,5 +1,5 @@
 {
- "v": 67,
+ "v": 68,
  "note": "Ready-made Ciel Africa designs. They appear in Ciel Admin → Instagram → Planner; edits there are saved separately and win over this file.",
  "items": [
   {
@@ -3917,16 +3917,16 @@
    "seq": 211
   },
   {
-   "id": "b-r-crumb",
+   "id": "b-r-coastline",
    "kind": "reel",
-   "title": "Your website, run from your phone (Crumb & Co. concept)",
-   "caption": "Your website, run from your phone. 🎂\n\nChange a price, mark a cake sold out or add today's special in seconds, and your website updates instantly. Then the orders come straight to your phone.\n\nCrumb & Co. is a bakery website concept we designed. Every Ciel website comes with a simple admin you can use from anywhere.\n\n🌐 https://cielafrica.com\n✉️ hello@cielafrica.com\n📞 +254117959105\n\n#CielAfrica #WebDesignKenya #BakeryKenya #CakesNairobi #SmallBusinessKenya #NairobiBusiness #OnlineShopKenya #MPesa",
-   "video": "/assets/ig/r/crumb-v1.mp4",
+   "title": "Coastline, a bus booking website on web and phone (concept)",
+   "caption": "No queue at the stage. Just a link. 🚌\n\nPassengers search the route, pick a seat on a live seat map, pay with M-Pesa and get a QR ticket on their phone. Your office sees every seat fill in real time.\n\nCoastline is a bus booking website concept we designed for transport companies, shuttles and tour operators.\n\n🌐 https://cielafrica.com\n✉️ hello@cielafrica.com\n📞 +254117959105\n\n#CielAfrica #WebDesignKenya #TransportKenya #BusBooking #NairobiToMombasa #MPesa #SmallBusinessKenya #NairobiBusiness",
+   "video": "/assets/ig/r/coastline-v1.mp4",
    "src": [
-    "/assets/ig/r/crumb-v1-cover.jpg"
+    "/assets/ig/r/coastline-v1-cover.jpg"
    ],
    "thumb": [
-    "/assets/ig/t/r-crumb-v1-cover.jpg"
+    "/assets/ig/t/r-coastline-v1-cover.jpg"
    ],
    "seq": 212,
    "shareToFeed": true
