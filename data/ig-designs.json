@@ -1,5 +1,5 @@
 {
- "v": 66,
+ "v": 67,
  "note": "Ready-made Ciel Africa designs. They appear in Ciel Admin → Instagram → Planner; edits there are saved separately and win over this file.",
  "items": [
   {
@@ -3915,6 +3915,21 @@
     "/assets/ig/t/p-leaf-cr-v1.jpg"
    ],
    "seq": 211
+  },
+  {
+   "id": "b-r-crumb",
+   "kind": "reel",
+   "title": "Your website, run from your phone (Crumb & Co. concept)",
+   "caption": "Your website, run from your phone. 🎂\n\nChange a price, mark a cake sold out or add today's special in seconds, and your website updates instantly. Then the orders come straight to your phone.\n\nCrumb & Co. is a bakery website concept we designed. Every Ciel website comes with a simple admin you can use from anywhere.\n\n🌐 https://cielafrica.com\n✉️ hello@cielafrica.com\n📞 +254117959105\n\n#CielAfrica #WebDesignKenya #BakeryKenya #CakesNairobi #SmallBusinessKenya #NairobiBusiness #OnlineShopKenya #MPesa",
+   "video": "/assets/ig/r/crumb-v1.mp4",
+   "src": [
+    "/assets/ig/r/crumb-v1-cover.jpg"
+   ],
+   "thumb": [
+    "/assets/ig/t/r-crumb-v1-cover.jpg"
+   ],
+   "seq": 212,
+   "shareToFeed": true
   }
  ],
  "retired": [
