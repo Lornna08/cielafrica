@@ -39,13 +39,50 @@
       if (/\.webm(\?|$)/.test(src)) { s.parentNode.removeChild(s); changed = true; return; }
       s.setAttribute('src', src.replace(/\.mp4(\?|$)/, '-m.mp4$1')); changed = true;
     });
-    if (changed && v.networkState !== 0) { try { nativeLoad.call(v); } catch (e) { } }
+    return changed;
+  }
+
+  /* a video far down the page doesn't download until the visitor scrolls near it, and a video that
+     has scrolled out of sight pauses (it carries on when it comes back), so phones aren't fetching
+     and decoding a dozen clips at once */
+  var IOK = 'IntersectionObserver' in window, nativePause = proto.pause;
+  var near = IOK ? new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { near.unobserve(e.target); release(e.target); } }); }, { rootMargin: '600px 0px' }) : null;
+  var seen = IOK ? new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      var v = e.target;
+      if (e.isIntersecting) { if (v.__cielAutoPaused) { v.__cielAutoPaused = false; var p = nativePlay.call(v); if (p && p.catch) p.catch(function () { }); } }
+      else if (!v.paused) { v.__cielAutoPaused = true; nativePause.call(v); }
+    });
+  }) : null;
+  function hold(v) {
+    if (!IOK || v.__cielHeld !== undefined) return false;
+    seen.observe(v);
+    var r = v.getBoundingClientRect(), h = window.innerHeight || 800;
+    v.__cielHeld = false;
+    if (r.bottom > -600 && r.top < h + 600) return false;
+    var srcs = v.querySelectorAll('source[src]'), own = v.getAttribute('src');
+    if (!srcs.length && !own) return false;
+    [].forEach.call(srcs, function (s) { s.setAttribute('data-lsrc', s.getAttribute('src')); s.removeAttribute('src'); });
+    if (own) { v.setAttribute('data-lsrc', own); v.removeAttribute('src'); }
+    v.__cielHeld = true;
+    try { nativeLoad.call(v); } catch (e) { }
+    near.observe(v);
+    return true;
+  }
+  function release(v) {
+    if (!v.__cielHeld) return;
+    v.__cielHeld = false;
+    [].forEach.call(v.querySelectorAll('source[data-lsrc]'), function (s) { s.setAttribute('src', s.getAttribute('data-lsrc')); s.removeAttribute('data-lsrc'); });
+    if (v.hasAttribute('data-lsrc')) { v.setAttribute('src', v.getAttribute('data-lsrc')); v.removeAttribute('data-lsrc'); }
+    try { nativeLoad.call(v); } catch (e) { }
+    if (v.__cielWanted || v.hasAttribute('autoplay')) { var p = nativePlay.call(v); if (p && p.catch) p.catch(function () { }); }
   }
 
   function prep(v) {
     if (v.__cielPrepped || v.tagName !== 'VIDEO') return;
     v.__cielPrepped = true;
-    lighter(v);
+    var ch = lighter(v);
+    if (!hold(v) && ch && v.networkState !== 0) { try { nativeLoad.call(v); } catch (e) { } }
     v.muted = true; v.defaultMuted = true; v.playsInline = true;
     v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('webkit-playsinline', '');
     v.removeAttribute('controls'); v.controls = false;
@@ -96,6 +133,7 @@
     if (this.tagName !== 'VIDEO') return nativePlay.apply(this, arguments);
     prep(this);
     this.__cielWanted = true;
+    if (this.__cielHeld) release(this);
     var v = this, p;
     try { p = nativePlay.apply(this, arguments); } catch (e) { p = null; }
     if (p && typeof p.catch === 'function') {
@@ -106,7 +144,6 @@
     }
     return p;
   };
-  var nativePause = proto.pause;
   proto.pause = function () { if (this.tagName === 'VIDEO') this.__cielWanted = false; return nativePause.apply(this, arguments); };
 
   // Tap fallback for videos without an animated copy.

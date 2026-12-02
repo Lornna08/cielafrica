@@ -33,7 +33,7 @@
   function card(x) {
     var on = picks.indexOf(x.id) >= 0;
     return '<article class="dz-c' + (on ? ' picked' : '') + '" data-id="' + x.id + '">' +
-      '<button type="button" class="dz-open" aria-label="Open ' + esc(x.name) + '"><span class="dz-m" style="background-image:url(' + x.img + ')"></span><span class="dz-cover"></span>' +
+      '<button type="button" class="dz-open" aria-label="Open ' + esc(x.name) + '"><span class="dz-m" data-bg="' + esc(x.img) + '"></span><span class="dz-cover"></span>' +
       (x.kind === 'reel' ? '<span class="dz-tag">' + PLAY + 'Motion</span>' : '') + '</button>' +
       '<div class="dz-i"><div><h3>' + esc(x.name) + '</h3><p>' + esc(x.line) + '</p></div>' +
       '<button type="button" class="dz-pick" aria-pressed="' + on + '" aria-label="' + (on ? 'Remove ' : 'Pick ') + esc(x.name) + '">' + (on ? TICK : PLUS) + '</button></div></article>';
@@ -41,6 +41,10 @@
   function list() { return D.filter(function (x) { return cur === 'All' || (cur === 'Motion' ? x.kind === 'reel' : x.cat === cur); }); }
   function draw() {
     grid.innerHTML = list().map(card).join('');
+    /* pictures load as each card nears the screen, not all at once */
+    var ms = grid.querySelectorAll('.dz-m[data-bg]'), show = function (m) { m.style.backgroundImage = 'url(' + m.getAttribute('data-bg') + ')'; m.removeAttribute('data-bg'); };
+    if (!('IntersectionObserver' in window)) [].forEach.call(ms, show);
+    else { var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { io.unobserve(e.target); show(e.target); } }); }, { rootMargin: '500px 0px' }); [].forEach.call(ms, function (m) { io.observe(m); }); }
     requestAnimationFrame(function () { grid.querySelectorAll('.dz-c').forEach(function (c, i) { c.style.transitionDelay = Math.min(i, 12) * 35 + 'ms'; c.classList.add('in'); }); });
   }
 
