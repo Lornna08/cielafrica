@@ -196,7 +196,7 @@
     /* the three things people do most, as big buttons; everything else under More */
     var main = (can ? (q ? '<button data-a="open" class="pl-a pl-a--p">' + IC.cal + '<span>' + (q.status === 'scheduled' ? 'Change schedule' : q.status === 'failed' ? 'See what went wrong' : 'Open draft') + '</span></button>'
         : (p.sticker ? '' : '<button data-a="now" class="pl-a pl-a--p">' + IC.send + '<span>Post now</span></button>') + '<button data-a="sched" class="pl-a">' + IC.cal + '<span>' + (p.sticker ? 'Open in editor' : 'Schedule') + '</span></button>') : '') +
-      (p.images && p.images.length ? '<button data-a="dl" class="pl-a"' + (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent) && navigator.share ? ' title="Save to Photos" aria-label="Save to Photos">' + IC.down + '<span>Save</span>' : '>' + IC.down + '<span>Download</span>') + '</button>' : '');
+      (p.images && p.images.length ? '<button data-a="dl" class="pl-a"' + ((/iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) && navigator.share ? ' title="Save to Photos" aria-label="Save to Photos">' + IC.down + '<span>Save</span>' : '>' + IC.down + '<span>Download</span>') + '</button>' : '');
     var more = (!posted && t ? '<button data-a="next">' + IC.up + '<span>Post this one next</span></button><button data-a="from">' + IC.play + '<span>Start auto-posting from here</span></button>' : '') +
       (!posted ? '<button data-a="pause">' + IC.clock + '<span>' + (p.paused ? 'Resume auto-posting it' : 'Pause (auto-post skips it)') + '</span></button>' : '') +
       (p.images && p.images.length ? '<button data-a="share">' + IC.ig + '<span>Share to the Instagram app' + (p.sticker ? ' (add the sticker)' : ' (add music)') + '</span></button><button data-a="big">' + IC.ext + '<span>See it full size</span></button>' : '') +
@@ -567,7 +567,8 @@
     var picked = function () { return (designs || []).filter(function (p) { return SEL.ids[p.id]; }); };
     var selOff = function () { SEL.on = false; SEL.ids = {}; if (bar) { bar.remove(); bar = null; } document.body.classList.remove('igx-selon'); el.querySelector('#igSel span').textContent = 'Select'; el.querySelector('#igSel').classList.remove('is-on'); draw(true); };
     el.querySelector('#igSel').onclick = function () { if (SEL.on) return selOff(); SEL.on = true; SEL.ids = {}; el.querySelector('#igSel span').textContent = 'Done'; el.querySelector('#igSel').classList.add('is-on'); document.body.classList.add('igx-selon'); draw(true); selBar(); };
-    var canShare = function () { return !!(navigator.share && navigator.canShare && /iPhone|iPad|iPod|Android/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1 && navigator.share)); };
+    /* only iPhone and iPad need the share sheet to reach Photos; Android phones and tablets save straight to the gallery */
+    var canShare = function () { return !!(navigator.share && navigator.canShare && (/iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1))); };
     var MAXS = 40;
     function selBar() {
       if (!SEL.on) return; var k = PK(), ps = picked(), n = ps.length, files = k ? [].concat.apply([], ps.map(k.files)) : [];
@@ -575,7 +576,7 @@
       var sh = canShare();
       bar.innerHTML = '<div class="igx-selt"><b>' + (n ? n + ' selected' : 'Tap designs to select') + '</b><button data-s="all">' + (n && n === pd.querySelectorAll('[data-d]').length ? 'Clear' : 'Select all') + '</button></div><div class="igx-sela">' +
         (sh ? '<button data-s="photos" class="is-b"' + (n ? '' : ' disabled') + '>' + IC.down + '<span>Save to Photos</span></button>' : '') +
-        '<button data-s="dl"' + (n ? '' : ' disabled') + '>' + IC.down + '<span>Download</span></button>' +
+        '<button data-s="dl"' + (n ? '' : ' disabled') + '>' + IC.down + '<span>' + (/Android/i.test(navigator.userAgent) ? 'Save to gallery' : 'Download') + '</span></button>' +
         '<button data-s="more"' + (n ? '' : ' disabled') + '>' + IC.dots + '<span>More</span></button></div>';
       /* more than 40 files: Save to Photos goes in batches of 40, one tap each (Photos takes them all; a phone holds 40 at once fine) */
       var sig = files.map(function (f) { return f.url; }).join('|'); if (SEL.sig !== sig) { SEL.sig = sig; SEL.bi = 0; }
@@ -603,7 +604,7 @@
             }, function (e) { if (e && e.name !== 'AbortError') { chunk.forEach(k.saveUrl); H.toast('Downloading instead…', 'ok'); } });
             return;
           }
-          if (a === 'dl') { files.forEach(k.saveUrl); return H.toast('Downloading ' + files.length + ' file' + (files.length > 1 ? 's' : ''), 'ok'); }
+          if (a === 'dl') { files.forEach(k.saveUrl); return H.toast((/Android/i.test(navigator.userAgent) ? 'Saving ' : 'Downloading ') + files.length + ' file' + (files.length > 1 ? 's' : ''), 'ok'); }
           if (a === 'more') moreSel(ps);
         };
       });
@@ -1960,11 +1961,11 @@
       };
     }
     function download(p) {
-      if (mobile() && navigator.share) return toPhotos(p);
-      /* phones save one file per tap, so a reel opens its sheet with separate Save video and Save cover buttons */
-      if (p.videoUrl && mobile()) return big(p);
+      /* iPhone and iPad reach Photos only through the share sheet; Android saves the file straight to the gallery (Download album) */
+      if (ios() && navigator.share) return toPhotos(p);
+      if (p.videoUrl && ios()) return big(p);
       var list = filesOf(p); if (!list.length) return;
-      list.forEach(saveUrl); H.toast(list.length > 1 ? 'Downloading ' + list.length + ' files' : 'Downloading', 'ok');
+      list.forEach(saveUrl); H.toast(mobile() ? (list.length > 1 ? list.length + ' files saved to your gallery' : 'Saved to your gallery') : (list.length > 1 ? 'Downloading ' + list.length + ' files' : 'Downloading'), 'ok');
     }
     function downloadMany(ps) {
       var list = [].concat.apply([], ps.map(filesOf)); if (!list.length) return;
@@ -2011,8 +2012,8 @@
        fetched as the sheet opens, so "Save video" can hand the file to the share sheet (Save Video → Photos) */
     function keep(f, label, btn) {
       var c = FC[f.url] && FC[f.url].file;
-      if (c && mobile() && navigator.canShare && navigator.canShare({ files: [c] })) return navigator.share({ files: [c] }).then(function () { H.toast(label + ' saved', 'ok'); }, function (e) { if (e && e.name !== 'AbortError') { saveFile(c); H.toast('Downloading ' + label.toLowerCase(), 'ok'); } });
-      saveUrl(f); H.toast('Downloading ' + label.toLowerCase(), 'ok');
+      if (c && ios() && navigator.canShare && navigator.canShare({ files: [c] })) return navigator.share({ files: [c] }).then(function () { H.toast(label + ' saved', 'ok'); }, function (e) { if (e && e.name !== 'AbortError') { saveFile(c); H.toast('Downloading ' + label.toLowerCase(), 'ok'); } });
+      saveUrl(f); H.toast(mobile() ? label + ' saved to your gallery' : 'Downloading ' + label.toLowerCase(), 'ok');
     }
     function big(p) {
       var imgs = p.images || [], vid = !!p.videoUrl; if (!imgs.length && !vid) return edit(p);
@@ -2022,7 +2023,7 @@
         : '<div class="igq-bigs">' + imgs.map(function (u) { return '<img src="' + esc(u) + '" alt="" style="aspect-ratio:' + (tall ? '9 / 16' : p.kind === 'highlight' ? '1 / 1' : 'auto') + '">'; }).join('') + '</div>';
       var acts = vid
         ? (p.caption ? '<button class="igk-b" data-cp>Copy caption</button>' : '') + '<span class="igq-sp"></span>' + (cf ? '<button class="igk-b" data-cv>Save cover</button>' : '') + '<button class="igk-b igk-b--p" data-sv>' + IC.down + '<span>Save video</span></button>'
-        : '<span class="igq-sp"></span>' + (p.caption ? '<button class="igk-b" data-cp>Copy caption</button>' : '') + '<button class="igk-b igk-b--p" data-sv>' + IC.down + '<span>' + (mobile() && navigator.share ? 'Save to Photos' : 'Download') + '</span></button>';
+        : '<span class="igq-sp"></span>' + (p.caption ? '<button class="igk-b" data-cp>Copy caption</button>' : '') + '<button class="igk-b igk-b--p" data-sv>' + IC.down + '<span>' + (ios() && navigator.share ? 'Save to Photos' : mobile() ? 'Save' : 'Download') + '</span></button>';
       var m = H.modal('<div class="igq-big"><div class="igx-sech"><h2>' + esc(p.title || kindName(p.kind)) + '</h2><button class="igk-b igk-b--sm igk-b--ghost" data-x aria-label="Close">✕</button></div>' + media +
         '<div class="igk-row igq-bigr">' + acts + '</div>' + (p.caption ? '<p class="igq-bigc">' + esc(p.caption).replace(/\n/g, '<br>') + '</p>' : '') + '</div>');
       m.classList.add('igx-pickm'); if (vid) m.classList.add('igq-viewm');
