@@ -86,7 +86,7 @@
     menu: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg>'
   };
   /* the menu: what's used most comes first; each item has its own colour (the tinted icon square) */
-  var NAV = [['overview', 'Overview', I.home, 'Today', 'blue'], ['leads', 'Leads', I.target, 0, 'red'], ['inbox', 'Inbox', I.inbox, 0, 'violet'], ['orders', 'Orders', I.orders, 0, 'amber'], ['invoices', 'Invoices & receipts', I.receipt, 0, 'teal'], ['instagram', 'Instagram', I.ig, 0, 'pink'],
+  var NAV = [['overview', 'Overview', I.home, 'Today', 'blue'], ['leads', 'Leads', I.target, 0, 'red'], ['inbox', 'Inbox', I.inbox, 0, 'violet'], ['allmail', 'All Mail', I.mail, 0, 'blue'], ['orders', 'Orders', I.orders, 0, 'amber'], ['invoices', 'Invoices & receipts', I.receipt, 0, 'teal'], ['instagram', 'Instagram', I.ig, 0, 'pink'],
     ['projects', 'Projects', I.folder, 'Work', 'indigo'], ['tasks', 'Tasks', I.tasks, 0, 'green'], ['calendar', 'Calendar', I.cal, 0, 'orange'], ['customers', 'Customers', I.people, 0, 'cyan'],
     ['photobooks', 'Photo Books', I.book, 'Sell', 'orange'], ['payments', 'Payments', I.card, 0, 'green'], ['products', 'Products', I.box, 0, 'blue'], ['templates', 'Website templates', I.web, 0, 'violet'], ['campaigns', 'Email campaigns', I.send, 0, 'cyan'], ['reviews', 'Reviews', I.star, 0, 'amber'],
     ['website', 'Website editor', I.globe, 'Website', 'blue'], ['content', 'Content library', I.image, 0, 'pink'], ['policies', 'Policies', I.shield, 0, 'slate'],
@@ -143,7 +143,7 @@
   }
   /* the signed-in person (owner or team member): name, picture and what they may open */
   function setMe(u) { S.me = u || null; try { localStorage.setItem('ca_me', JSON.stringify(S.me)); } catch (e) { } }
-  function can(id) { if (id === 'team') return !!(S.me && S.me.role === 'owner'); return !S.me || S.me.role === 'owner' || (S.me.perms || []).indexOf(id) >= 0; }
+  function can(id) { if (id === 'team' || id === 'allmail') return !!(S.me && S.me.role === 'owner'); return !S.me || S.me.role === 'owner' || (S.me.perms || []).indexOf(id) >= 0; }
   function firstName() { return ((S.me && S.me.name) || 'Lorna').split(/\s+/)[0]; }
   function avatarHtml(u, cls) { u = u || {}; var n = (u.name || '?').trim(), ini = n.split(/\s+/).map(function (w) { return w.charAt(0); }).join('').slice(0, 2).toUpperCase(); return '<span class="av ' + (cls || '') + '">' + (u.avatar ? '<img src="' + esc(u.avatar) + '" alt="">' : '<b>' + esc(ini) + '</b>') + '</span>'; }
   function paintMe() { var b = document.getElementById('meB'); if (b) { b.innerHTML = avatarHtml(S.me, 'av--sm'); b.title = (S.me && S.me.name) || 'Your profile'; } var t = document.querySelector('.hq-side__tag'); if (t) t.textContent = S.me && S.me.role === 'member' ? (S.me.title || 'Team') : 'Admin'; }
@@ -498,7 +498,7 @@
     if (!can(v)) { var first = NAV.filter(function (n) { return can(n[0]); })[0]; if (!first) { body('<div class="card noacc"><h2>No sections yet</h2><p class="muted">Your account is ready, but nothing has been turned on for you yet. Ask Lorna to give you access.</p></div>'); document.getElementById('ttl').innerHTML = '<span class="hq-ttl">Welcome</span>'; navs(); return; } v = first[0]; if (location.hash.slice(1).split('/')[0] !== v) { history.replaceState(null, '', '#' + v); } h = [v]; }
     document.querySelectorAll('.drawer,.modal').forEach(function (x) { x.remove(); });
     S.view = v; navs(); root.classList.toggle('is-ov', v === 'overview'); root.classList.toggle('is-ig', v === 'instagram');
-    var titles = { overview: 'Good ' + (new Date().getHours() < 12 ? 'morning' : new Date().getHours() < 17 ? 'afternoon' : 'evening') + ', ' + firstName(), orders: 'Orders', calendar: 'Calendar', tasks: 'Tasks', customers: 'Customers', website: 'Website', settings: 'Setup', inbox: 'Inbox', content: 'Content library', policies: 'Policies', activity: 'Activity log', payments: 'Payments', products: 'Products', templates: 'Website templates', photobooks: 'Photo Books', leads: 'Leads', projects: 'Projects', analytics: 'Analytics', reports: 'Reports & exports', campaigns: 'Email campaigns', invoices: 'Invoices & receipts', reviews: 'Reviews', instagram: 'Instagram', team: 'Team & access' };
+    var titles = { overview: 'Good ' + (new Date().getHours() < 12 ? 'morning' : new Date().getHours() < 17 ? 'afternoon' : 'evening') + ', ' + firstName(), orders: 'Orders', calendar: 'Calendar', tasks: 'Tasks', customers: 'Customers', website: 'Website', settings: 'Setup', inbox: 'Inbox', allmail: 'All Mail', content: 'Content library', policies: 'Policies', activity: 'Activity log', payments: 'Payments', products: 'Products', templates: 'Website templates', photobooks: 'Photo Books', leads: 'Leads', projects: 'Projects', analytics: 'Analytics', reports: 'Reports & exports', campaigns: 'Email campaigns', invoices: 'Invoices & receipts', reviews: 'Reviews', instagram: 'Instagram', team: 'Team & access' };
     document.getElementById('ttl').innerHTML = (v === 'overview' ? '' : '<button class="hq-back" id="hqBack" type="button" aria-label="Back" title="Back">‹</button>') + '<span class="hq-ttl">' + esc(titles[v]) + '</span><small>' + new Date().toLocaleDateString('en-KE', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) + '</small>';
     document.getElementById('topx').innerHTML = v === 'calendar' ? '<button class="b b--p b--sm" data-newev>' + I.plus + '<span>Event</span></button>' : v === 'tasks' ? '<button class="b b--p b--sm" data-newtk>' + I.plus + '<span>Task</span></button>' : '';
     var bk = document.getElementById('hqBack'); if (bk) bk.onclick = goBack;
@@ -515,6 +515,7 @@
     else if (v === 'campaigns' && window.HQGrow) HQGrow.campaigns(h[1]);
     else if (v === 'reviews' && window.HQGrow) HQGrow.reviews();
     else if (v === 'instagram' && window.HQIg) HQIg.render(h[1], h.slice(2).join('/'));
+    else if (v === 'allmail' && window.HQAllMail) HQAllMail.render(body('<div id="amBox"></div>').querySelector('#amBox'));
     else if (v === 'team') teamPage();
     else if (v === 'tasks') tasks(h[1]);
     else if (v === 'invoices' && window.HQMoney) { HQMoney.invoices(); if (h[1] === 'new') HQMoney.editInvoice(null, 'invoice'); }
@@ -1310,6 +1311,7 @@
   if (window.HQCrm) HQCrm.init(window.HQ);
   if (window.HQSite) HQSite.init(window.HQ);
   if (window.HQMail) HQMail.init(window.HQ);
+  if (window.HQAllMail) HQAllMail.init(window.HQ);
   if (window.HQAnalytics) HQAnalytics.init(window.HQ);
   if (window.HQTools) HQTools.init(window.HQ);
   window.HQ.refreshOrders = function () { mergeOrders(); navs(); };
