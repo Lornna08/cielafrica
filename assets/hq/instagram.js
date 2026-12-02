@@ -186,7 +186,8 @@
   }
   function mediaBody(x) { return x ? { kind: x.kind, src: x.src || '', path: x.path || '', url: x.url || '', w: x.w, h: x.h, name: x.name, altText: x.altText || '', userTags: x.userTags || [] } : null; }
   /* tapping a design: post, schedule, pause, download, share to the Instagram app (for music and stickers), edit */
-  function planSheet(p) {
+  /* menu: a long press on a design opens just its options (the same actions as the sheet) */
+  function planSheet(p, menu) {
     var k = PK(), t = planType(p), q = planFor(p.id), posted = p.status === 'posted';
     var kind = k ? (k.KINDS.filter(function (x) { return x[0] === p.kind; })[0] || [0, 'Post'])[1] : 'Post';
     var tall = p.kind === 'story' || p.kind === 'reel', img = p.images && p.images[0] ? planThumb(p.images[0], p) : '';
@@ -202,14 +203,15 @@
       (p.images && p.images.length ? '<button data-a="share">' + IC.ig + '<span>Share to the Instagram app' + (p.sticker ? ' (add the sticker)' : ' (add music)') + '</span></button><button data-a="big">' + IC.ext + '<span>See it full size</span></button>' : '') +
       (p.caption ? '<button data-a="copy">' + IC.msg + '<span>Copy caption</span></button>' : '') + (k && k.canEdit() ? '<button data-a="edit">' + IC.alt + '<span>Edit design</span></button>' : '') +
       (posted ? '<button data-a="unpost">' + IC.x + '<span>Mark as not posted</span></button>' : '<button data-a="posted">' + IC.check + '<span>Mark as posted</span></button>');
-    var m = H.modal('<div class="pl-sheet pl-ds"><div class="pl-sh"><div><h3>' + esc(p.title || kind) + '</h3><small>' + esc(kind) + (p.images && p.images.length > 1 ? ' · ' + p.images.length + ' pictures' : '') + '</small></div><button class="pl-x" data-x aria-label="Close">' + IC.x + '</button></div>' +
+    var m = menu ? H.modal('<div class="igx-sheet"><div class="igx-shh"><div><b>' + esc(p.title || kind) + '</b></div></div><div class="igx-menu pl-lm">' + main.replace(/ class="pl-a( pl-a--p)?"/g, '') + more + '<button data-x>Cancel</button></div></div>') :
+  H.modal('<div class="pl-sheet pl-ds"><div class="pl-sh"><div><h3>' + esc(p.title || kind) + '</h3><small>' + esc(kind) + (p.images && p.images.length > 1 ? ' · ' + p.images.length + ' pictures' : '') + '</small></div><button class="pl-x" data-x aria-label="Close">' + IC.x + '</button></div>' +
       '<div class="pl-dsb"><div class="pl-dsp' + (tall ? ' is-tall' : '') + '">' + (img ? '<img src="' + esc(img) + '" alt="">' : '<span>' + IC.img + '</span>') + (p.kind === 'reel' && p.videoUrl ? '<em>' + IC.reels + '</em>' : p.images && p.images.length > 1 ? '<em>' + IC.layers + '</em>' : '') + '</div>' +
       '<div class="pl-dsi"><span class="pl-st pl-st--' + state[1] + '">' + esc(state[0]) + '</span>' +
       (p.note && !posted ? '<p class="pl-stk">' + IC.ig + '<span><b>Finish in the Instagram app:</b> ' + esc(p.note) + '</span></p>' : '') +
       (p.caption ? '<p class="pl-cap">' + esc(p.caption) + '</p>' : '<p class="pl-cap pl-cap--e">No caption.</p>') +
       '<div class="pl-acts">' + main + '</div>' +
       '<details class="pl-more"><summary>' + IC.dots + '<span>More options</span></summary><div class="pl-ml">' + more + '</div></details></div></div></div>');
-    m.classList.add('pl-m');
+    if (menu) m.classList.add('igx-menum'); else    m.classList.add('pl-m');
     if (k && /iPhone|iPad|iPod|Android/i.test(navigator.userAgent) && p.images && p.images.length) { try { k.prep(k.files(p)).catch(function () { }); } catch (e) { } }
     m.querySelectorAll('[data-a]').forEach(function (b) {
       b.onclick = function () {
@@ -513,6 +515,21 @@
         if (e.target.closest('[data-dl]')) { e.preventDefault(); e.stopPropagation(); var k = PK(); if (k) k.download(p); return; }
         planSheet(p);
       };
+      /* long press (or right-click) opens the design's options; on a grid you can rearrange, the drag code does the holding */
+      var pick = function () { return items.filter(function (q) { return q.id === x.getAttribute('data-d'); })[0]; };
+      x.addEventListener('plhold', function () { var p = pick(); if (p && !document.body.classList.contains('igx-selon')) planSheet(p, true); });
+      x.addEventListener('contextmenu', function (e) { var p = pick(); if (x._pt && x._pt !== 'mouse') { e.preventDefault(); return; } if (!p || document.body.classList.contains('igx-selon')) return; e.preventDefault(); planSheet(p, true); });
+      var lp = null;
+      x.addEventListener('pointerdown', function (e) {
+        x._pt = e.pointerType;
+        if (e.pointerType === 'mouse' || x.closest('.can-sort') || document.body.classList.contains('igx-selon')) return;
+        var x0 = e.clientX, y0 = e.clientY;
+        lp = { t: setTimeout(function () { lp = null; if (navigator.vibrate) try { navigator.vibrate(12); } catch (er) { }
+          var k = function (ev) { ev.stopImmediatePropagation(); ev.preventDefault(); x.removeEventListener('click', k, true); }; x.addEventListener('click', k, true); setTimeout(function () { x.removeEventListener('click', k, true); }, 700);
+          x.dispatchEvent(new CustomEvent('plhold', { bubbles: true })); }, 450), x: x0, y: y0 };
+      });
+      x.addEventListener('pointermove', function (e) { if (lp && Math.abs(e.clientX - lp.x) + Math.abs(e.clientY - lp.y) > 8) { clearTimeout(lp.t); lp = null; } });
+      ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (ev) { x.addEventListener(ev, function () { if (lp) { clearTimeout(lp.t); lp = null; } }); });
     });
   }
   function watchQueue(el, redraw) {
@@ -703,6 +720,7 @@
   /* drag to reorder a grid (mouse: drag; touch: hold for a moment, then drag). A plain tap still opens the design. */
   function dragSort(grid, done) {
     if (!grid) return;
+    grid.classList.add('can-sort');
     var st = null;
     grid.addEventListener('pointerdown', function (e) {
       var t = e.target.closest('.igx-t[data-d]'); if (!t || e.button > 0 || e.target.closest('[data-dl]')) return;
@@ -726,6 +744,7 @@
       if (!st || e.pointerId !== st.id) return;
       var far = Math.abs(e.clientX - st.x) + Math.abs(e.clientY - st.y) > 8;
       if (!st.on) { if (far && st.touch) { clearTimeout(st.timer); st = null; return; } if (far && !st.touch) start(); else return; }
+      if (Math.abs(e.clientX - st.x) + Math.abs(e.clientY - st.y) > 10) st.moved = true;
       e.preventDefault(); move(e.clientX, e.clientY);
     }, { passive: false });
     grid.addEventListener('touchmove', function (e) { if (st && st.on) e.preventDefault(); }, { passive: false });
@@ -733,9 +752,11 @@
     var stop = function (e) {
       if (!st || (e && e.pointerId !== st.id)) return; clearTimeout(st.timer);
       if (st.on) {
-        var t = st.t; st.ghost.remove(); t.classList.remove('is-drag'); grid.classList.remove('is-sorting');
-        t.addEventListener('click', function k(ev) { ev.stopImmediatePropagation(); ev.preventDefault(); t.removeEventListener('click', k, true); }, true);
-        setTimeout(function () { done([].slice.call(grid.querySelectorAll('.igx-t[data-d]')).map(function (x) { return x.getAttribute('data-d'); })); }, 0);
+        var t = st.t, held = st.touch && !st.moved; st.ghost.remove(); t.classList.remove('is-drag'); grid.classList.remove('is-sorting');
+        var kc = function (ev) { ev.stopImmediatePropagation(); ev.preventDefault(); t.removeEventListener('click', kc, true); }; t.addEventListener('click', kc, true); setTimeout(function () { t.removeEventListener('click', kc, true); }, 700);
+        /* held without dragging: open its options instead */
+        if (held) setTimeout(function () { t.dispatchEvent(new CustomEvent('plhold', { bubbles: true })); }, 0);
+        else setTimeout(function () { done([].slice.call(grid.querySelectorAll('.igx-t[data-d]')).map(function (x) { return x.getAttribute('data-d'); })); }, 0);
       }
       st = null;
     };

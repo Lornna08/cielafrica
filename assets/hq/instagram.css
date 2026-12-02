@@ -1042,3 +1042,4 @@ body.ig-dark .pl-m{--igbtn:#222A3B;--igbtn2:#2A3346}
 
 .igq-sw--ph{visibility:hidden}
 .pl-ig{margin-bottom:18px}
+.pl-lm>button{display:flex;align-items:center;justify-content:center;gap:10px}.pl-lm>button svg{width:18px;height:18px;flex:none}.igx-t[data-d]{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
