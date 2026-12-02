@@ -452,8 +452,8 @@
     var key = function (l) { return JSON.stringify((l || []).map(function (x) { return [x.id, x.like_count, x.comments_count]; })); };
     var cm = ls('cmedia'), tab0 = S.ptab;
     if (cm && cm.items && cm.items.length) { S.media = cm.items; S.after = cm.after; showMedia(el); S.media = null; } else el.innerHTML = gridSkel();
-    api('media').then(function (r) {
-      S.media = r.items; S.after = r.after; ls('cmedia', { items: r.items, after: r.after });
+    api('grid').then(function (r) {
+      S.media = r.items; S.after = null; ls('cmedia', { items: r.items, after: null });
       if (!document.body.contains(el) || S.ptab !== tab0) return;
       if (!cm || key(cm.items) !== key(r.items) || cm.after !== r.after) return showMedia(el);
       /* same posts: keep the grid, only swap in fresh links for pictures whose old link expired */
@@ -657,7 +657,8 @@
          Paused designs sit apart at the end, so they never shift the planned grid. */
       var all = designs.filter(inTab), live = all.filter(function (p) { return !(p.paused && open(p)); }), paused = all.filter(function (p) { return p.paused && open(p); });
       var ord = function (a, b) { return grid ? planOrder(b) - planOrder(a) : planOrder(a) - planOrder(b); };
-      var igAt = function (p) { return Date.parse(p.postedAt || '') || 0; };
+      /* where a posted design sits on the profile: its place as read off the profile, or newer ones on top */
+      var igAt = function (p) { return p.gridPos ? -p.gridPos : (Date.parse(p.postedAt || '') || 0) / 1e3; };
       /* on the grid, posted designs sit below the ones to come, in the order they went up on Instagram (newest first) */
       live.sort(function (a, b) { if (grid && (a.status === 'posted') !== (b.status === 'posted')) return a.status === 'posted' ? 1 : -1; if (grid && a.status === 'posted') return igAt(b) - igAt(a); return ord(a, b); }); paused.sort(ord);
       /* on the Grid tab, what's already on Instagram follows straight on in the same grid, exactly as the profile shows it */
@@ -692,8 +693,8 @@
     var both = function () { if (designs) { draw(); queue(); var k = PK(); if (k && A.owner()) k.packPanel(designs); autoPanel(el.querySelector('#igAuto'), designs); } };
     planItems(function (items) { designs = items; both(); });
     loadAuto(both);
-    var cm0 = ls('cmedia'); if (cm0 && cm0.items) { S.igGrid = cm0.items; S.igGridMore = !!cm0.after; }
-    api('media').then(function (r) { S.igGrid = r.items; S.igGridMore = !!r.after; ls('cmedia', { items: r.items, after: r.after }); both(); }, function () { });
+    var cg0 = ls('cgrid'); if (cg0 && cg0.items) S.igGrid = cg0.items;
+    api('grid').then(function (r) { S.igGrid = r.items; ls('cgrid', { items: r.items }); both(); }, function () { });
     var go = function () { queue(); both(); };
     if (S.posts) go();
     api('posts').then(function (r) { S.posts = r.items; go(); watchQueue(el, go); }).catch(function (e) { pq.innerHTML = '<p class="igx-note">' + esc(e.message) + '</p>'; });

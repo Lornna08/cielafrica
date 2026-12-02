@@ -1,5 +1,5 @@
 {
- "v": 72,
+ "v": 73,
  "note": "Ready-made Ciel Africa designs. They appear in Ciel Admin → Instagram → Planner; edits there are saved separately and win over this file.",
  "items": [
   {
@@ -4062,7 +4062,32 @@
   }
  ],
  "retired": [
+  "b-p-cr-ramani",
+  "b-p-ft-scroll",
+  "b-p-ft-sketch",
+  "b-p-ft-voices",
+  "b-p-g02",
+  "b-p-g03",
+  "b-p-g07",
+  "b-p-g10",
+  "b-p-g11",
+  "b-p-g12",
+  "b-p-h02",
+  "b-p-h04",
+  "b-p-h07",
+  "b-p-h09",
+  "b-p-h10",
+  "b-p-i04",
+  "b-p-j06",
+  "b-p-j07",
+  "b-p-j08",
+  "b-p-j09",
+  "b-p-j10",
   "b-p-sc-ux-ab",
+  "b-p-wm-ember",
+  "b-r-mokara-v2",
+  "b-r-njia",
+  "b-r-pb-start",
   "b-r-usiku",
   "b-s-sc-ux-ab"
  ]
