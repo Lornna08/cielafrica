@@ -469,6 +469,8 @@
     var lm = el.querySelector('#igLm'); if (lm) lm.onclick = function () { lm.textContent = 'Loading…'; lm.disabled = true; api('media', undefined, 'after=' + encodeURIComponent(S.after)).then(function (r) { S.media = S.media.concat(r.items); S.after = r.after; showMedia(el); }); };
   }
   function emptyState(icon, title, text, cta) { return '<div class="igx-empty"><span class="igx-ei">' + icon + '</span><h3>' + title + '</h3><p>' + text + '</p>' + (cta ? '<button class="igx-link" data-new>Share your first post</button>' : '') + '</div>'; }
+  /* (inside the planner `grid` is a yes/no, so the profile grid is drawn through this) */
+  function profGrid(list) { return grid(list); }
   function grid(list, tall) {
     return '<div class="igx-g' + (tall ? ' igx-g--tall' : '') + '">' + list.map(function (x, i) {
       var t = thumb(x), badge = x.media_type === 'CAROUSEL_ALBUM' ? IC.layers : isReel(x) ? IC.reels : '';
@@ -658,18 +660,19 @@
       var igAt = function (p) { return Date.parse(p.postedAt || '') || 0; };
       /* on the grid, posted designs sit below the ones to come, in the order they went up on Instagram (newest first) */
       live.sort(function (a, b) { if (grid && (a.status === 'posted') !== (b.status === 'posted')) return a.status === 'posted' ? 1 : -1; if (grid && a.status === 'posted') return igAt(b) - igAt(a); return ord(a, b); }); paused.sort(ord);
+      /* on the Grid tab, what's already on Instagram follows straight on in the same grid, exactly as the profile shows it */
+      var liveIg = grid && PT.filter === 'open' && S.igGrid && S.igGrid.length ? profGrid(S.igGrid).replace(/^<div class="igx-g">/, '').replace(/<\/div>$/, '').replace(/<button class="igx-t" data-i="(\d+)">/g, function (m0, n) { return '<button class="igx-t igx-t--ig" data-i="' + n + '" style="aspect-ratio:3 / 4">' + (n === '0' ? '<span class="igx-pc"><span class="igk-chip igk-chip--g">On Instagram</span></span>' : ''); }) : '';
       var ratio = grid ? '3 / 4' : '9 / 16', canDrag = !SEL.on && PT.filter === 'open' && live.length > 1;
       var nextId = (live.filter(open).slice().sort(function (a, b) { return planOrder(a) - planOrder(b); })[0] || {}).id;
       pd.innerHTML = '<div class="pl-bar"><div class="pl-tabs" role="tablist">' + TABS.map(function (t) { return '<button role="tab" data-t="' + t[0] + '" class="' + (PT.tab === t[0] ? 'is-on' : '') + '">' + t[2] + '<span>' + t[1] + '</span><i>' + designs.filter(function (p) { return tabHas(p, t[0]) && (PT.filter === 'all' || (PT.filter === 'posted' ? !open(p) : open(p))); }).length + '</i></button>'; }).join('') + '</div>' +
         '<div class="pl-seg">' + [['open', 'To post'], ['posted', 'Posted'], ['all', 'All']].map(function (f) { return '<button data-f="' + f[0] + '" class="' + (PT.filter === f[0] ? 'is-on' : '') + '">' + f[1] + '</button>'; }).join('') + '</div></div>' +
         '<p class="pl-tip">' + (canDrag ? IC.move + '<span>' + (grid ? 'Laid out like your profile: what’s coming up sits above what’s already on Instagram. Drag to rearrange, reels too.' : 'In posting order: the first goes out first. Drag to rearrange.') + '</span>' : '<span>' + ({ grid: 'Photos, carousels and reels shown on the profile grid.', reel: 'Every reel, in posting order. Reels aren’t posted for you: you get a reminder when it’s time.', story: 'Stories go out one a day when auto-post is on.', cover: 'Highlight and reel covers: download them and set them in the Instagram app.' })[PT.tab] + '</span>') + '</p>' +
-        (live.length ? '<div class="igx-g igx-g--d pl-g' + (grid ? '' : ' igx-g--tall pl-g--tall') + '" id="igDg">' + live.map(function (p, i) { return planTile(p, ratio, i, dates, true).replace('class="igx-t igx-t--d', 'class="igx-t igx-t--d' + (p.id === nextId ? ' is-next' : '')); }).join('') + '</div>' : '<p class="pl-empty">' + (PT.filter === 'posted' ? 'Nothing posted from here yet.' : 'All done here. New designs appear as they are added.') + '</p>') +
-        (grid && PT.filter === 'open' && S.igGrid && S.igGrid.length ? '<h3 class="pl-gh">On Instagram now<small>' + S.igGrid.length + (S.igGridMore ? '+' : '') + ' posts, exactly as on your profile</small></h3><div class="pl-ig" id="igPgr">' + grid(S.igGrid) + '</div>' : '') +
+        (live.length ? '<div class="igx-g igx-g--d pl-g' + (grid ? '' : ' igx-g--tall pl-g--tall') + '" id="igDg">' + live.map(function (p, i) { return planTile(p, ratio, i, dates, true).replace('class="igx-t igx-t--d', 'class="igx-t igx-t--d' + (p.id === nextId ? ' is-next' : '')); }).join('') + liveIg + '</div>' : '<p class="pl-empty">' + (PT.filter === 'posted' ? 'Nothing posted from here yet.' : 'All done here. New designs appear as they are added.') + '</p>') +
         (paused.length ? '<h3 class="pl-gh">Paused · ' + paused.length + '<small>skipped by auto-post · tap one to resume</small></h3><div class="igx-g igx-g--d pl-g' + (grid ? '' : ' igx-g--tall pl-g--tall') + '">' + paused.map(function (p, i) { return planTile(p, ratio, i + 40, dates, true); }).join('') + '</div>' : '');
       pd.querySelectorAll('[data-t]').forEach(function (b) { b.onclick = function () { PT.tab = b.getAttribute('data-t'); draw(true); }; });
       pd.querySelectorAll('[data-f]').forEach(function (b) { b.onclick = function () { PT.filter = b.getAttribute('data-f'); draw(true); }; });
       bindDesigns(pd, designs);
-      var pg = pd.querySelector('#igPgr'); if (pg) bindGrid(pg, S.igGrid, { own: true });
+      if (pd.querySelector('.igx-t--ig')) bindGrid(pd.querySelector('#igDg'), S.igGrid, { own: true });
       pd.classList.toggle('is-selmode', SEL.on);
       if (SEL.on) {
         pd.querySelectorAll('[data-t],[data-f]').forEach(function (b) { var o = b.onclick; b.onclick = function () { SEL.ids = {}; o(); selBar(); }; });
