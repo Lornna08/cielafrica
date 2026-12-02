@@ -59,9 +59,19 @@ window.CIEL = window.CIEL || {};
     var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
     if(!('IntersectionObserver' in window)){vs.forEach(setPoster);}
     else{var po=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var v=e.target;setPoster(v);if(!reduce&&v.preload==='none'){v.preload='auto';try{v.load();}catch(x){}}po.unobserve(v);}});},{rootMargin:'800px 0px'});vs.forEach(function(v){po.observe(v);});}
+    /* each clip opens on the site's hero and stays there a moment before it scrolls, every time it starts
+       again too, so visitors see the hero first; a clip waits until most of its card is on screen */
+    var HOLD=2200;
     vs.forEach(function(v){
       if(reduce||!('IntersectionObserver' in window)){setPoster(v);v.setAttribute('preload','metadata');return;}
-      new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var p=v.play();if(p&&p.catch)p.catch(function(){});}else v.pause();});},{threshold:.08}).observe(v);
+      v.removeAttribute('loop');v.loop=false;
+      var vis=false,t=null;
+      var start=function(){clearTimeout(t);t=setTimeout(function(){if(!vis)return;var p=v.play();if(p&&p.catch)p.catch(function(){});},HOLD);};
+      v.addEventListener('ended',function(){try{v.currentTime=0;}catch(x){}if(vis)start();});
+      new IntersectionObserver(function(es){es.forEach(function(e){
+        if(e.isIntersecting){if(!vis){vis=true;if(v.paused){if(v.currentTime<.05||v.ended){try{v.currentTime=0;}catch(x){}start();}else{var p=v.play();if(p&&p.catch)p.catch(function(){});}}}}
+        else{vis=false;clearTimeout(t);v.pause();}
+      });},{threshold:.45}).observe(v);
     });
   };
   /* templates shown on the homepage, in `home` order (1, 2, 3 …) */

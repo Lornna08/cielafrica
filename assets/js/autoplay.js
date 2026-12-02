@@ -27,7 +27,7 @@
   /* phones get the lighter copy of each mockup (reel-m.mp4: same clip, about a third of the size),
      so the motion starts in a moment instead of after a long download */
   var SMALL = window.matchMedia && matchMedia('(max-width: 820px)').matches;
-  var LIGHT = ['abali/reel','apex-motion/reel','ciel-shop/reel','creme-motion/reel','ember-plate/reel','home/cledger-full','home/cledger-live','home/hero-mobile','home/hero-reel','home/meridian-live','home/reside-full','home/reside-live','home/transit-live','home/transit-phone-live','mokara/reel','njia/reel','orbit/reel'];   /* clips that have a -m copy */
+  var LIGHT = ['imani/reel', 'abali/reel','apex-motion/reel','ciel-shop/reel','creme-motion/reel','ember-plate/reel','home/cledger-full','home/cledger-live','home/hero-mobile','home/hero-reel','home/meridian-live','home/reside-full','home/reside-live','home/transit-live','home/transit-phone-live','mokara/reel','njia/reel','orbit/reel'];   /* clips that have a -m copy */
   function lighter(v) {
     if (!SMALL || v.__cielLight) return;
     v.__cielLight = true;
