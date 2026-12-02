@@ -1043,3 +1043,9 @@ body.ig-dark .pl-m{--igbtn:#222A3B;--igbtn2:#2A3346}
 .igq-sw--ph{visibility:hidden}
 .pl-ig{margin-bottom:18px}
 .pl-lm>button{display:flex;align-items:center;justify-content:center;gap:10px}.pl-lm>button svg{width:18px;height:18px;flex:none}.igx-t[data-d]{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+/* selecting: an X to stop, and a round Select button once the Planner's own has scrolled away */
+.igx-selt{display:flex;align-items:center;gap:8px}.igx-selt b{flex:1}
+.igx-selt .igx-selx{width:32px;height:32px;flex:none;border:0;border-radius:50%;background:var(--side2,#f1f1f4);color:inherit;display:grid;place-items:center;cursor:pointer;padding:0}.igx-selt .igx-selx svg{width:16px;height:16px}
+.igx-selfab{position:fixed;right:16px;bottom:20px;z-index:59;display:flex;align-items:center;gap:6px;border:0;border-radius:999px;padding:11px 16px 11px 13px;background:var(--ink,#111);color:var(--card,#fff);font:600 14px/1 inherit;font-family:inherit;box-shadow:0 8px 24px rgba(0,0,0,.28);cursor:pointer}
+.igx-selfab svg{width:18px;height:18px}.igx-selfab[hidden]{display:none}
+@media (max-width:760px){.igx-selfab{bottom:calc(72px + env(safe-area-inset-bottom))}}

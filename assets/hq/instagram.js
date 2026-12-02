@@ -198,7 +198,7 @@
     var main = (can ? (q ? '<button data-a="open" class="pl-a pl-a--p">' + IC.cal + '<span>' + (q.status === 'scheduled' ? 'Change schedule' : q.status === 'failed' ? 'See what went wrong' : 'Open draft') + '</span></button>'
         : (p.sticker ? '' : '<button data-a="now" class="pl-a pl-a--p">' + IC.send + '<span>Post now</span></button>') + '<button data-a="sched" class="pl-a">' + IC.cal + '<span>' + (p.sticker ? 'Open in editor' : 'Schedule') + '</span></button>') : '') +
       (p.images && p.images.length ? '<button data-a="dl" class="pl-a"' + ((/iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) && navigator.share ? ' title="Save to Photos" aria-label="Save to Photos">' + IC.down + '<span>Save</span>' : '>' + IC.down + '<span>Download</span>') + '</button>' : '');
-    var more = (!posted && t ? '<button data-a="next">' + IC.up + '<span>Post this one next</span></button><button data-a="from">' + IC.play + '<span>Start auto-posting from here</span></button>' : '') +
+    var more = (menu ? '<button data-a="select">' + IC.check + '<span>Select</span></button>' : '') + (!posted && t ? '<button data-a="next">' + IC.up + '<span>Post this one next</span></button><button data-a="from">' + IC.play + '<span>Start auto-posting from here</span></button>' : '') +
       (!posted ? '<button data-a="pause">' + IC.clock + '<span>' + (p.paused ? 'Resume auto-posting it' : 'Pause (auto-post skips it)') + '</span></button>' : '') +
       (p.images && p.images.length ? '<button data-a="share">' + IC.ig + '<span>Share to the Instagram app' + (p.sticker ? ' (add the sticker)' : ' (add music)') + '</span></button><button data-a="big">' + IC.ext + '<span>See it full size</span></button>' : '') +
       (p.caption ? '<button data-a="copy">' + IC.msg + '<span>Copy caption</span></button>' : '') + (k && k.canEdit() ? '<button data-a="edit">' + IC.alt + '<span>Edit design</span></button>' : '') +
@@ -226,6 +226,7 @@
         if (a === 'edit' && k) k.edit(p, { connected: false });
         if (a === 'pause' || a === 'posted' || a === 'unpost') api('design-save', a === 'pause' ? { id: p.id, paused: !p.paused } : { id: p.id, status: a === 'posted' ? 'posted' : 'ready' }).then(function () { H.toast(a === 'pause' ? (p.paused ? 'Back in the queue' : 'Paused: auto-posting skips it') : a === 'posted' ? 'Marked as posted' : 'Back to ready', 'ok'); kitChange(); }, function (e) { H.toast(e.message, 'err'); });
         if (a === 'from') startFrom(p);
+        if (a === 'select') document.dispatchEvent(new CustomEvent('igx-select', { detail: p.id }));
         if (a === 'next') { var all = (PL.items || []).filter(function (x) { return tabOf(x) === tabOf(p); }).sort(function (x, y) { return planOrder(x) - planOrder(y); }).map(function (x) { return x.id; }).filter(function (id) { return id !== p.id; }); api('design-order', { ids: [p.id].concat(all) }).then(function () { H.toast('It goes out next', 'ok'); kitChange(); }, function (e) { H.toast(e.message, 'err'); }); }
       };
     });
@@ -582,8 +583,22 @@
     /* Select: tap designs to pick them, then save them all to Photos (phones), download, mark posted, pause or delete */
     var SEL = { on: false, ids: {}, prep: 0 }, bar = null;
     var picked = function () { return (designs || []).filter(function (p) { return SEL.ids[p.id]; }); };
-    var selOff = function () { SEL.on = false; SEL.ids = {}; if (bar) { bar.remove(); bar = null; } document.body.classList.remove('igx-selon'); el.querySelector('#igSel span').textContent = 'Select'; el.querySelector('#igSel').classList.remove('is-on'); draw(true); };
-    el.querySelector('#igSel').onclick = function () { if (SEL.on) return selOff(); SEL.on = true; SEL.ids = {}; el.querySelector('#igSel span').textContent = 'Done'; el.querySelector('#igSel').classList.add('is-on'); document.body.classList.add('igx-selon'); draw(true); selBar(); };
+    var selOff = function () { SEL.on = false; SEL.ids = {}; if (bar) { bar.remove(); bar = null; } if (fab) { var r = el.querySelector('.pl-h').getBoundingClientRect(); fab.hidden = r.bottom > 60 && r.top < innerHeight; } document.body.classList.remove('igx-selon'); el.querySelector('#igSel span').textContent = 'Select'; el.querySelector('#igSel').classList.remove('is-on'); draw(true); };
+    var selOn = function (first) { SEL.on = true; SEL.ids = {}; if (first) SEL.ids[first] = 1; el.querySelector('#igSel span').textContent = 'Done'; el.querySelector('#igSel').classList.add('is-on'); document.body.classList.add('igx-selon'); if (fab) fab.hidden = true; draw(true); selBar(); };
+    el.querySelector('#igSel').onclick = function () { if (SEL.on) return selOff(); selOn(); };
+    /* Select is always within reach: from the long-press menu, and a round Select button that shows once the
+       Planner's own Select has scrolled off the screen */
+    if (window.__igSelEv) document.removeEventListener('igx-select', window.__igSelEv);
+    window.__igSelEv = function (e) { if (!document.body.contains(el)) return; if (SEL.on) { SEL.ids[e.detail] = 1; marks(); selBar(); } else selOn(e.detail); };
+    document.addEventListener('igx-select', window.__igSelEv);
+    var fab = document.querySelector('.igx-selfab'); if (fab) fab.remove();
+    fab = document.createElement('button'); fab.className = 'igx-selfab'; fab.type = 'button'; fab.title = 'Select several'; fab.hidden = true; fab.innerHTML = IC.check + '<span>Select</span>'; document.body.appendChild(fab);
+    fab.onclick = function () { if (!SEL.on) selOn(); };
+    if ('IntersectionObserver' in window) {
+      var fio = new IntersectionObserver(function (es) { var e = es[0]; if (!document.body.contains(el)) { fio.disconnect(); fab.remove(); return; } fab.hidden = e.isIntersecting || SEL.on; }, { rootMargin: '-60px 0px 0px 0px' });
+      fio.observe(el.querySelector('.pl-h'));
+      window.addEventListener('hashchange', function gone() { if (!document.body.contains(el)) { fio.disconnect(); fab.remove(); window.removeEventListener('hashchange', gone); } });
+    }
     /* only iPhone and iPad need the share sheet to reach Photos; Android phones and tablets save straight to the gallery */
     var canShare = function () { return !!(navigator.share && navigator.canShare && (/iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1))); };
     var MAXS = 40;
@@ -591,7 +606,7 @@
       if (!SEL.on) return; var k = PK(), ps = picked(), n = ps.length, files = k ? [].concat.apply([], ps.map(k.files)) : [];
       if (!bar) { bar = document.createElement('div'); bar.className = 'igx-selbar'; document.body.appendChild(bar); }
       var sh = canShare();
-      bar.innerHTML = '<div class="igx-selt"><b>' + (n ? n + ' selected' : 'Tap designs to select') + '</b><button data-s="all">' + (n && n === pd.querySelectorAll('[data-d]').length ? 'Clear' : 'Select all') + '</button></div><div class="igx-sela">' +
+      bar.innerHTML = '<div class="igx-selt"><button class="igx-selx" data-s="x" title="Stop selecting" aria-label="Stop selecting">' + IC.x + '</button><b>' + (n ? n + ' selected' : 'Tap designs to select') + '</b><button data-s="all">' + (n && n === pd.querySelectorAll('[data-d]').length ? 'Clear' : 'Select all') + '</button></div><div class="igx-sela">' +
         (sh ? '<button data-s="photos" class="is-b"' + (n ? '' : ' disabled') + '>' + IC.down + '<span>Save to Photos</span></button>' : '') +
         '<button data-s="dl"' + (n ? '' : ' disabled') + '>' + IC.down + '<span>' + (/Android/i.test(navigator.userAgent) ? 'Save to gallery' : 'Download') + '</span></button>' +
         '<button data-s="more"' + (n ? '' : ' disabled') + '>' + IC.dots + '<span>More</span></button></div>';
@@ -611,6 +626,7 @@
       bar.querySelectorAll('[data-s]').forEach(function (b) {
         b.onclick = function () {
           var a = b.getAttribute('data-s');
+          if (a === 'x') return selOff();
           if (a === 'all') { var tiles = [].slice.call(pd.querySelectorAll('[data-d]')), clear = n && n === tiles.length; SEL.ids = {}; if (!clear) tiles.forEach(function (t) { SEL.ids[t.getAttribute('data-d')] = 1; }); marks(); return selBar(); }
           if (a === 'photos') {
             var fs = k.ready(chunk); if (!fs) return;
