@@ -87,7 +87,7 @@
   };
   /* the menu: what's used most comes first; each item has its own colour (the tinted icon square) */
   var NAV = [['overview', 'Overview', I.home, 'Today', 'blue'], ['leads', 'Leads', I.target, 0, 'red'], ['inbox', 'Inbox', I.inbox, 0, 'violet'], ['allmail', 'All Mail', I.mail, 0, 'blue'], ['orders', 'Orders', I.orders, 0, 'amber'], ['invoices', 'Invoices & receipts', I.receipt, 0, 'teal'], ['instagram', 'Instagram', I.ig, 0, 'pink'],
-    ['projects', 'Projects', I.folder, 'Work', 'indigo'], ['tasks', 'Tasks', I.tasks, 0, 'green'], ['calendar', 'Calendar', I.cal, 0, 'orange'], ['customers', 'Customers', I.people, 0, 'cyan'],
+    ['projects', 'Projects', I.folder, 'Work', 'indigo'], ['tasks', 'Tasks', I.tasks, 0, 'green'], ['calendar', 'Calendar', I.cal, 0, 'orange'], ['customers', 'Customers', I.people, 0, 'cyan'], ['pdfmaker', 'PDF maker', I.image, 0, 'red'],
     ['photobooks', 'Photo Books', I.book, 'Sell', 'orange'], ['payments', 'Payments', I.card, 0, 'green'], ['products', 'Products', I.box, 0, 'blue'], ['templates', 'Website templates', I.web, 0, 'violet'], ['campaigns', 'Email campaigns', I.send, 0, 'cyan'], ['reviews', 'Reviews', I.star, 0, 'amber'],
     ['website', 'Website editor', I.globe, 'Website', 'blue'], ['content', 'Content library', I.image, 0, 'pink'], ['policies', 'Policies', I.shield, 0, 'slate'],
     ['analytics', 'Analytics', I.chart, 'Insights', 'violet'], ['reports', 'Reports & exports', I.pie, 0, 'teal'],
@@ -499,7 +499,7 @@
     if (!can(v)) { var first = NAV.filter(function (n) { return can(n[0]); })[0]; if (!first) { body('<div class="card noacc"><h2>No sections yet</h2><p class="muted">Your account is ready, but nothing has been turned on for you yet. Ask Lorna to give you access.</p></div>'); document.getElementById('ttl').innerHTML = '<span class="hq-ttl">Welcome</span>'; navs(); return; } v = first[0]; if (location.hash.slice(1).split('/')[0] !== v) { history.replaceState(null, '', '#' + v); } h = [v]; }
     document.querySelectorAll('.drawer,.modal').forEach(function (x) { x.remove(); });
     S.view = v; navs(); root.classList.toggle('is-ov', v === 'overview'); root.classList.toggle('is-ig', v === 'instagram');
-    var titles = { overview: 'Good ' + (new Date().getHours() < 12 ? 'morning' : new Date().getHours() < 17 ? 'afternoon' : 'evening') + ', ' + firstName(), orders: 'Orders', calendar: 'Calendar', tasks: 'Tasks', customers: 'Customers', website: 'Website', settings: 'Setup', inbox: 'Inbox', allmail: 'All Mail', content: 'Content library', policies: 'Policies', activity: 'Activity log', payments: 'Payments', products: 'Products', templates: 'Website templates', photobooks: 'Photo Books', leads: 'Leads', projects: 'Projects', analytics: 'Analytics', reports: 'Reports & exports', campaigns: 'Email campaigns', invoices: 'Invoices & receipts', reviews: 'Reviews', instagram: 'Instagram', team: 'Team & access' };
+    var titles = { overview: 'Good ' + (new Date().getHours() < 12 ? 'morning' : new Date().getHours() < 17 ? 'afternoon' : 'evening') + ', ' + firstName(), orders: 'Orders', calendar: 'Calendar', tasks: 'Tasks', customers: 'Customers', website: 'Website', settings: 'Setup', inbox: 'Inbox', allmail: 'All Mail', pdfmaker: 'PDF maker', content: 'Content library', policies: 'Policies', activity: 'Activity log', payments: 'Payments', products: 'Products', templates: 'Website templates', photobooks: 'Photo Books', leads: 'Leads', projects: 'Projects', analytics: 'Analytics', reports: 'Reports & exports', campaigns: 'Email campaigns', invoices: 'Invoices & receipts', reviews: 'Reviews', instagram: 'Instagram', team: 'Team & access' };
     document.getElementById('ttl').innerHTML = (v === 'overview' ? '' : '<button class="hq-back" id="hqBack" type="button" aria-label="Back" title="Back">‹</button>') + '<span class="hq-ttl">' + esc(titles[v]) + '</span><small>' + new Date().toLocaleDateString('en-KE', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) + '</small>';
     document.getElementById('topx').innerHTML = v === 'calendar' ? '<button class="b b--p b--sm" data-newev>' + I.plus + '<span>Event</span></button>' : v === 'tasks' ? '<button class="b b--p b--sm" data-newtk>' + I.plus + '<span>Task</span></button>' : '';
     var bk = document.getElementById('hqBack'); if (bk) bk.onclick = goBack;
@@ -516,6 +516,7 @@
     else if (v === 'campaigns' && window.HQGrow) HQGrow.campaigns(h[1]);
     else if (v === 'reviews' && window.HQGrow) HQGrow.reviews();
     else if (v === 'instagram' && window.HQIg) HQIg.render(h[1], h.slice(2).join('/'));
+    else if (v === 'pdfmaker' && window.HQPdf) HQPdf.render();
     else if (v === 'allmail' && window.HQAllMail) HQAllMail.render(body('<div id="amBox"></div>').querySelector('#amBox'), h[1] || '');
     else if (v === 'team') teamPage();
     else if (v === 'tasks') tasks(h[1]);
@@ -767,7 +768,7 @@
   }
 
   /* ---------- Team & access (main admin only) ---------- */
-  var SEC_GROUPS = [['Today', ['overview', 'leads', 'inbox', 'orders', 'invoices', 'instagram']], ['Work', ['projects', 'tasks', 'calendar', 'customers']], ['Sell', ['photobooks', 'payments', 'products', 'templates', 'campaigns', 'reviews']], ['Website', ['website', 'content', 'policies']], ['Insights', ['analytics', 'reports']], ['System', ['activity', 'settings']]];
+  var SEC_GROUPS = [['Today', ['overview', 'leads', 'inbox', 'orders', 'invoices', 'instagram']], ['Work', ['projects', 'tasks', 'calendar', 'customers', 'pdfmaker']], ['Sell', ['photobooks', 'payments', 'products', 'templates', 'campaigns', 'reviews']], ['Website', ['website', 'content', 'policies']], ['Insights', ['analytics', 'reports']], ['System', ['activity', 'settings']]];
   function navName(id) { var n = NAV.filter(function (x) { return x[0] === id; })[0]; return n ? n[1] : id; }
   function teamPage() {
     var b = body('<div class="tm"><div class="tm-top"><p class="muted">Give people on your team their own sign-in. Tick what each person can see and use; everything else stays hidden from them, on screen and on the server.</p><button class="b b--p" id="tmAdd">' + I.plus + '<span>Add a team member</span></button></div><div id="tmL"><div class="sk" style="height:120px"></div></div></div>');
@@ -1313,6 +1314,7 @@
   if (window.HQSite) HQSite.init(window.HQ);
   if (window.HQMail) HQMail.init(window.HQ);
   if (window.HQAllMail) HQAllMail.init(window.HQ);
+  if (window.HQPdf) HQPdf.init(window.HQ);
   if (window.HQAnalytics) HQAnalytics.init(window.HQ);
   if (window.HQTools) HQTools.init(window.HQ);
   window.HQ.refreshOrders = function () { mergeOrders(); navs(); };
