@@ -330,7 +330,7 @@
     if (kind === 'products' && (W.ctab === 'services' || W.ctab === 'domains')) return drawSellTab(W.ctab);
     W.tab = 'prices'; var q = (W.cq || '').toLowerCase(), cat = W.cc || '', list = allItems(kind), ch = W.items[kind] || {}, cats = kind === 'products' ? W.pcats : W.tcats;
     var shown = list.filter(function (p) { return (!cat || p.category === cat) && (!q || (p.name + ' ' + (p.desc || '')).toLowerCase().indexOf(q) >= 0); });
-    var b = H.body('<div class="ws"><div class="ws-top">' + catTabs(kind) + '<span id="wsSt" class="ws-st"></span><button class="b" id="catNew">+ New ' + (kind === 'products' ? 'product' : 'template') + '</button><button class="b b--p" id="wsPub"' + (W.status.github === false ? ' disabled title="Add GITHUB_TOKEN first"' : '') + '>Publish to cielafrica.com</button></div>' +
+    var b = H.body('<div class="ws"><div class="ws-top">' + catTabs(kind) + '<span id="wsSt" class="ws-st"></span>' + (kind === 'templates' ? '<button class="b" id="catHome">' + H.I.home + ' Homepage</button>' : '') + '<button class="b" id="catNew">+ New ' + (kind === 'products' ? 'product' : 'template') + '</button><button class="b b--p" id="wsPub"' + (W.status.github === false ? ' disabled title="Add GITHUB_TOKEN first"' : '') + '>Publish to cielafrica.com</button></div>' +
       '<div class="card"><div class="card__h" style="gap:.5rem;flex-wrap:wrap"><input class="hq-in" id="catQ" type="search" placeholder="Search" value="' + esc(W.cq || '') + '" style="max-width:260px"><select class="hq-in" id="catC" style="width:auto"><option value="">All categories</option>' + cats.map(function (c) { return '<option' + (c === cat ? ' selected' : '') + '>' + esc(c) + '</option>'; }).join('') + '</select><span class="muted" style="font-size:.8rem;margin-left:auto">' + shown.length + ' shown</span></div>' +
       '<table class="tbl cat-tbl"><thead><tr><th class="cat-mvh" title="Order on the website">Order</th><th></th><th>Name</th><th class="hide-m">Category</th><th>Price</th><th>Status</th></tr></thead><tbody>' + shown.map(function (p) {
         var c = ch[p.id], img = W.uploads[(p.image || '').split('?')[0]] ? 'data:image/webp;base64,' + W.uploads[p.image.split('?')[0]] : shot(kind, p);
@@ -341,6 +341,7 @@
     var qi = b.querySelector('#catQ'); qi.oninput = function () { W.cq = qi.value; var pos = qi.selectionStart; drawCatalog(kind); var n = document.getElementById('catQ'); n.focus(); n.setSelectionRange(pos, pos); };
     b.querySelector('#catC').onchange = function () { W.cc = this.value; drawCatalog(kind); };
     b.querySelector('#wsPub').onclick = publish;
+    var ch0 = b.querySelector('#catHome'); if (ch0) ch0.onclick = homePicker;
     b.querySelector('#catNew').onclick = function () { var id = nextId(kind); editItem(kind, Object.assign({ id: id, create: true, name: '', category: cats[0] || '', desc: '', price: 0 }, kind === 'products' ? { art: 'admin', meta: '' } : { idealFor: '' }), true); };
     b.querySelectorAll('tr[data-id]').forEach(function (tr) { tr.onclick = function (e) { if (e.target.closest('[data-stop]')) return; var p = allItems(kind).filter(function (x) { return x.id === tr.getAttribute('data-id'); })[0]; if (p) editItem(kind, p); }; });
     /* order on the website: move a row up or down (saved in the draft, live when published) */
@@ -443,6 +444,32 @@
     b.querySelector('#wsPub').onclick = publish;
     pbCards(b.querySelector('#pbWrap'));
     status();
+  }
+  /* Homepage: which templates show on the homepage, and in what order (live when published) */
+  function homePicker() {
+    var L = allItems('templates').filter(function (t) { return !t.hidden; });
+    var on = L.filter(function (t) { return t.home > 0; }).sort(function (a, b) { return a.home - b.home; }).map(function (t) { return t.id; });
+    var byId = {}; L.forEach(function (t) { byId[t.id] = t; });
+    var m = H.modal('<div class="hp"><div class="row" style="justify-content:space-between"><h2 style="font-size:1rem">Templates on the homepage</h2><button class="b b--sm b--ghost" data-x>✕</button></div><div id="hpL"></div>' +
+      '<div class="row" style="margin-top:14px"><span style="flex:1"></span><button class="b" data-x>Cancel</button><button class="b b--p" id="hpOk">Save</button></div></div>');
+    m.classList.add('hp-modal');
+    var pic = function (t) { var img = shot('templates', t); return img ? '<img src="' + esc(img.charAt(0) === '/' || /^data:/.test(img) ? img : '/' + img) + '" alt="" loading="lazy">' : '<i></i>'; };
+    var draw = function () {
+      var off = L.filter(function (t) { return on.indexOf(t.id) < 0; });
+      m.querySelector('#hpL').innerHTML = '<p class="hp-h">On the homepage <b>' + on.length + '</b></p><div class="hp-l">' + (on.length ? on.map(function (id, i) { var t = byId[id]; return '<div class="hp-r is-on" data-id="' + esc(id) + '"><span class="hp-n">' + (i + 1) + '</span>' + pic(t) + '<span class="hp-t"><b>' + esc(t.name) + '</b><small>' + esc(t.category || '') + '</small></span><span class="hp-a"><button type="button" class="b b--sm b--ghost" data-mv="-1" title="Move up"' + (i ? '' : ' disabled') + '>' + H.I.up + '</button><button type="button" class="b b--sm b--ghost hp-dn" data-mv="1" title="Move down"' + (i < on.length - 1 ? '' : ' disabled') + '>' + H.I.up + '</button><button type="button" class="b b--sm" data-off>Remove</button></span></div>'; }).join('') : '<p class="muted">None yet. Add templates from the list below.</p>') + '</div>' +
+        '<p class="hp-h">Other templates</p><div class="hp-l">' + off.map(function (t) { return '<div class="hp-r" data-id="' + esc(t.id) + '">' + pic(t) + '<span class="hp-t"><b>' + esc(t.name) + '</b><small>' + esc(t.category || '') + (t.demo ? ' · live' : '') + '</small></span><span class="hp-a"><button type="button" class="b b--sm b--p" data-on>Add</button></span></div>'; }).join('') + '</div>';
+      m.querySelectorAll('.hp-r').forEach(function (r) {
+        var id = r.getAttribute('data-id'), i = on.indexOf(id);
+        r.querySelectorAll('[data-mv]').forEach(function (x) { x.onclick = function () { var j = i + +x.getAttribute('data-mv'); if (j < 0 || j >= on.length) return; on.splice(i, 1); on.splice(j, 0, id); draw(); }; });
+        var o = r.querySelector('[data-off]'); if (o) o.onclick = function () { on.splice(i, 1); draw(); };
+        var a = r.querySelector('[data-on]'); if (a) a.onclick = function () { on.push(id); draw(); };
+      });
+    };
+    draw();
+    m.querySelector('#hpOk').onclick = function () {
+      allItems('templates').forEach(function (t) { var n = on.indexOf(t.id) + 1, was = +t.home || 0; if (n !== was) setItem('templates', t.id, { home: n || '' }); });
+      m.remove(); drawCatalog('templates'); H.toast('Homepage updated. Publish to make it live.', 'ok');
+    };
   }
   function editItem(kind, p, isNew) {
     var cats = kind === 'products' ? W.pcats : W.tcats, tpl = kind === 'templates';

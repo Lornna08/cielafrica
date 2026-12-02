@@ -872,3 +872,13 @@ html[data-theme="dark"] .tkd__pause{background:rgba(245,158,11,.14);color:#fbbf2
 .am .mx2-f{width:100%}.am-grip{opacity:1;width:22px}
 }
 .am-cats[hidden]{display:none}
+/* Website templates → Homepage picker */
+.hp-modal .modal__p{width:min(640px,100%)!important}
+.hp-h{margin:14px 0 6px;font-size:.78rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}.hp-h b{color:var(--ink)}
+.hp-l{display:grid;gap:6px}
+.hp-r{display:flex;align-items:center;gap:10px;padding:6px 8px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.hp-r.is-on{border-color:var(--ink)}
+.hp-r img,.hp-r>i{width:64px;height:40px;border-radius:7px;object-fit:cover;object-position:top;background:var(--side2);flex:none}
+.hp-n{width:20px;text-align:center;font-weight:700;font-size:.8rem;color:var(--muted);flex:none}
+.hp-t{display:grid;min-width:0;flex:1}.hp-t b{font-size:.86rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hp-t small{font-size:.72rem;color:var(--faint)}
+.hp-a{display:flex;gap:4px;flex:none}.hp-a .b--ghost{padding:.3rem}.hp-a svg{width:16px;height:16px}.hp-dn svg{transform:rotate(180deg)}

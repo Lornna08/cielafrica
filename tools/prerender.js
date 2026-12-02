@@ -27,7 +27,7 @@ const TYPES = { '.js': 'application/javascript', '.css': 'text/css', '.html': 't
   for (const [pg, ids] of Object.entries(PAGES)) {
     const file = path.join(ROOT, pg + '.html');
     await p.goto('https://cielafrica.com/' + pg, { waitUntil: 'load' }); await p.waitForTimeout(800);
-    const got = await p.evaluate(ids => ids.map(id => { const el = document.getElementById(id); return el ? el.innerHTML.trim() : null; }), ids);
+    const got = await p.evaluate(ids => { document.querySelectorAll('[data-lsrc]').forEach(x => { x.setAttribute('src', x.getAttribute('data-lsrc')); x.removeAttribute('data-lsrc'); }); return ids.map(id => { const el = document.getElementById(id); return el ? el.innerHTML.trim() : null; }); }, ids);
     let s = fs.readFileSync(file, 'utf8');
     ids.forEach((id, i) => {
       if (!got[i]) throw new Error(pg + ': #' + id + ' rendered nothing');

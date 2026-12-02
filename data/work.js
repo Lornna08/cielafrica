@@ -13,54 +13,6 @@ window.CIEL.workCategories = ["All","Business System","SaaS","Web Platform","Mob
 
 window.CIEL.work = [
   {
-    id:"meridian-erp",
-    name:"Meridian",
-    category:"Business System",
-    industry:"Manufacturing & Distribution",
-    mockup:"erp", mockupAlt:"analytics",
-    year:"Concept",
-    image:"assets/img/concepts/meridian-erp.webp?v=20261101a", 
-    short:"One operations hub for a distributor running finance, stock and orders across three warehouses.",
-    technologies:["Next.js","Node.js","PostgreSQL","Redis","Docker"],
-    services:["Product Design","Full-stack Engineering","Cloud Deployment"],
-    overview:"A distribution business managing thousands of SKUs across multiple warehouses on spreadsheets and disconnected tools. Meridian is a single operations platform — finance, inventory, purchasing and fulfilment in one place, with live dashboards for the people who run the floor.",
-    challenge:"Stock levels, invoices and orders lived in separate systems that never agreed. Reconciling month-end took days, and no one could see true margin or stock position in real time.",
-    solution:"We modelled the whole operation as one data core, then built role-based dashboards on top: an operations overview, a purchasing pipeline, and finance reporting that ties back to every transaction. Real-time sync keeps warehouses and the back office looking at the same numbers.",
-    results:["Month-end reconciliation from days to hours","One source of truth across 3 warehouses","Live margin and stock visibility for managers"]
-  },
-  {
-    id:"pulse-crm",
-    name:"Cadence",
-    category:"SaaS",
-    industry:"B2B Sales Teams",
-    mockup:"crm", mockupAlt:"saas",
-    year:"Concept",
-    image:"assets/img/concepts/pulse-crm.webp?v=20261101a",
-    short:"A pipeline CRM sales teams actually keep up to date, because it takes seconds not minutes.",
-    technologies:["React","TypeScript","Node.js","PostgreSQL","Tailwind"],
-    services:["UX/UI Design","SaaS Engineering","API Development"],
-    overview:"Most CRMs fail because reps won't update them. Cadence is built around a fast kanban pipeline and keyboard-first data entry, so keeping deals current costs almost no effort — and managers finally get a forecast they can trust.",
-    challenge:"The team's existing CRM was so slow to update that the pipeline was always out of date, making forecasting guesswork and coaching impossible.",
-    solution:"We designed a drag-and-drop pipeline with inline editing, activity capture and a clean deal view. A metering and billing layer turns it into a multi-tenant SaaS other teams can subscribe to.",
-    results:["Pipeline updated in seconds, not minutes","Forecast accuracy managers can rely on","Multi-tenant, subscription-ready architecture"]
-  },
-  {
-    id:"lumina-hms",
-    name:"Jacaranda",
-    category:"Business System",
-    industry:"Healthcare",
-    mockup:"hospital", mockupAlt:"analytics",
-    year:"Concept",
-    image:"assets/img/concepts/lumina-hms.webp?v=20261101a",
-    short:"Admissions, wards, billing and records coordinated in real time across a hospital.",
-    technologies:["Laravel","MySQL","Vue","Redis"],
-    services:["Custom Software","Systems Architecture","Support & Maintenance"],
-    overview:"A hospital management platform that connects the front desk, wards and billing so patient flow is visible at a glance — who's admitted, which beds are free, what's owed, and what's happening in theatre right now.",
-    challenge:"Paper records and siloed systems meant staff couldn't see bed availability or a patient's full status without phone calls, slowing admissions and discharges.",
-    solution:"A unified records core with a live wards board, admissions queue and integrated billing. Every department reads and writes the same patient timeline, with role-based access for clinical and administrative staff.",
-    results:["Live bed and ward visibility","Faster admissions and discharge flow","Billing tied to the patient record"]
-  },
-  {
     id:"atlas-logistics",
     name:"Transit",
     category:"Mobile App",
@@ -107,7 +59,56 @@ window.CIEL.work = [
     challenge:"A team spent hours every day manually sorting and re-keying incoming documents, a slow and error-prone bottleneck.",
     solution:"An automation pipeline classifies each document, extracts the fields that matter, and routes it to the right queue or system — with a human-in-the-loop step for anything low-confidence.",
     results:["Manual triage largely eliminated","Consistent extraction and routing","People freed for the exceptions that matter"]
+  },
+  {
+    id:"pulse-crm",
+    name:"Cadence",
+    category:"SaaS",
+    industry:"B2B Sales Teams",
+    mockup:"crm", mockupAlt:"saas",
+    year:"Concept",
+    image:"assets/img/concepts/pulse-crm.webp?v=20261101a",
+    short:"A pipeline CRM sales teams actually keep up to date, because it takes seconds not minutes.",
+    technologies:["React","TypeScript","Node.js","PostgreSQL","Tailwind"],
+    services:["UX/UI Design","SaaS Engineering","API Development"],
+    overview:"Most CRMs fail because reps won't update them. Cadence is built around a fast kanban pipeline and keyboard-first data entry, so keeping deals current costs almost no effort — and managers finally get a forecast they can trust.",
+    challenge:"The team's existing CRM was so slow to update that the pipeline was always out of date, making forecasting guesswork and coaching impossible.",
+    solution:"We designed a drag-and-drop pipeline with inline editing, activity capture and a clean deal view. A metering and billing layer turns it into a multi-tenant SaaS other teams can subscribe to.",
+    results:["Pipeline updated in seconds, not minutes","Forecast accuracy managers can rely on","Multi-tenant, subscription-ready architecture"]
+  },
+  {
+    id:"lumina-hms",
+    name:"Jacaranda",
+    category:"Business System",
+    industry:"Healthcare",
+    mockup:"hospital", mockupAlt:"analytics",
+    year:"Concept",
+    image:"assets/img/concepts/lumina-hms.webp?v=20261101a",
+    short:"Admissions, wards, billing and records coordinated in real time across a hospital.",
+    technologies:["Laravel","MySQL","Vue","Redis"],
+    services:["Custom Software","Systems Architecture","Support & Maintenance"],
+    overview:"A hospital management platform that connects the front desk, wards and billing so patient flow is visible at a glance — who's admitted, which beds are free, what's owed, and what's happening in theatre right now.",
+    challenge:"Paper records and siloed systems meant staff couldn't see bed availability or a patient's full status without phone calls, slowing admissions and discharges.",
+    solution:"A unified records core with a live wards board, admissions queue and integrated billing. Every department reads and writes the same patient timeline, with role-based access for clinical and administrative staff.",
+    results:["Live bed and ward visibility","Faster admissions and discharge flow","Billing tied to the patient record"]
+  },
+  {
+    id:"meridian-erp",
+    name:"Meridian",
+    category:"Business System",
+    industry:"Manufacturing & Distribution",
+    mockup:"erp", mockupAlt:"analytics",
+    year:"Concept",
+    image:"assets/img/concepts/meridian-erp.webp?v=20261101a", 
+    short:"One operations hub for a distributor running finance, stock and orders across three warehouses.",
+    technologies:["Next.js","Node.js","PostgreSQL","Redis","Docker"],
+    services:["Product Design","Full-stack Engineering","Cloud Deployment"],
+    overview:"A distribution business managing thousands of SKUs across multiple warehouses on spreadsheets and disconnected tools. Meridian is a single operations platform — finance, inventory, purchasing and fulfilment in one place, with live dashboards for the people who run the floor.",
+    challenge:"Stock levels, invoices and orders lived in separate systems that never agreed. Reconciling month-end took days, and no one could see true margin or stock position in real time.",
+    solution:"We modelled the whole operation as one data core, then built role-based dashboards on top: an operations overview, a purchasing pipeline, and finance reporting that ties back to every transaction. Real-time sync keeps warehouses and the back office looking at the same numbers.",
+    results:["Month-end reconciliation from days to hours","One source of truth across 3 warehouses","Live margin and stock visibility for managers"]
   }
+
 ];
 
 window.CIEL.insights = [

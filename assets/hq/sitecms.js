@@ -144,6 +144,7 @@
       if (c.price != null) o = setField(o, 'price', Math.max(0, Math.round(+c.price || 0)));
       if ('was' in c) o = setField(o, 'was', c.was ? Math.round(+c.was) : null);
       if ('hidden' in c) o = setField(o, 'hidden', c.hidden ? true : null);
+      if ('home' in c) o = setField(o, 'home', c.home ? Math.max(1, Math.min(99, Math.round(+c.home) || 1)) : null);
       js = js.slice(0, r[0]) + o + js.slice(r[1]);
     });
     return js;

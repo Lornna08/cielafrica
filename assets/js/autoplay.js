@@ -57,9 +57,11 @@
   function hold(v) {
     if (!IOK || v.__cielHeld !== undefined) return false;
     seen.observe(v);
-    var r = v.getBoundingClientRect(), h = window.innerHeight || 800;
+    var r = v.getBoundingClientRect(), h = window.innerHeight || 800, isNear = r.bottom > -600 && r.top < h + 600;
+    /* a page saved with its sources still waiting (data-lsrc) */
+    if ((v.querySelector('source[data-lsrc]') || v.hasAttribute('data-lsrc')) && !v.querySelector('source[src]') && !v.getAttribute('src')) { v.__cielHeld = true; if (isNear) release(v); else near.observe(v); return true; }
     v.__cielHeld = false;
-    if (r.bottom > -600 && r.top < h + 600) return false;
+    if (isNear) return false;
     var srcs = v.querySelectorAll('source[src]'), own = v.getAttribute('src');
     if (!srcs.length && !own) return false;
     [].forEach.call(srcs, function (s) { s.setAttribute('data-lsrc', s.getAttribute('src')); s.removeAttribute('src'); });
