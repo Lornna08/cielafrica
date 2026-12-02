@@ -48,7 +48,7 @@
     {
       top();
       if (!A.accounts.length) { el.innerHTML = '<div class="card card__b am-first"><span class="am-first__i">' + ic('layers') + '</span><h2>All your email in one place</h2><p class="muted">Gmail and your business mailboxes, side by side.</p><button class="b b--p" id="amFirst">' + ic('plus') + '<span>Add an email account</span></button></div>'; el.querySelector('#amFirst').onclick = function () { addModal(); }; return; }
-      if (A.acct !== 'all' && (!acc(A.acct) || acc(A.acct).signedOut)) { var so = acc(A.acct); A.acct = 'all'; A.folder = 'INBOX'; if (so) setTimeout(function () { addModal(so); }, 50); }
+      if (A.acct !== 'all' && (!acc(A.acct) || acc(A.acct).signedOut)) { var so = acc(A.acct); A.acct = 'all'; A.folder = 'INBOX'; if (so && !so.ciel) setTimeout(function () { addModal(so); }, 50); }
       el.innerHTML = '<div class="mx2 am"><aside class="mx2-nav"><div class="am-top"><button class="b b--p mx2-new" id="amNew">' + ic('pen') + '<span>Compose</span></button><button type="button" class="am-pick" id="amPick"></button></div><nav id="amNav"></nav></aside>' +
         '<section class="mx2-list"><div class="mx2-lh"><label class="mx2-chk" title="Select all"><input type="checkbox" id="amAll"></label><div class="mx2-bulk" id="amBulk" hidden><button class="b b--sm" data-bulk="archive">Archive</button><button class="b b--sm" data-bulk="read">Mark read</button><button class="b b--sm" data-bulk="unread">Unread</button><button class="b b--sm" data-bulk="trash">Delete</button></div><label class="mx2-q" id="amQw">' + ic('search') + '<input id="amQ" type="search" placeholder="Search mail" value="' + esc(A.q) + '"></label><button class="b b--sm b--ghost mx2-icon" id="amRf" title="Refresh">' + ic('ref') + '</button></div><div id="amCats" class="am-cats" hidden></div><div id="amErr"></div><div id="amItems" class="mx2-items"></div></section>' +
         '<section class="mx2-read" id="amRead"><div class="mx2-empty">' + ic('mail') + '<p>Select an email to read it</p></div></section></div>';
@@ -98,7 +98,7 @@
       nav(); load();
     }; });
     n.querySelectorAll('[data-x]').forEach(function (b) { b.onclick = function () { var id = b.getAttribute('data-x'), was = A.open[id] || A.acct === id; A.open[id] = !was; if (A.acct === id && was) A.open[id] = false; if (A.open[id] && !A.folders[id]) folders(id); keepUi(); nav(); }; });
-    n.querySelectorAll('[data-in]').forEach(function (b) { b.onclick = function () { addModal(acc(b.getAttribute('data-in'))); }; });
+    n.querySelectorAll('[data-in]').forEach(function (b) { b.onclick = function () { var a = acc(b.getAttribute('data-in')); if (a && a.ciel) api('am-add', null, { ciel: true }).then(function () { A.accounts = null; A.lists = {}; render(A.el); }, function (e) { H.toast(e.message, 'err'); }); else addModal(a); }; });
     n.querySelector('#amGh').onclick = function () { A.shut = !A.shut; keepUi(); nav(); };
     drag(n.querySelector('.am-grps'));
     top();
@@ -231,16 +231,17 @@
   }
   function quote(m) { var d = new Date(m.date).toLocaleString('en-KE', { dateStyle: 'medium', timeStyle: 'short' }); return '<div style="margin-top:26px;font:13px/1.6 Arial,sans-serif;color:#8A93A8">On ' + esc(d) + ', ' + esc(full(m.from)) + ' wrote:</div><blockquote style="border-left:3px solid #E4E7EF;margin:8px 0 0;padding-left:14px;color:#5B6478">' + (m.html ? m.html.replace(/<(script|style|head|title)[\s\S]*?<\/\1>/gi, '').replace(/<\/?(html|body|meta|link)[^>]*>/gi, '') : esc(m.text).replace(/\n/g, '<br>')) + '</blockquote>'; }
   function reply(m, kind) {
-    var mine = (A.accounts || []).map(function (a) { return a.email; }), re = function (s) { return /^(re|fwd?):/i.test(s) ? s : (kind === 'fwd' ? 'Fwd: ' : 'Re: ') + s; };
+    var mine = [].concat.apply([], (A.accounts || []).map(function (a) { return (a.sendAs || []).map(function (x) { return x.email; }).concat(a.email); })), re = function (s) { return /^(re|fwd?):/i.test(s) ? s : (kind === 'fwd' ? 'Fwd: ' : 'Re: ') + s; };
     var to = kind === 'fwd' ? '' : full(m.replyTo.length ? m.replyTo : m.from);
     var cc = kind === 'all' ? full(m.to.concat(m.cc).filter(function (x) { return mine.indexOf(String(x.address).toLowerCase()) < 0; })) : '';
-    compose({ acct: m.acct, to: to, cc: cc, subject: re(m.subject), quote: quote(m), inReplyTo: kind === 'fwd' ? '' : m.messageId, references: kind === 'fwd' ? [] : (m.references || []).concat(m.messageId ? [m.messageId] : []) });
+    var got = (m.to || []).concat(m.cc || []).map(function (x) { return String(x.address || '').toLowerCase(); }), mine2 = ((acc(m.acct) || {}).sendAs || []).filter(function (x) { return got.indexOf(x.email) >= 0; })[0];
+    compose({ acct: m.acct, from: mine2 ? mine2.email : '', to: to, cc: cc, subject: re(m.subject), quote: quote(m), inReplyTo: kind === 'fwd' ? '' : m.messageId, references: kind === 'fwd' ? [] : (m.references || []).concat(m.messageId ? [m.messageId] : []) });
   }
   function compose(o) {
     var atts = [];
     var d = H.modal('<div class="cx am-cx"><div class="cx-h"><b>' + (o.subject ? esc(o.subject) : 'New email') + '</b><button class="b b--sm b--ghost" data-x>✕</button></div>' +
       '<div class="cx-g"><div class="cx-w">' +
-      '<div class="cx-fs"><label class="cx-f"><span>From</span><select id="aFrom">' + A.accounts.filter(function (a) { return !a.signedOut; }).map(function (a) { return '<option value="' + a.id + '"' + (a.id === o.acct ? ' selected' : '') + '>' + esc((a.name ? a.name + ' · ' : '') + a.email) + '</option>'; }).join('') + '</select></label>' +
+      '<div class="cx-fs"><label class="cx-f"><span>From</span><select id="aFrom">' + A.accounts.filter(function (a) { return !a.signedOut; }).map(function (a) { return (a.sendAs && a.sendAs.length ? a.sendAs : [{ email: a.email, name: a.name }]).map(function (x) { var v = a.id + '|' + x.email; return '<option value="' + esc(v) + '"' + (a.id === o.acct && (o.from ? o.from === x.email : x.email === a.email) ? ' selected' : '') + '>' + esc((x.name ? x.name + ' · ' : '') + x.email) + '</option>'; }).join(''); }).join('') + '</select></label>' +
       '<label class="cx-f"><span>To</span><input id="aTo" value="' + esc(o.to || '') + '" placeholder="name@example.com" autocomplete="email"><button type="button" class="cx-ccb" id="aCcB">Cc / Bcc</button></label>' +
       '<label class="cx-f" id="aCcR"' + (o.cc ? '' : ' hidden') + '><span>Cc</span><input id="aCc" value="' + esc(o.cc || '') + '"></label><label class="cx-f" id="aBcR" hidden><span>Bcc</span><input id="aBcc"></label>' +
       '<label class="cx-f"><span>Subject</span><input id="aSub" value="' + esc(o.subject || '') + '"></label></div>' +
@@ -259,8 +260,9 @@
       var bt = this, msg = d.querySelector('#aMsg'), from = d.querySelector('#aFrom'); if (!d.querySelector('#aTo').value.trim()) { msg.textContent = 'Add who it’s for.'; d.querySelector('#aTo').focus(); return; }
       bt.disabled = true; msg.textContent = 'Sending…';
       var html = '<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body style="margin:0;padding:0"><div style="font:15px/1.6 Arial,Helvetica,sans-serif;color:#1F2430">' + body.innerHTML.replace(/<p><br><\/p>$/, '').replace(/<div>/g, '<p style="margin:0 0 12px">').replace(/<\/div>/g, '</p>') + (o.quote || '') + '</div></body></html>';
-      api('am-send', null, { acct: from.value, to: d.querySelector('#aTo').value, cc: d.querySelector('#aCc').value, bcc: d.querySelector('#aBcc').value, subject: d.querySelector('#aSub').value, html: html, text: body.innerText.trim(), inReplyTo: o.inReplyTo || '', references: o.references || [], attachments: atts })
-        .then(function () { d.remove(); H.toast('Sent from ' + acc(from.value).email, 'ok'); if (sentLike()) load(); }, function (e) { bt.disabled = false; msg.textContent = e.message; });
+      var fv = from.value.split('|');
+      api('am-send', null, { acct: fv[0], from: fv[1], to: d.querySelector('#aTo').value, cc: d.querySelector('#aCc').value, bcc: d.querySelector('#aBcc').value, subject: d.querySelector('#aSub').value, html: html, text: body.innerText.trim(), inReplyTo: o.inReplyTo || '', references: o.references || [], attachments: atts })
+        .then(function () { d.remove(); H.toast('Sent from ' + fv[1], 'ok'); if (sentLike()) load(); }, function (e) { bt.disabled = false; msg.textContent = e.message; });
     };
   }
   /* connect an account: Gmail (app password) or a business mailbox (its password); the servers are found by themselves */
@@ -308,14 +310,14 @@
           '<div class="g2"><label class="field"><span>Short name</span><input class="hq-in" data-k="label" maxlength="30" value="' + esc(a.label) + '"></label><label class="field"><span>Name people see</span><input class="hq-in" data-k="name" maxlength="60" value="' + esc(a.name) + '"></label></div>' +
           '<div class="mxa-sw">' + SW.map(function (c) { return '<button type="button" data-c="' + c + '" style="background:' + c + '"' + (c.toLowerCase() === String(a.color).toLowerCase() ? ' class="is-on"' : '') + '></button>'; }).join('') + '</div>' +
           '<label class="am-tg"><input type="checkbox" data-nt' + (a.notify !== false ? ' checked' : '') + '><i></i><span>Phone notifications</span></label>' +
-          '<div class="row am-row__b"><button class="b b--sm" data-sv>Save</button>' + (a.signedOut ? '<button class="b b--sm b--p" data-re>Sign in</button>' : '<button class="b b--sm" data-re>Change password</button><button class="b b--sm" data-so>' + ic('out') + '<span>Sign out</span></button>') + '<button class="b b--sm b--ghost am-rm" data-rm>Remove</button></div></div>';
+          '<div class="row am-row__b"><button class="b b--sm" data-sv>Save</button>' + (a.signedOut ? '<button class="b b--sm b--p" data-re>Sign in</button>' : (a.ciel ? '' : '<button class="b b--sm" data-re>Change password</button>') + '<button class="b b--sm" data-so>' + ic('out') + '<span>Sign out</span></button>') + '<button class="b b--sm b--ghost am-rm" data-rm>Remove</button></div></div>';
       }).join('') + '</div>';
       L.querySelectorAll('.am-row').forEach(function (row) {
         var a = acc(row.getAttribute('data-id')), col = a.color;
         row.querySelectorAll('[data-c]').forEach(function (b) { b.onclick = function () { col = b.getAttribute('data-c'); row.querySelectorAll('[data-c]').forEach(function (x) { x.classList.toggle('is-on', x === b); }); }; });
         row.querySelector('[data-sv]').onclick = function () { var bt = this; bt.disabled = true; api('am-edit', null, { id: a.id, label: row.querySelector('[data-k=label]').value.trim(), name: row.querySelector('[data-k=name]').value.trim(), color: col }).then(function (r) { bt.disabled = false; Object.assign(a, r.account); paint(); nav(); paintList(); H.toast('Saved', 'ok'); }, function (e) { bt.disabled = false; H.toast(e.message, 'err'); }); };
         row.querySelector('[data-nt]').onchange = function () { var on = this.checked, cb = this; api('am-edit', null, { id: a.id, notify: on }).then(function (r) { Object.assign(a, r.account); saveC(); H.toast(on ? 'Notifications on for ' + a.label : 'Notifications off for ' + a.label, 'ok'); }, function (e) { cb.checked = !on; H.toast(e.message, 'err'); }); };
-        row.querySelector('[data-re]').onclick = function () { m.remove(); addModal(a); };
+        var re = row.querySelector('[data-re]'); if (re) re.onclick = function () { if (a.ciel) { api('am-add', null, { ciel: true }).then(function (r) { Object.assign(a, r.account); A.lists = {}; saveC(); m.remove(); render(A.el); H.toast('Signed in to ' + a.email, 'ok'); }, function (e) { H.toast(e.message, 'err'); }); return; } m.remove(); addModal(a); };
         var so = row.querySelector('[data-so]'); if (so) so.onclick = function () { HQAsk.confirm('Sign out of ' + a.email + '? You’ll need its password to sign in again.').then(function (ok) { if (!ok) return; api('am-signout', null, { id: a.id }).then(function (r) { Object.assign(a, r.account); delete A.unseen[a.id]; A.lists = {}; if (A.acct === a.id) { A.acct = 'all'; A.folder = 'INBOX'; } saveC(); paint(); render(A.el); H.toast('Signed out of ' + a.email, 'ok'); }, function (e) { H.toast(e.message, 'err'); }); }); };
         row.querySelectorAll('[data-mv]').forEach(function (b) { b.onclick = function () { var i = A.accounts.indexOf(a), j = i + +b.getAttribute('data-mv'); if (j < 0 || j >= A.accounts.length) return; A.accounts.splice(i, 1); A.accounts.splice(j, 0, a); saveC(); paint(); nav(); if (H.navs) H.navs(); api('am-order', null, { ids: A.accounts.map(function (x) { return x.id; }) }).then(function (r) { A.accounts = r.accounts; saveC(); }, function (e) { H.toast(e.message, 'err'); }); }; });
         row.querySelector('[data-rm]').onclick = function () { HQAsk.confirm('Remove ' + a.email + ' from All Mail? Its emails stay in the mailbox.').then(function (ok) { if (!ok) return; api('am-del', null, { id: a.id }).then(function () { m.remove(); H.toast('Removed', 'ok'); A.accounts = null; if (A.acct === a.id) { A.acct = 'all'; A.folder = 'INBOX'; } render(A.el); }, function (e) { H.toast(e.message, 'err'); }); }); };
