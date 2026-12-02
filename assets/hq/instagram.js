@@ -184,6 +184,21 @@
     var media = t === 'reel' ? [{ plan: true, kind: 'video', url: p.videoUrl, src: p.video || '', path: p.videoPath || '' }] : (p.images || []).slice(0, 10).map(img);
     return { type: t, caption: p.kind === 'story' ? '' : (p.caption || ''), media: media, cover: t === 'reel' && p.images && p.images[0] ? img(p.images[0], 0) : null, planId: p.id, altText: '', collaborators: [], shareToFeed: p.shareToFeed !== false, audioName: p.audioName || '', at: null, status: 'draft' };
   }
+  /* a reel shared as a story: the same video, no caption; it is linked to the reel's design as "<id>#story" */
+  function fromPlanStory(p) { return { type: 'story', caption: '', media: [{ plan: true, kind: 'video', url: p.videoUrl, src: p.video || '', path: p.videoPath || '' }], cover: null, planId: p.id + '#story', altText: '', collaborators: [], shareToFeed: true, audioName: '', at: null, status: 'draft' }; }
+  function postStoryOf(p) {
+    var d = fromPlanStory(p); H.toast('Sending the reel to your story… (a minute or two)');
+    api('post-save', { type: 'story', caption: '', media: d.media.map(mediaBody), planId: d.planId, status: 'draft', at: null })
+      .then(function (r) { return api('post-now', { id: r.item.id }); })
+      .then(function (r) { if (r.finished) p.storyAt = new Date().toISOString(); PL.at = 0; S.posts = null; H.toast(r.finished ? 'Shared to your story 🎉' : 'Instagram is still preparing it. It will go up in a few minutes.', 'ok'); render(S.view); }, function (e) { H.toast(e.message, 'err'); });
+  }
+  function storySheet(p) {
+    var q = planFor(p.id + '#story');
+    var m = H.modal('<div class="igx-sheet"><div class="igx-shh"><div><b>' + esc(p.title || 'Reel') + '</b><small>' + (p.storyAt ? 'Shared to your story ' + dayLabel(nboKey(Date.parse(p.storyAt))) : q ? 'Story scheduled' : 'Share this reel to your story') + '</small></div></div><div class="igx-menu pl-lm">' +
+      (q ? '<button data-a="open">' + IC.cal + '<span>Change the story’s schedule</span></button>' : '<button data-a="now">' + IC.send + '<span>Post as a story now</span></button><button data-a="sched">' + IC.cal + '<span>Schedule as a story</span></button>') + '<button data-x>Cancel</button></div></div>');
+    m.classList.add('igx-menum');
+    m.querySelectorAll('[data-a]').forEach(function (b) { b.onclick = function () { var a = b.getAttribute('data-a'); m.remove(); if (a === 'now') ask('Share this reel to your story now?').then(function (ok) { if (ok) postStoryOf(p); }); if (a === 'sched') editor(fromPlanStory(p)); if (a === 'open') editor(q); }; });
+  }
   function mediaBody(x) { return x ? { kind: x.kind, src: x.src || '', path: x.path || '', url: x.url || '', w: x.w, h: x.h, name: x.name, altText: x.altText || '', userTags: x.userTags || [] } : null; }
   /* tapping a design: post, schedule, pause, download, share to the Instagram app (for music and stickers), edit */
   /* menu: a long press on a design opens just its options (the same actions as the sheet) */
@@ -198,7 +213,7 @@
     var main = (can ? (q ? '<button data-a="open" class="pl-a pl-a--p">' + IC.cal + '<span>' + (q.status === 'scheduled' ? 'Change schedule' : q.status === 'failed' ? 'See what went wrong' : 'Open draft') + '</span></button>'
         : (p.sticker ? '' : '<button data-a="now" class="pl-a pl-a--p">' + IC.send + '<span>Post now</span></button>') + '<button data-a="sched" class="pl-a">' + IC.cal + '<span>' + (p.sticker ? 'Open in editor' : 'Schedule') + '</span></button>') : '') +
       (p.images && p.images.length ? '<button data-a="dl" class="pl-a"' + ((/iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) && navigator.share ? ' title="Save to Photos" aria-label="Save to Photos">' + IC.down + '<span>Save</span>' : '>' + IC.down + '<span>Download</span>') + '</button>' : '');
-    var more = (menu ? '<button data-a="select">' + IC.check + '<span>Select</span></button>' : '') + (!posted && t ? '<button data-a="next">' + IC.up + '<span>Post this one next</span></button><button data-a="from">' + IC.play + '<span>Start auto-posting from here</span></button>' : '') +
+    var more = (menu ? '<button data-a="select">' + IC.check + '<span>Select</span></button>' : '') + (p.kind === 'reel' && p.videoUrl && !(p.dur > 60) ? '<button data-a="story">' + IC.ig + '<span>Share to stories (post or schedule)</span></button>' : '') + (!posted && t ? '<button data-a="next">' + IC.up + '<span>Post this one next</span></button><button data-a="from">' + IC.play + '<span>Start auto-posting from here</span></button>' : '') +
       (!posted ? '<button data-a="pause">' + IC.clock + '<span>' + (p.paused ? 'Resume auto-posting it' : 'Pause (auto-post skips it)') + '</span></button>' : '') +
       (p.images && p.images.length ? '<button data-a="share">' + IC.ig + '<span>Share to the Instagram app' + (p.sticker ? ' (add the sticker)' : ' (add music)') + '</span></button><button data-a="big">' + IC.ext + '<span>See it full size</span></button>' : '') +
       (p.caption ? '<button data-a="copy">' + IC.msg + '<span>Copy caption</span></button>' : '') + (k && k.canEdit() ? '<button data-a="edit">' + IC.alt + '<span>Edit design</span></button>' : '') +
@@ -226,6 +241,7 @@
         if (a === 'edit' && k) k.edit(p, { connected: false });
         if (a === 'pause' || a === 'posted' || a === 'unpost') api('design-save', a === 'pause' ? { id: p.id, paused: !p.paused } : { id: p.id, status: a === 'posted' ? 'posted' : 'ready' }).then(function () { H.toast(a === 'pause' ? (p.paused ? 'Back in the queue' : 'Paused: auto-posting skips it') : a === 'posted' ? 'Marked as posted' : 'Back to ready', 'ok'); kitChange(); }, function (e) { H.toast(e.message, 'err'); });
         if (a === 'from') startFrom(p);
+        if (a === 'story') storySheet(p);
         if (a === 'select') document.dispatchEvent(new CustomEvent('igx-select', { detail: p.id }));
         if (a === 'next') { var all = (PL.items || []).filter(function (x) { return tabOf(x) === tabOf(p); }).sort(function (x, y) { return planOrder(x) - planOrder(y); }).map(function (x) { return x.id; }).filter(function (id) { return id !== p.id; }); api('design-order', { ids: [p.id].concat(all) }).then(function () { H.toast('It goes out next', 'ok'); kitChange(); }, function (e) { H.toast(e.message, 'err'); }); }
       };
@@ -557,9 +573,10 @@
       row('igAuOn', a.on, 'Grid,', 'igAuT', a.time, times) + (a.twice ? '<label class="igq-aur igq-aur--2"><span class="igq-sw igq-sw--ph"></span><span>and at</span><input type="time" id="igAuT2" value="' + esc(a.time2 || '12:00') + '"></label>' : '') +
       (a.on ? '<p class="igq-aun">' + next('grid') + ' Reels in the grid aren’t posted for you: you get a reminder when it’s their turn.</p>' : '') +
       row('igAuR', a.reels, 'Reels not on the grid: remind me', 'igAuRT', a.reelTime || '18:00', every + '<span>at</span>') + (a.reels ? '<p class="igq-aun">' + next('reel') + '</p>' : '') +
-      row('igAuS', a.stories, 'Stories, daily at', 'igAuST', a.storyTime) + (a.stories ? '<p class="igq-aun">' + next('story') + ' Stories with a poll, quiz or question sticker aren’t auto-posted: post those from the Instagram app.</p>' : '') + '</div>';
+      row('igAuS', a.stories, 'Stories, daily at', 'igAuST', a.storyTime) + (a.stories ? '<p class="igq-aun">' + next('story') + ' Stories with a poll, quiz or question sticker aren’t auto-posted: post those from the Instagram app.</p>' : '') +
+      '<label class="igq-aur"><span class="igq-sw"><input type="checkbox" id="igAuRS"' + (a.reelStory !== false ? ' checked' : '') + '><i></i></span><span>Share each reel to stories the day it goes up</span></label>' + '</div>';
     var v = function (s) { return box.querySelector(s); };
-    var save = function () { api('auto-save', { on: v('#igAuOn').checked, time: v('#igAuT').value, twice: v('#igAuN').value === '2', time2: v('#igAuT2') ? v('#igAuT2').value : (a.time2 || '12:00'), reels: v('#igAuR').checked, reelTime: v('#igAuRT').value, reelEvery: +v('#igAuRE').value, stories: v('#igAuS').checked, storyTime: v('#igAuST').value }).then(function (r) { AU.a = r.auto; AU.at = Date.now(); H.toast(r.auto.on || r.auto.stories || r.auto.reels ? 'Auto-post is on' : 'Auto-post is off', 'ok'); kitChange(true); autoControls(box, items); }, function (e) { H.toast(e.message, 'err'); }); };
+    var save = function () { api('auto-save', { on: v('#igAuOn').checked, time: v('#igAuT').value, twice: v('#igAuN').value === '2', time2: v('#igAuT2') ? v('#igAuT2').value : (a.time2 || '12:00'), reels: v('#igAuR').checked, reelTime: v('#igAuRT').value, reelEvery: +v('#igAuRE').value, stories: v('#igAuS').checked, storyTime: v('#igAuST').value, reelStory: v('#igAuRS').checked }).then(function (r) { AU.a = r.auto; AU.at = Date.now(); H.toast(r.auto.on || r.auto.stories || r.auto.reels ? 'Auto-post is on' : 'Auto-post is off', 'ok'); kitChange(true); autoControls(box, items); }, function (e) { H.toast(e.message, 'err'); }); };
     box.querySelectorAll('input, select').forEach(function (x) { x.onchange = save; });
   }
   /* the auto-post line at the top of the Planner: what's on, then Change opens the switches */
@@ -680,10 +697,23 @@
       }).join('') + '</div>' : '<p class="pl-empty">Nothing scheduled yet. Tap a design below to post it or schedule it, or turn on auto-post.</p>') + '</div>';
       bindPosts(pq); bindDesigns(pq, designs || []);
     };
+    /* Stories tab: reels can go up as stories too; the ones posted as reels today come first */
+    var reelStrip = function () {
+      var today = new Date(Date.now() + 3 * 3600e3).toISOString().slice(0, 10), day = function (x) { return x ? new Date(Date.parse(x) + 3 * 3600e3).toISOString().slice(0, 10) : ''; };
+      var rs = designs.filter(function (p) { return p.kind === 'reel' && p.videoUrl; }), rank = function (p) { return day(p.postedAt) === today && !p.storyAt ? 0 : p.status === 'posted' ? 1 : 2; };
+      rs.sort(function (a, b) { return rank(a) - rank(b) || (rank(a) === 1 ? (Date.parse(b.postedAt || '') || 0) - (Date.parse(a.postedAt || '') || 0) : planOrder(a) - planOrder(b)); });
+      if (!rs.length) return '';
+      return '<h3 class="pl-gh pl-rsh">Reels as stories<small>post or schedule a reel on your story</small></h3><div class="pl-rs">' + rs.map(function (p) {
+        var th = (p.thumbs && p.thumbs[0]) || (p.images && p.images[0]) || '', q = planFor(p.id + '#story');
+        if (p.dur > 60) return '<span class="pl-rs__t is-long" title="Stories take videos up to 60 seconds"><span class="pl-rs__i">' + (th ? '<img src="' + esc(th) + '" alt="" loading="lazy">' : '') + '</span><i>Over 60 s</i><small>' + esc(String(p.title || 'Reel').replace(/^Reel\s*·\s*/i, '')) + '</small></span>';
+        var tag = p.storyAt ? '<i class="is-done">On story ✓</i>' : q ? '<i class="is-q">Scheduled</i>' : day(p.postedAt) === today ? '<i class="is-new">Reel up today</i>' : p.status === 'posted' ? '' : '<i>Reel not up yet</i>';
+        return '<button class="pl-rs__t" data-rs="' + esc(p.id) + '" title="' + esc(p.title || '') + '"><span class="pl-rs__i">' + (th ? '<img src="' + esc(th) + '" alt="" loading="lazy">' : '') + '<b>' + IC.play + '</b></span>' + tag + '<small>' + esc(String(p.title || 'Reel').replace(/^Reel\s*·\s*/i, '')) + '</small></button>';
+      }).join('') + '</div>';
+    };
     var draw = function (force) {
       if (!document.body.contains(pd) || !designs) return;
       var dates = PT.tab === 'cover' ? {} : PT.tab === 'reel' ? Object.assign(autoDates(designs, 'grid'), autoDates(designs, 'reel')) : autoDates(designs, PT.tab);
-      var sig = JSON.stringify([PT, (S.posts || []).map(function (p) { return [p.id, p.status, p.planId]; }), designs.map(function (p) { return [p.id, p.status, p.updated, p.paused, p.seq, p.shareToFeed, p.remindedAt]; }), dates, (S.igGrid || []).length]);
+      var sig = JSON.stringify([PT, (S.posts || []).map(function (p) { return [p.id, p.status, p.planId]; }), designs.map(function (p) { return [p.id, p.status, p.updated, p.paused, p.seq, p.shareToFeed, p.remindedAt, p.storyAt, p.storyQueued]; }), dates, (S.igGrid || []).length]);
       if (!force && pd.getAttribute('data-sig') === sig) return; pd.setAttribute('data-sig', sig);
       var TABS = [['grid', 'Grid', IC.grid], ['reel', 'Reels', IC.reels], ['story', 'Stories', IC.ig], ['cover', 'Covers', IC.img]];
       var open = function (p) { return p.status !== 'posted'; }, grid = PT.tab === 'grid';
@@ -702,8 +732,10 @@
       pd.innerHTML = '<div class="pl-bar"><div class="pl-tabs" role="tablist">' + TABS.map(function (t) { return '<button role="tab" data-t="' + t[0] + '" class="' + (PT.tab === t[0] ? 'is-on' : '') + '">' + t[2] + '<span>' + t[1] + '</span><i>' + designs.filter(function (p) { return tabHas(p, t[0]) && (PT.filter === 'all' || (PT.filter === 'posted' ? !open(p) : open(p))); }).length + '</i></button>'; }).join('') + '</div>' +
         '<div class="pl-seg">' + [['open', 'To post'], ['posted', 'Posted'], ['all', 'All']].map(function (f) { return '<button data-f="' + f[0] + '" class="' + (PT.filter === f[0] ? 'is-on' : '') + '">' + f[1] + '</button>'; }).join('') + '</div></div>' +
         '<p class="pl-tip">' + (canDrag ? IC.move + '<span>' + (grid ? 'Laid out like your profile: what’s coming up sits above what’s already on Instagram. Drag to rearrange, reels too.' : 'In posting order: the first goes out first. Drag to rearrange.') + '</span>' : '<span>' + ({ grid: 'Photos, carousels and reels shown on the profile grid.', reel: 'Every reel, in posting order. Reels aren’t posted for you: you get a reminder when it’s time.', story: 'Stories go out one a day when auto-post is on.', cover: 'Highlight and reel covers: download them and set them in the Instagram app.' })[PT.tab] + '</span>') + '</p>' +
+        (PT.tab === 'story' && PT.filter !== 'posted' ? reelStrip() : '') +
         (live.length ? '<div class="igx-g igx-g--d pl-g' + (grid ? '' : ' igx-g--tall pl-g--tall') + '" id="igDg">' + live.map(function (p, i) { return planTile(p, ratio, i, dates, true).replace('class="igx-t igx-t--d', 'class="igx-t igx-t--d' + (p.id === nextId ? ' is-next' : '')); }).join('') + liveIg + '</div>' : '<p class="pl-empty">' + (PT.filter === 'posted' ? 'Nothing posted from here yet.' : 'All done here. New designs appear as they are added.') + '</p>') +
         (paused.length ? '<h3 class="pl-gh">Paused · ' + paused.length + '<small>skipped by auto-post · tap one to resume</small></h3><div class="igx-g igx-g--d pl-g' + (grid ? '' : ' igx-g--tall pl-g--tall') + '">' + paused.map(function (p, i) { return planTile(p, ratio, i + 40, dates, true); }).join('') + '</div>' : '');
+      pd.querySelectorAll('[data-rs]').forEach(function (b) { b.onclick = function () { var p = designs.filter(function (x) { return x.id === b.getAttribute('data-rs'); })[0]; if (p) storySheet(p); }; });
       pd.querySelectorAll('[data-t]').forEach(function (b) { b.onclick = function () { PT.tab = b.getAttribute('data-t'); draw(true); }; });
       pd.querySelectorAll('[data-f]').forEach(function (b) { b.onclick = function () { PT.filter = b.getAttribute('data-f'); draw(true); }; });
       bindDesigns(pd, designs);

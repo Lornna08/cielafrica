@@ -1,5 +1,5 @@
 {
- "v": 79,
+ "v": 80,
  "note": "Ready-made Ciel Africa designs. They appear in Ciel Admin → Instagram → Planner; edits there are saved separately and win over this file.",
  "items": [
   {
@@ -119,7 +119,8 @@
     "/assets/ig/t/r-ridge-coffee-cover.jpg"
    ],
    "seq": 152,
-   "shareToFeed": true
+   "shareToFeed": true,
+   "dur": 21.0
   },
   {
    "id": "b-r-formstudio",
@@ -134,7 +135,8 @@
     "/assets/ig/t/r-form-studio-v2-cover.jpg"
    ],
    "seq": 150,
-   "shareToFeed": true
+   "shareToFeed": true,
+   "dur": 21.0
   },
   {
    "id": "b-r-goldroom",
@@ -149,7 +151,8 @@
     "/assets/ig/t/r-goldroom-v2-cover.jpg"
    ],
    "seq": 148,
-   "shareToFeed": true
+   "shareToFeed": true,
+   "dur": 21.0
   },
   {
    "id": "b-p-nf-chama",
@@ -320,7 +323,8 @@
     "/assets/ig/t/r-sillage-cover3.jpg"
    ],
    "seq": 146,
-   "shareToFeed": true
+   "shareToFeed": true,
+   "dur": 21.2
   },
   {
    "id": "b-p-j06",
@@ -400,7 +404,8 @@
     "/assets/ig/t/r-mokara-v3-cover.jpg"
    ],
    "seq": 17,
-   "shareToFeed": true
+   "shareToFeed": true,
+   "dur": 18.8
   },
   {
    "id": "b-r-njia-v2",
@@ -415,7 +420,8 @@
     "/assets/ig/t/r-njia-v2-cover.jpg"
    ],
    "seq": 18,
-   "shareToFeed": true
+   "shareToFeed": true,
+   "dur": 18.0
   },
   {
    "id": "b-r-muse-v1",
@@ -430,7 +436,8 @@
     "/assets/ig/t/r-muse-v1-cover3.jpg"
    ],
    "seq": 19,
-   "shareToFeed": true
+   "shareToFeed": true,
+   "dur": 18.4
   },
   {
    "id": "b-r-apex-v2",
@@ -445,7 +452,8 @@
     "/assets/ig/t/r-apex-v2-cover.jpg"
    ],
    "seq": 20,
-   "shareToFeed": true
+   "shareToFeed": true,
+   "dur": 18.2
   },
   {
    "id": "b-s-t01",
@@ -1059,7 +1067,8 @@
     "/assets/ig/t/r-photobook-v2-cover.jpg"
    ],
    "seq": 1,
-   "shareToFeed": true
+   "shareToFeed": true,
+   "dur": 66.0
   },
   {
    "id": "b-r-njia",
@@ -1074,7 +1083,8 @@
     "/assets/ig/t/r-njia-cover.jpg"
    ],
    "seq": 2,
-   "shareToFeed": true
+   "shareToFeed": true,
+   "dur": 24.4
   },
   {
    "id": "b-r-pb-zanzibar",
@@ -1089,7 +1099,8 @@
     "/assets/ig/t/r-pb-zanzibar-cover.jpg"
    ],
    "seq": 3,
-   "shareToFeed": true
+   "shareToFeed": true,
+   "dur": 126.1
   },
   {
    "id": "b-r-cielshop",
@@ -1104,7 +1115,8 @@
     "/assets/ig/t/r-cielshop-cover3.jpg"
    ],
    "seq": 4,
-   "shareToFeed": true
+   "shareToFeed": true,
+   "dur": 19.4
   },
   {
    "id": "b-r-mokara",
@@ -1119,7 +1131,8 @@
     "/assets/ig/t/r-mokara-cover.jpg"
    ],
    "seq": 5,
-   "shareToFeed": true
+   "shareToFeed": true,
+   "dur": 14.0
   },
   {
    "id": "b-r-orbit",
@@ -1134,7 +1147,8 @@
     "/assets/ig/t/r-orbit-cover.jpg"
    ],
    "seq": 6,
-   "shareToFeed": true
+   "shareToFeed": true,
+   "dur": 18.9
   },
   {
    "id": "b-r-apex",
@@ -1149,7 +1163,8 @@
     "/assets/ig/t/r-apex-cover.jpg"
    ],
    "seq": 7,
-   "shareToFeed": true
+   "shareToFeed": true,
+   "dur": 30.6
   },
   {
    "id": "b-r-cledger",
@@ -1164,7 +1179,8 @@
     "/assets/ig/t/r-cledger-cover3.jpg"
    ],
    "seq": 8,
-   "shareToFeed": true
+   "shareToFeed": true,
+   "dur": 16.4
   },
   {
    "id": "b-r-reside",
@@ -1179,7 +1195,8 @@
     "/assets/ig/t/r-reside-cover3.jpg"
    ],
    "seq": 9,
-   "shareToFeed": true
+   "shareToFeed": true,
+   "dur": 14.1
   },
   {
    "id": "b-r-pb-start",
@@ -1194,7 +1211,8 @@
     "/assets/ig/t/r-pb-start-cover.jpg"
    ],
    "seq": 10,
-   "shareToFeed": true
+   "shareToFeed": true,
+   "dur": 96.9
   },
   {
    "id": "b-r-ember",
@@ -1209,7 +1227,8 @@
     "/assets/ig/t/r-ember-cover.jpg"
    ],
    "seq": 11,
-   "shareToFeed": true
+   "shareToFeed": true,
+   "dur": 24.0
   },
   {
    "id": "b-r-paykit",
@@ -1224,7 +1243,8 @@
     "/assets/ig/t/r-paykit-cover.jpg"
    ],
    "seq": 12,
-   "shareToFeed": true
+   "shareToFeed": true,
+   "dur": 24.2
   },
   {
    "id": "b-r-abali",
@@ -1239,7 +1259,8 @@
     "/assets/ig/t/r-abali-v2-cover.jpg"
    ],
    "seq": 13,
-   "shareToFeed": true
+   "shareToFeed": true,
+   "dur": 24.0
   },
   {
    "id": "b-r-domains",
@@ -1254,7 +1275,8 @@
     "/assets/ig/t/r-domains-tut-cover.jpg"
    ],
    "shareToFeed": true,
-   "seq": 14
+   "seq": 14,
+   "dur": 16.9
   },
   {
    "id": "b-r-wanja",
@@ -1269,7 +1291,8 @@
     "/assets/ig/t/r-wanja-v3-cover.jpg"
    ],
    "shareToFeed": true,
-   "seq": 15
+   "seq": 15,
+   "dur": 18.4
   },
   {
    "id": "b-r-creme",
@@ -1284,7 +1307,8 @@
     "/assets/ig/t/r-creme-v2-cover.jpg"
    ],
    "shareToFeed": true,
-   "seq": 16
+   "seq": 16,
+   "dur": 18.5
   },
   {
    "id": "b-s-a-story-1-hello",
@@ -3131,7 +3155,8 @@
     "/assets/ig/t/r-maisonclay-cover3.jpg"
    ],
    "seq": 145,
-   "shareToFeed": true
+   "shareToFeed": true,
+   "dur": 20.0
   },
   {
    "id": "b-r-acacia",
@@ -3146,7 +3171,8 @@
     "/assets/ig/t/r-acacia-v2-cover.jpg"
    ],
    "seq": 0.5,
-   "shareToFeed": true
+   "shareToFeed": true,
+   "dur": 20.6
   },
   {
    "id": "b-p-wow-optic",
@@ -3421,7 +3447,8 @@
     "/assets/ig/t/r-mezani-cover3.jpg"
    ],
    "seq": 178,
-   "shareToFeed": true
+   "shareToFeed": true,
+   "dur": 20.6
   },
   {
    "id": "b-p-cr-noir",
@@ -3449,7 +3476,8 @@
     "/assets/ig/t/r-dms-v2-cover.jpg"
    ],
    "seq": 180,
-   "shareToFeed": true
+   "shareToFeed": true,
+   "dur": 16.5
   },
   {
    "id": "b-r-fast",
@@ -3464,7 +3492,8 @@
     "/assets/ig/t/r-fast-v1-cover.jpg"
    ],
    "seq": 181,
-   "shareToFeed": true
+   "shareToFeed": true,
+   "dur": 12.0
   },
   {
    "id": "b-r-kora",
@@ -3479,7 +3508,8 @@
     "/assets/ig/t/r-kora-cover3.jpg"
    ],
    "seq": 182,
-   "shareToFeed": true
+   "shareToFeed": true,
+   "dur": 14.8
   },
   {
    "id": "b-r-torque",
@@ -3494,7 +3524,8 @@
     "/assets/ig/t/r-torque-v1-cover.jpg"
    ],
    "seq": 183,
-   "shareToFeed": true
+   "shareToFeed": true,
+   "dur": 14.6
   },
   {
    "id": "b-hl-templates",
@@ -3790,7 +3821,8 @@
     "/assets/ig/t/r-wick-v3-cover.jpg"
    ],
    "seq": 203,
-   "shareToFeed": true
+   "shareToFeed": true,
+   "dur": 14.5
   },
   {
    "id": "b-p-cr-checklist",
@@ -3875,7 +3907,8 @@
     "/assets/ig/t/r-kestrel-v2-cover.jpg"
    ],
    "seq": 208,
-   "shareToFeed": true
+   "shareToFeed": true,
+   "dur": 15.0
   },
   {
    "id": "b-p-cr-hamper",
@@ -3929,7 +3962,8 @@
     "/assets/ig/t/r-homes-v1-cover.jpg"
    ],
    "seq": 212,
-   "shareToFeed": true
+   "shareToFeed": true,
+   "dur": 15.0
   },
   {
    "id": "b-r-greyfield",
@@ -3944,7 +3978,8 @@
     "/assets/ig/t/r-greyfield-v1-cover.jpg"
    ],
    "seq": 213,
-   "shareToFeed": true
+   "shareToFeed": true,
+   "dur": 15.0
   },
   {
    "id": "b-r-imani",
@@ -3959,7 +3994,8 @@
     "/assets/ig/t/r-imani-v1-cover.jpg"
    ],
    "seq": 214,
-   "shareToFeed": true
+   "shareToFeed": true,
+   "dur": 15.0
   },
   {
    "id": "b-p-cr-marula",
