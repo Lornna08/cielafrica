@@ -531,16 +531,10 @@
   function counts() {
     return { leads: S.inbox.filter(function (m) { return m.kind !== 'whatsapp' && (m.stage || (m.status === 'new' ? 'new' : '')) === 'new'; }).length, inbox: S.inbox.filter(function (m) { return m.kind !== 'whatsapp' && m.status === 'new'; }).length + (window.HQMail ? HQMail.unseen() : 0), orders: S.orders.filter(function (o) { return (o.paid || o.kind === 'whatsapp') && !CLOSED.test(o.status); }).length, tasks: S.tasks.filter(function (t) { return t.status !== 'done'; }).length, calendar: S.events.filter(function (e) { return e.date === today(); }).length, allmail: window.HQAllMail && can('allmail') ? HQAllMail.total() : 0 };
   }
-  /* All Mail: each account sits under it in the menu, with its unread count */
-  function amSub() { var h = (location.hash || '').slice(1).split('/'); return h[0] === 'allmail' ? h[1] || '' : ''; }
-  function amSubs() {
-    if (!window.HQAllMail) return ''; var L = HQAllMail.subs(), cur = S.view === 'allmail' ? amSub() : null;
-    return L.length ? '<div class="nv-subs">' + L.map(function (a) { return '<a href="#allmail/' + esc(a.id) + '" class="nv-sub' + (cur === a.id ? ' is-on' : '') + (a.signedOut ? ' is-out' : '') + '" title="' + esc(a.email) + '"><span class="nv-dot" style="background:' + esc(a.color) + '"></span><span>' + esc(a.label) + '</span>' + (a.signedOut ? '<em>Signed out</em>' : a.error ? '<i class="is-hot">!</i>' : a.unseen ? '<i>' + (a.unseen > 99 ? '99+' : a.unseen) + '</i>' : '') + '</a>'; }).join('') + '</div>' : '';
-  }
   function navs() {
     var c = counts();
     var lastH = null;
-    document.getElementById('nav').innerHTML = NAV.filter(function (n) { return can(n[0]); }).map(function (n) { var h = n[3] || null; if (!h) { for (var k = NAV.indexOf(n); k >= 0 && !h; k--) h = NAV[k][3] || null; } var show = h && h !== lastH; lastH = h; return (show ? '<div class="hq-nav__h">' + h + '</div>' : '') + '<a href="#' + n[0] + '" class="nv--' + n[4] + (S.view === n[0] && !(n[0] === 'allmail' && amSub()) ? ' is-on' : '') + '" title="' + n[1] + '"><b class="nv-i">' + n[2] + '</b><span>' + n[1] + '</span>' + (c[n[0]] ? '<i' + (n[0] === 'leads' ? ' class="is-hot"' : '') + '>' + (c[n[0]] > 99 ? '99+' : c[n[0]]) + '</i>' : '') + '</a>' + (n[0] === 'allmail' ? amSubs() : ''); }).join('');
+    document.getElementById('nav').innerHTML = NAV.filter(function (n) { return can(n[0]); }).map(function (n) { var h = n[3] || null; if (!h) { for (var k = NAV.indexOf(n); k >= 0 && !h; k--) h = NAV[k][3] || null; } var show = h && h !== lastH; lastH = h; return (show ? '<div class="hq-nav__h">' + h + '</div>' : '') + '<a href="#' + n[0] + '" class="nv--' + n[4] + (S.view === n[0] ? ' is-on' : '') + '" title="' + n[1] + '"><b class="nv-i">' + n[2] + '</b><span>' + n[1] + '</span>' + (c[n[0]] ? '<i' + (n[0] === 'leads' ? ' class="is-hot"' : '') + '>' + (c[n[0]] > 99 ? '99+' : c[n[0]]) + '</i>' : '') + '</a>'; }).join('');
     /* the number on the app icon: new leads + paid orders to handle + new website messages (not the email inbox, whose
        old unread emails made it run into the thousands) */
     try { var nb = (c.leads || 0) + (c.orders || 0) + S.inbox.filter(function (m) { return m.kind !== 'whatsapp' && m.kind !== 'brief' && m.status === 'new'; }).length; nb = Math.min(nb, 99); if (navigator.setAppBadge) { if (nb) navigator.setAppBadge(nb).catch(function () { }); else navigator.clearAppBadge().catch(function () { }); } } catch (e) { }

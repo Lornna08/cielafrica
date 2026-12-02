@@ -4,16 +4,16 @@
    the Ciel inbox. Live over IMAP/SMTP; passwords stay on the server.
    ============================================================ */
 (function () {
-  var H, A = { acct: 'all', folder: 'INBOX', cat: 'primary', page: 0, q: '', accounts: null, folders: {}, list: [], checked: {}, unseen: {}, total: 0, lists: {}, reads: {} };
+  var H, A = { acct: 'all', folder: 'INBOX', cat: 'primary', page: 0, q: '', accounts: null, folders: {}, list: [], checked: {}, unseen: {}, total: 0, lists: {}, reads: {}, open: {}, shut: false, home: 'all' };
   var CATS = [['primary', 'Primary'], ['promotions', 'Promotions'], ['social', 'Social'], ['updates', 'Updates'], ['forums', 'Forums']];
   /* what was last seen is kept on this device, so the page opens at once and refreshes in the background */
-  function saveC() { try { var keys = Object.keys(A.lists).sort(function (a, b) { return A.lists[b].at - A.lists[a].at; }).slice(0, 8), l = {}; keys.forEach(function (k) { l[k] = A.lists[k]; }); localStorage.setItem('am_c', JSON.stringify({ accounts: A.accounts, unseen: A.unseen, folders: A.folders, lists: l })); } catch (e) { } }
-  (function () { try { var c = JSON.parse(localStorage.getItem('am_c') || 'null'); if (c) { A.accounts = c.accounts || null; A.unseen = c.unseen || {}; A.folders = c.folders || {}; A.lists = c.lists || {}; } } catch (e) { } })();
+  function saveC() { try { var keys = Object.keys(A.lists).sort(function (a, b) { return A.lists[b].at - A.lists[a].at; }).slice(0, 8), l = {}; keys.forEach(function (k) { l[k] = A.lists[k]; }); localStorage.setItem('am_c', JSON.stringify({ accounts: A.accounts, unseen: A.unseen, folders: A.folders, lists: l, home: A.home })); } catch (e) { } }
+  (function () { try { var c = JSON.parse(localStorage.getItem('am_c') || 'null'); if (c) { A.accounts = c.accounts || null; A.unseen = c.unseen || {}; A.folders = c.folders || {}; A.lists = c.lists || {}; A.home = c.home || 'all'; } var u = JSON.parse(localStorage.getItem('am_ui') || 'null'); if (u) { A.open = u.open || {}; A.shut = !!u.shut; } } catch (e) { } })();
   var esc = function (s) { return H.esc(s); };
   var IC = {
     pen: '<path d="M4 20h4L19 9l-4-4L4 16z"/>', inbox: '<path d="M3 13l3-8h12l3 8v6H3z"/><path d="M3 13h5l1 2h6l1-2h5"/>', send: '<path d="M4 12l16-8-6 16-3-7z"/>', file: '<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/>', box: '<path d="M3 7h18v4H3zM5 11v9h14v-9"/><path d="M10 15h4"/>', alert: '<path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17h0"/>', trash: '<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',
     plus: '<path d="M12 5v14M5 12h14"/>', link: '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>', x2: '<path d="M6 6l12 12M18 6 6 18"/>', dl: '<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>', gear: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
-    reply: '<path d="M10 8L4 13l6 5"/><path d="M4 13h10a6 6 0 0 1 6 6"/>', all: '<path d="M8 8l-5 5 5 5"/><path d="M13 8l-5 5 5 5"/><path d="M8 13h7a6 6 0 0 1 6 6"/>', fwd: '<path d="M14 8l6 5-6 5"/><path d="M20 13H10a6 6 0 0 0-6 6"/>', star: '<path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/>', mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>', back: '<path d="M15 18l-6-6 6-6"/>', ref: '<path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/>', clip: '<path d="M21 11l-8.5 8.5a5 5 0 0 1-7-7L14 4a3.5 3.5 0 0 1 5 5l-8.5 8.5a2 2 0 0 1-3-3L15 7"/>', search: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>', up: '<path d="M6 15l6-6 6 6"/>', down: '<path d="M6 9l6 6 6-6"/>', out: '<path d="M15 4h4v16h-4"/><path d="M10 8l-4 4 4 4"/><path d="M6 12h10"/>', layers: '<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/>'
+    reply: '<path d="M10 8L4 13l6 5"/><path d="M4 13h10a6 6 0 0 1 6 6"/>', all: '<path d="M8 8l-5 5 5 5"/><path d="M13 8l-5 5 5 5"/><path d="M8 13h7a6 6 0 0 1 6 6"/>', fwd: '<path d="M14 8l6 5-6 5"/><path d="M20 13H10a6 6 0 0 0-6 6"/>', star: '<path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/>', mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>', back: '<path d="M15 18l-6-6 6-6"/>', ref: '<path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/>', clip: '<path d="M21 11l-8.5 8.5a5 5 0 0 1-7-7L14 4a3.5 3.5 0 0 1 5 5l-8.5 8.5a2 2 0 0 1-3-3L15 7"/>', search: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>', grip: '<circle cx="9" cy="6" r="1"/><circle cx="15" cy="6" r="1"/><circle cx="9" cy="12" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="9" cy="18" r="1"/><circle cx="15" cy="18" r="1"/>', up: '<path d="M6 15l6-6 6 6"/>', down: '<path d="M6 9l6 6 6-6"/>', out: '<path d="M15 4h4v16h-4"/><path d="M10 8l-4 4 4 4"/><path d="M6 12h10"/>', layers: '<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/>'
   };
   var ic = function (n) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + IC[n] + '</svg>'; };
   var COLORS = ['#ff5a1f', '#2563eb', '#16a34a', '#9333ea', '#db2777', '#0891b2', '#ca8a04', '#4f46e5'];
@@ -32,12 +32,15 @@
 
   function render(el, id) {
     A.el = el;
-    if (id !== undefined) { var nid = id || 'all'; if (nid !== A.acct || A.folder !== 'INBOX') { A.acct = nid; A.folder = 'INBOX'; A.page = 0; A.q = ''; A.checked = {}; A.sel = null; } }
+    A.wantHome = id === '';
+    if (id !== undefined) { var nid = id || A.home || 'all'; if (nid !== A.acct || A.folder !== 'INBOX') { A.acct = nid; A.folder = 'INBOX'; A.page = 0; A.q = ''; A.checked = {}; A.sel = null; } }
     if (A.accounts) paint(el);
     else el.innerHTML = '<div class="mx2-loading"><i class="sk" style="width:40%;height:22px"></i><i class="sk" style="height:300px"></i></div>';
     api('am-accounts').then(function (r) {
-      var same = JSON.stringify(A.accounts) === JSON.stringify(r.accounts || []);
-      A.accounts = r.accounts || []; saveC();
+      var same = JSON.stringify(A.accounts) === JSON.stringify(r.accounts || []) && A.home === (r.home || 'all');
+      if (A.wantHome && A.acct === 'all' && r.home && r.home !== 'all') { A.acct = r.home; A.folder = 'INBOX'; same = false; }
+      A.wantHome = false;
+      A.accounts = r.accounts || []; A.home = r.home || 'all'; saveC();
       if (!same || !el.querySelector('.mx2,.am-first')) paint(el); if (H.navs) H.navs();
     }, function (e) { if (!A.accounts) el.innerHTML = '<p class="empty">' + esc(e.message) + '</p>'; });
   }
@@ -46,10 +49,11 @@
       top();
       if (!A.accounts.length) { el.innerHTML = '<div class="card card__b am-first"><span class="am-first__i">' + ic('layers') + '</span><h2>All your email in one place</h2><p class="muted">Gmail and your business mailboxes, side by side.</p><button class="b b--p" id="amFirst">' + ic('plus') + '<span>Add an email account</span></button></div>'; el.querySelector('#amFirst').onclick = function () { addModal(); }; return; }
       if (A.acct !== 'all' && (!acc(A.acct) || acc(A.acct).signedOut)) { var so = acc(A.acct); A.acct = 'all'; A.folder = 'INBOX'; if (so) setTimeout(function () { addModal(so); }, 50); }
-      el.innerHTML = '<div class="mx2 am"><aside class="mx2-nav"><button class="b b--p mx2-new" id="amNew">' + ic('pen') + '<span>Compose</span></button><nav id="amNav"></nav></aside>' +
+      el.innerHTML = '<div class="mx2 am"><aside class="mx2-nav"><div class="am-top"><button class="b b--p mx2-new" id="amNew">' + ic('pen') + '<span>Compose</span></button><button type="button" class="am-pick" id="amPick"></button></div><nav id="amNav"></nav></aside>' +
         '<section class="mx2-list"><div class="mx2-lh"><label class="mx2-chk" title="Select all"><input type="checkbox" id="amAll"></label><div class="mx2-bulk" id="amBulk" hidden><button class="b b--sm" data-bulk="archive">Archive</button><button class="b b--sm" data-bulk="read">Mark read</button><button class="b b--sm" data-bulk="unread">Unread</button><button class="b b--sm" data-bulk="trash">Delete</button></div><label class="mx2-q" id="amQw">' + ic('search') + '<input id="amQ" type="search" placeholder="Search mail" value="' + esc(A.q) + '"></label><button class="b b--sm b--ghost mx2-icon" id="amRf" title="Refresh">' + ic('ref') + '</button></div><div id="amCats" class="am-cats" hidden></div><div id="amErr"></div><div id="amItems" class="mx2-items"></div></section>' +
         '<section class="mx2-read" id="amRead"><div class="mx2-empty">' + ic('mail') + '<p>Select an email to read it</p></div></section></div>';
       el.querySelector('#amNew').onclick = function () { compose({ acct: A.acct !== 'all' ? A.acct : (A.accounts.filter(function (a) { return !a.signedOut; })[0] || {}).id }); };
+      el.querySelector('#amPick').onclick = function () { el.querySelector('.mx2').classList.toggle('am-navon'); };
       el.querySelector('#amRf').onclick = function () { load(); poll(); };
       var qi = el.querySelector('#amQ'), qt; qi.oninput = function () { clearTimeout(qt); qt = setTimeout(function () { A.q = qi.value.trim(); A.page = 0; load(); }, 450); };
       el.querySelector('#amAll').onchange = function () { var on = this.checked; A.checked = {}; if (on) A.list.forEach(function (m) { A.checked[key(m)] = 1; }); paintList(); };
@@ -65,28 +69,67 @@
     t.querySelector('#amMng').hidden = !(A.accounts || []).length;
   }
   function folders(id) { api('am-folders', { acct: id }).then(function (f) { A.folders[id] = f; saveC(); nav(); }, function () { }); }
+  /* the page's own menu: All inboxes, then the accounts (a group that folds away), each opening to show its
+     folders, and dragged by the handle to change their order. On phones it folds into one bar. */
   function nav() {
     var n = document.getElementById('amNav'); if (!n) return;
     var unseen = function (id) { var s = A.unseen[id]; return s && s.unseen ? '<i>' + (s.unseen > 999 ? '999+' : s.unseen) + '</i>' : s && s.error ? '<i class="am-bad" title="' + esc(s.error) + '">!</i>' : ''; };
     var tot = Object.keys(A.unseen).reduce(function (t, k) { return t + (A.unseen[k].unseen || 0); }, 0);
-    var h = '<button class="mx2-f' + (A.acct === 'all' ? ' is-on' : '') + '" data-a="all" data-f="INBOX">' + ic('layers') + '<span>All inboxes</span>' + (tot ? '<i>' + (tot > 999 ? '999+' : tot) + '</i>' : '') + '</button><p class="mx2-nh">Accounts</p>';
+    var cur = A.acct === 'all' ? null : acc(A.acct), pick = document.getElementById('amPick');
+    if (pick) pick.innerHTML = '<span class="mx2-dot" style="background:' + (cur ? esc(cur.color) : 'var(--ink)') + '"></span><b>' + esc(cur ? cur.label + (A.folder !== 'INBOX' ? ' · ' + folderLabel(cur, A.folder) : '') : 'All inboxes') + '</b>' + (function () { var x = cur ? ((A.unseen[cur.id] || {}).unseen || 0) : tot; return x ? '<i>' + (x > 999 ? '999+' : x) + '</i>' : ''; })() + ic('down');
+    var h = '<button class="mx2-f' + (A.acct === 'all' ? ' is-on' : '') + '" data-a="all" data-f="INBOX">' + ic('layers') + '<span>All inboxes</span>' + (tot ? '<i>' + (tot > 999 ? '999+' : tot) + '</i>' : '') + '</button>' +
+      '<button class="mx2-nh am-gh' + (A.shut ? ' is-shut' : '') + '" id="amGh" type="button"><span>Accounts</span>' + ic('down') + '</button><div class="am-grps"' + (A.shut ? ' hidden' : '') + '>';
     A.accounts.forEach(function (a) {
-      var on = A.acct === a.id;
-      if (a.signedOut) { h += '<button class="mx2-f am-acc is-out" data-in="' + a.id + '" title="Sign in to ' + esc(a.email) + '"><span class="mx2-dot" style="background:' + esc(a.color) + '"></span><span class="am-acc__t"><b>' + esc(a.label) + '</b><small>Signed out</small></span></button>'; return; }
-      h += '<button class="mx2-f am-acc' + (on && A.folder === 'INBOX' ? ' is-on' : '') + '" data-a="' + a.id + '" data-f="INBOX" title="' + esc(a.email) + '"><span class="mx2-dot" style="background:' + esc(a.color) + '"></span><span class="am-acc__t"><b>' + esc(a.label) + '</b><small>' + esc(a.email) + '</small></span>' + unseen(a.id) + '</button>';
-      var f = A.folders[a.id];
-      if (on && f) [['sent', 'Sent', 'send'], ['drafts', 'Drafts', 'file'], ['archive', a.kind === 'gmail' ? 'All mail' : 'Archive', 'box'], ['junk', 'Spam', 'alert'], ['trash', 'Trash', 'trash']].forEach(function (x) { if (f[x[0]]) h += '<button class="mx2-f am-sub' + (A.folder === f[x[0]] ? ' is-on' : '') + '" data-a="' + a.id + '" data-f="' + esc(f[x[0]]) + '">' + ic(x[2]) + '<span>' + x[1] + '</span></button>'; });
+      var on = A.acct === a.id, open = !a.signedOut && (A.open[a.id] || on), f = A.folders[a.id];
+      h += '<div class="am-grp" data-id="' + a.id + '"><div class="am-acc-r"><span class="am-grip" data-grip title="Drag to move">' + ic('grip') + '</span>';
+      if (a.signedOut) h += '<button class="mx2-f am-acc is-out" data-in="' + a.id + '" title="Sign in to ' + esc(a.email) + '"><span class="mx2-dot" style="background:' + esc(a.color) + '"></span><span class="am-acc__t"><b>' + esc(a.label) + '</b><small>Signed out</small></span></button></div>';
+      else {
+        h += '<button class="mx2-f am-acc' + (on && A.folder === 'INBOX' ? ' is-on' : '') + '" data-a="' + a.id + '" data-f="INBOX" title="' + esc(a.email) + '"><span class="mx2-dot" style="background:' + esc(a.color) + '"></span><span class="am-acc__t"><b>' + esc(a.label) + '</b><small>' + esc(a.email) + '</small></span>' + unseen(a.id) + '</button>' +
+          '<button type="button" class="am-exp' + (open ? ' is-open' : '') + '" data-x="' + a.id + '" title="' + (open ? 'Hide folders' : 'Show folders') + '">' + ic('down') + '</button></div>';
+        if (open) h += '<div class="am-subs">' + (f ? FOLD.map(function (x) { return f[x[0]] ? '<button class="mx2-f am-sub' + (on && A.folder === f[x[0]] ? ' is-on' : '') + '" data-a="' + a.id + '" data-f="' + esc(f[x[0]]) + '">' + ic(x[2]) + '<span>' + folderLabel(a, f[x[0]]) + '</span></button>' : ''; }).join('') : '<i class="sk am-sk"></i><i class="sk am-sk"></i>') + '</div>';
+      }
+      h += '</div>';
     });
-    n.innerHTML = h;
+    n.innerHTML = h + '</div>';
     n.querySelectorAll('[data-a]').forEach(function (b) { b.onclick = function () {
-      A.acct = b.getAttribute('data-a'); A.folder = b.getAttribute('data-f'); A.page = 0; A.checked = {}; A.el.querySelector('.mx2').classList.remove('is-reading');
+      A.acct = b.getAttribute('data-a'); A.folder = b.getAttribute('data-f'); A.page = 0; A.checked = {}; A.el.querySelector('.mx2').classList.remove('is-reading', 'am-navon');
       if (A.acct !== 'all' && !A.folders[A.acct]) folders(A.acct);
-      try { history.replaceState(null, '', '#allmail' + (A.acct === 'all' ? '' : '/' + A.acct)); } catch (e) { } if (H.navs) H.navs();
+      try { history.replaceState(null, '', '#allmail' + (A.acct === 'all' ? '' : '/' + A.acct)); } catch (e) { }
       nav(); load();
     }; });
+    n.querySelectorAll('[data-x]').forEach(function (b) { b.onclick = function () { var id = b.getAttribute('data-x'), was = A.open[id] || A.acct === id; A.open[id] = !was; if (A.acct === id && was) A.open[id] = false; if (A.open[id] && !A.folders[id]) folders(id); keepUi(); nav(); }; });
     n.querySelectorAll('[data-in]').forEach(function (b) { b.onclick = function () { addModal(acc(b.getAttribute('data-in'))); }; });
+    n.querySelector('#amGh').onclick = function () { A.shut = !A.shut; keepUi(); nav(); };
+    drag(n.querySelector('.am-grps'));
     top();
   }
+  var FOLD = [['sent', 'Sent', 'send'], ['drafts', 'Drafts', 'file'], ['archive', 'Archive', 'box'], ['junk', 'Spam', 'alert'], ['trash', 'Trash', 'trash']];
+  function folderLabel(a, path) { var f = A.folders[a.id] || {}, x = FOLD.filter(function (y) { return f[y[0]] === path; })[0]; return x ? (x[0] === 'archive' && a.kind === 'gmail' ? 'All mail' : x[1]) : path; }
+  function keepUi() { try { localStorage.setItem('am_ui', JSON.stringify({ open: A.open, shut: A.shut })); } catch (e) { } }
+  /* drag an account by its handle (mouse or finger) to put it higher or lower */
+  function drag(list) {
+    if (!list) return;
+    list.querySelectorAll('[data-grip]').forEach(function (g) {
+      g.onpointerdown = function (e) {
+        e.preventDefault(); var row = g.closest('.am-grp'); row.classList.add('is-drag'); try { g.setPointerCapture(e.pointerId); } catch (x) { }
+        g.onpointermove = function (ev) {
+          var sib = Array.prototype.slice.call(list.querySelectorAll('.am-grp'));
+          sib.forEach(function (s) { if (s === row) return; var r = (s.querySelector('.am-acc-r') || s).getBoundingClientRect(), mid = r.top + r.height / 2, before = sib.indexOf(s) < sib.indexOf(row);
+            if (before && ev.clientY < mid) list.insertBefore(row, s); else if (!before && ev.clientY > mid) list.insertBefore(row, s.nextSibling); sib = Array.prototype.slice.call(list.querySelectorAll('.am-grp')); });
+        };
+        g.onpointerup = g.onpointercancel = function () {
+          g.onpointermove = g.onpointerup = g.onpointercancel = null; row.classList.remove('is-drag');
+          var ids = Array.prototype.map.call(list.querySelectorAll('.am-grp'), function (x) { return x.getAttribute('data-id'); });
+          if (ids.join() !== A.accounts.map(function (a) { return a.id; }).join()) reorder(ids);
+        };
+      };
+    });
+  }
+  function reorder(ids) {
+    A.accounts.sort(function (a, b) { return ids.indexOf(a.id) - ids.indexOf(b.id); }); saveC(); nav();
+    api('am-order', null, { ids: ids }).then(function (r) { A.accounts = r.accounts; saveC(); }, function (e) { H.toast(e.message, 'err'); });
+  }
+
   function hasTabs() { if (A.folder !== 'INBOX' || A.q) return false; return A.acct === 'all' ? (A.accounts || []).some(function (a) { return a.kind === 'gmail'; }) : (acc(A.acct) || {}).kind === 'gmail'; }
   function cats() {
     var el = document.getElementById('amCats'); if (!el) return; var on = hasTabs(); el.hidden = !on; if (!on) return;
@@ -166,12 +209,25 @@
       var f = el.querySelector('.mx2-body'), plain = !m.html;
       f.srcdoc = '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><base target="_blank"><style>html,body{margin:0;background:#fff}body{font:15px/1.65 Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif;color:#1F2430;padding:' + (plain ? '22px 24px' : '0') + ';word-wrap:break-word;overflow-wrap:anywhere;-webkit-text-size-adjust:100%}' + (plain ? '' : 'body>*:first-child:not(table):not(center){margin-top:20px}body>div:not([style*=width]),body>p{padding:0 22px}') + 'img{max-width:100%!important;height:auto!important}pre{white-space:pre-wrap;font:13px/1.6 ui-monospace,Menlo,monospace;margin:0}a{color:#2F5BEA}table{max-width:100%}blockquote{border-left:3px solid #E4E7EF;margin:12px 0 0;padding-left:14px;color:#5B6478}p{margin:0 0 12px}</style>' + (m.html || '<pre style="font:15px/1.65 Inter,system-ui,Arial,sans-serif">' + esc(m.text) + '</pre>');
       var fit = function () { try { var dd = f.contentDocument; if (!dd || !dd.body) return; dd.body.style.zoom = ''; var w = f.clientWidth, sw = dd.documentElement.scrollWidth; if (sw > w + 4) dd.body.style.zoom = String(Math.max(.45, w / sw)); f.style.height = Math.max(180, Math.ceil(dd.documentElement.scrollHeight * (+dd.body.style.zoom || 1)) + 6) + 'px'; } catch (e) { f.style.height = '520px'; } };
-      f.onload = function () { fit(); setTimeout(fit, 400); setTimeout(fit, 1500); };
+      f.onload = function () { fit(); setTimeout(fit, 400); setTimeout(fit, 1500); links(f, m); };
       el.querySelector('#amBack').onclick = function () { A.el.querySelector('.mx2').classList.remove('is-reading'); };
       el.querySelectorAll('[data-a]').forEach(function (b) { b.onclick = function () { reply(m, b.getAttribute('data-a')); }; });
       el.querySelectorAll('[data-o]').forEach(function (b) { b.onclick = function () { act([m], b.getAttribute('data-o')).then(function () { if (/star/.test(b.getAttribute('data-o'))) open(m); }); }; });
       poll();
     }, function (e) { el.innerHTML = '<p class="mx-err">' + esc(e.message) + '</p>'; });
+  }
+  /* links in an email open in the browser (a new tab, or the phone's browser when Ciel Admin is installed as an app);
+     email addresses open a new email from this account */
+  function links(f, m) {
+    try {
+      f.contentDocument.addEventListener('click', function (ev) {
+        var a = ev.target && ev.target.closest && ev.target.closest('a[href]'); if (!a) return;
+        var u = a.getAttribute('href') || ''; ev.preventDefault();
+        if (/^mailto:/i.test(u)) { var p = u.slice(7).split('?'), sub = /(?:^|&)subject=([^&]*)/i.exec(p[1] || ''); compose({ acct: m.acct, to: decodeURIComponent(p[0]), subject: sub ? decodeURIComponent(sub[1].replace(/\+/g, ' ')) : '' }); return; }
+        if (/^#/.test(u)) return;
+        if (/^(https?:|tel:|sms:|whatsapp:|\/\/)/i.test(u) || /^https?:/i.test(a.href)) { var x = document.createElement('a'); x.href = a.href; x.target = '_blank'; x.rel = 'noopener noreferrer'; document.body.appendChild(x); x.click(); x.remove(); }
+      });
+    } catch (e) { }
   }
   function quote(m) { var d = new Date(m.date).toLocaleString('en-KE', { dateStyle: 'medium', timeStyle: 'short' }); return '<div style="margin-top:26px;font:13px/1.6 Arial,sans-serif;color:#8A93A8">On ' + esc(d) + ', ' + esc(full(m.from)) + ' wrote:</div><blockquote style="border-left:3px solid #E4E7EF;margin:8px 0 0;padding-left:14px;color:#5B6478">' + (m.html ? m.html.replace(/<(script|style|head|title)[\s\S]*?<\/\1>/gi, '').replace(/<\/?(html|body|meta|link)[^>]*>/gi, '') : esc(m.text).replace(/\n/g, '<br>')) + '</blockquote>'; }
   function reply(m, kind) {
@@ -241,7 +297,9 @@
     };
   }
   function manage() {
-    var m = H.modal('<div class="mxa"><div class="row" style="justify-content:space-between"><h2>Email accounts</h2><button class="b b--sm b--ghost" data-x>' + H.I.x + '</button></div><div id="amL"></div></div>');
+    var m = H.modal('<div class="mxa"><div class="row" style="justify-content:space-between"><h2>Email accounts</h2><button class="b b--sm b--ghost" data-x>' + H.I.x + '</button></div>' +
+      '<label class="field am-home"><span>Open All Mail on</span><select class="hq-in" id="amHome"><option value="all">All inboxes</option>' + A.accounts.filter(function (a) { return !a.signedOut; }).map(function (a) { return '<option value="' + a.id + '"' + (A.home === a.id ? ' selected' : '') + '>' + esc(a.label + ' · ' + a.email) + '</option>'; }).join('') + '</select></label><div id="amL"></div></div>');
+    m.querySelector('#amHome').onchange = function () { var v = this.value, sel = this, was = A.home; A.home = v; saveC(); api('am-home', null, { id: v }).then(function () { H.toast('All Mail will open on ' + sel.selectedOptions[0].text.split(' · ')[0], 'ok'); }, function (e) { A.home = was; sel.value = was; saveC(); H.toast(e.message, 'err'); }); };
     m.querySelector('.modal__p').classList.add('mxa-modal');
     var paint = function () {
       var L = m.querySelector('#amL');
@@ -269,7 +327,7 @@
   /* the side menu: All Mail with each account under it, and their unread (Primary for Gmail) */
   function subs() { return (A.accounts || []).map(function (a) { var u = A.unseen[a.id] || {}; return { id: a.id, label: a.label, email: a.email, color: a.color, unseen: a.signedOut ? 0 : u.unseen || 0, error: !!u.error, signedOut: !!a.signedOut }; }); }
   function boot(cb) {
-    var go = function () { if (document.hidden) return; api('am-accounts').then(function (r) { A.accounts = r.accounts || []; saveC(); if (cb) cb(); if (A.accounts.length) poll(cb); }, function () { }); };
+    var go = function () { if (document.hidden) return; api('am-accounts').then(function (r) { A.accounts = r.accounts || []; if (r.home) A.home = r.home; saveC(); if (cb) cb(); if (A.accounts.length) poll(cb); }, function () { }); };
     if (cb) cb(); go(); setInterval(go, 180000);
   }
   window.HQAllMail = { init: function (h) { H = h; }, render: render, boot: boot, subs: subs, total: function () { return subs().reduce(function (t, a) { return t + a.unseen; }, 0); } };
