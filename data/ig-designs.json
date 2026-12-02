@@ -1,5 +1,5 @@
 {
- "v": 73,
+ "v": 74,
  "note": "Ready-made Ciel Africa designs. They appear in Ciel Admin → Instagram → Planner; edits there are saved separately and win over this file.",
  "items": [
   {
@@ -4062,6 +4062,7 @@
   }
  ],
  "retired": [
+  "b-p-books-table",
   "b-p-cr-ramani",
   "b-p-ft-scroll",
   "b-p-ft-sketch",

@@ -12,7 +12,7 @@
   "b-p-h03",
   "b-p-h05",
   "b-r-apex-v2",
-  "b-p-books-table",
+  "b-p-g10",
   "b-r-creme",
   "b-r-paykit",
   "b-p-h06",
@@ -39,7 +39,6 @@
   "b-p-g15"
  ],
  "hints": {
-  "b-p-books-table": "screens fade, paper stays",
   "b-r-pb-zanzibar": "your camera roll holds the memories",
   "b-r-mokara": "from the first click to the last sip",
   "b-r-apex": "some machines are built to move",
