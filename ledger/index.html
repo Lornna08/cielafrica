@@ -5,14 +5,19 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
-<meta name="theme-color" content="#FAFAF8">
+<meta name="theme-color" content="#FAFAF8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0B0B0C" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Savings Ledger">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>Savings Ledger · Ciel Africa</title>
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png?v=20261108">
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/apple-touch-icon.png?v=20261108">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
-<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}[hidden]{display:none!important}img{max-width:100%}</style>
+<style>:root{--safe-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}@media (display-mode:fullscreen){:root{--safe-top:0px}}@supports (-webkit-touch-callout:none){:root{--safe-top:env(safe-area-inset-top,0px)}}[hidden]{display:none!important}img{max-width:100%}</style>
 <style>
 /* Ciel Africa · Savings Ledger. Paper, ink and the orange bracket: the passbook layout of the original
    ledger, restyled in the Ciel design system. Dense tables on wide screens fold into day cards on phones. */
@@ -56,8 +61,8 @@ h3{font-size:16px;font-weight:700}
 @media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
 
 /* Top bar */
-.topbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:var(--bg);border-bottom:1px solid var(--line)}
-@supports (backdrop-filter:blur(8px)){.topbar{background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(12px)}}
+.topbar{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:1px solid var(--line);padding-top:var(--safe-top)}
+
 .topbar-inner{max-width:1360px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:14px}
 .brand{display:flex;align-items:center;gap:10px;min-width:0;margin-right:auto}
 .brand-mark{width:34px;height:34px;flex:none;border-radius:10px;background:var(--ink);color:var(--bg);display:grid;place-items:center}

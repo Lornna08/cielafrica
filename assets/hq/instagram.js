@@ -623,7 +623,7 @@
       if (!SEL.on) return; var k = PK(), ps = picked(), n = ps.length, files = k ? [].concat.apply([], ps.map(k.files)) : [];
       if (!bar) { bar = document.createElement('div'); bar.className = 'igx-selbar'; document.body.appendChild(bar); }
       var sh = canShare();
-      bar.innerHTML = '<div class="igx-selt"><button class="igx-selx" data-s="x" title="Stop selecting" aria-label="Stop selecting">' + IC.x + '</button><b>' + (n ? n + ' selected' : 'Tap designs to select') + '</b><button data-s="all">' + (n && n === pd.querySelectorAll('[data-d]').length ? 'Clear' : 'Select all') + '</button></div><div class="igx-sela">' +
+      bar.innerHTML = '<div class="igx-selt"><button class="igx-selx" data-s="x" title="Stop selecting" aria-label="Stop selecting">' + IC.x + '</button><b>' + (n ? n + ' selected' : 'Tap designs to select') + '</b><button data-s="all">' + (n && n === pd.querySelectorAll('[data-d],[data-dp]').length ? 'Clear' : 'Select all') + '</button></div><div class="igx-sela">' +
         (sh ? '<button data-s="photos" class="is-b"' + (n ? '' : ' disabled') + '>' + IC.down + '<span>Save to Photos</span></button>' : '') +
         '<button data-s="dl"' + (n ? '' : ' disabled') + '>' + IC.down + '<span>' + (/Android/i.test(navigator.userAgent) ? 'Save to gallery' : 'Download') + '</span></button>' +
         '<button data-s="more"' + (n ? '' : ' disabled') + '>' + IC.dots + '<span>More</span></button></div>';
@@ -644,7 +644,7 @@
         b.onclick = function () {
           var a = b.getAttribute('data-s');
           if (a === 'x') return selOff();
-          if (a === 'all') { var tiles = [].slice.call(pd.querySelectorAll('[data-d]')), clear = n && n === tiles.length; SEL.ids = {}; if (!clear) tiles.forEach(function (t) { SEL.ids[t.getAttribute('data-d')] = 1; }); marks(); return selBar(); }
+          if (a === 'all') { var tiles = [].slice.call(pd.querySelectorAll('[data-d],[data-dp]')), clear = n && n === tiles.length; SEL.ids = {}; if (!clear) tiles.forEach(function (t) { SEL.ids[t.getAttribute('data-d') || t.getAttribute('data-dp')] = 1; }); marks(); return selBar(); }
           if (a === 'photos') {
             var fs = k.ready(chunk); if (!fs) return;
             if (!navigator.canShare({ files: fs })) { chunk.forEach(k.saveUrl); return H.toast('This phone can’t save them to Photos from here, so they were downloaded.', 'ok'); }
@@ -679,7 +679,7 @@
         };
       });
     }
-    var marks = function () { pd.querySelectorAll('[data-d]').forEach(function (t) { t.classList.toggle('is-sel', !!SEL.ids[t.getAttribute('data-d')]); }); };
+    var marks = function () { pd.querySelectorAll('[data-d],[data-dp]').forEach(function (t) { t.classList.toggle('is-sel', !!SEL.ids[t.getAttribute('data-d') || t.getAttribute('data-dp')]); }); };
     var stopSel = function () { if (!document.body.contains(el) && bar) { bar.remove(); bar = null; document.body.classList.remove('igx-selon'); window.removeEventListener('hashchange', stopSel); } };
     window.addEventListener('hashchange', function () { setTimeout(stopSel, 50); });
     /* Up next: everything going out, in date order: failed first, then scheduled posts and what auto-post sends,
@@ -726,7 +726,7 @@
       /* on the grid, posted designs sit below the ones to come, in the order they went up on Instagram (newest first) */
       live.sort(function (a, b) { if (grid && (a.status === 'posted') !== (b.status === 'posted')) return a.status === 'posted' ? 1 : -1; if (grid && a.status === 'posted') return igAt(b) - igAt(a); return ord(a, b); }); paused.sort(ord);
       /* on the Grid tab, what's already on Instagram follows straight on in the same grid, exactly as the profile shows it */
-      var liveIg = grid && PT.filter === 'open' && S.igGrid && S.igGrid.length ? profGrid(S.igGrid).replace(/^<div class="igx-g">/, '').replace(/<\/div>$/, '').replace(/<button class="igx-t" data-i="(\d+)">/g, function (m0, n) { return '<button class="igx-t igx-t--ig" data-i="' + n + '" style="aspect-ratio:3 / 4">' + (n === '0' ? '<span class="igx-pc"><span class="igk-chip igk-chip--g">On Instagram</span></span>' : ''); }) : '';
+      var liveIg = grid && PT.filter === 'open' && S.igGrid && S.igGrid.length ? profGrid(S.igGrid).replace(/^<div class="igx-g">/, '').replace(/<\/div>$/, '').replace(/<button class="igx-t" data-i="(\d+)">/g, function (m0, n) { var x = S.igGrid[+n], dz = x && designs.filter(function (p) { return p.igId && p.igId === x.id; })[0]; return '<button class="igx-t igx-t--ig" data-i="' + n + '"' + (dz ? ' data-dp="' + esc(dz.id) + '"' : '') + ' style="aspect-ratio:3 / 4">' + (n === '0' ? '<span class="igx-pc"><span class="igk-chip igk-chip--g">On Instagram</span></span>' : ''); }) : '';
       var ratio = grid ? '3 / 4' : '9 / 16', canDrag = !SEL.on && PT.filter === 'open' && live.length > 1;
       var nextId = (live.filter(open).slice().sort(function (a, b) { return planOrder(a) - planOrder(b); })[0] || {}).id;
       pd.innerHTML = '<div class="pl-bar"><div class="pl-tabs" role="tablist">' + TABS.map(function (t) { return '<button role="tab" data-t="' + t[0] + '" class="' + (PT.tab === t[0] ? 'is-on' : '') + '">' + t[2] + '<span>' + t[1] + '</span><i>' + designs.filter(function (p) { return tabHas(p, t[0]) && (PT.filter === 'all' || (PT.filter === 'posted' ? !open(p) : open(p))); }).length + '</i></button>'; }).join('') + '</div>' +
@@ -743,7 +743,8 @@
       pd.classList.toggle('is-selmode', SEL.on);
       if (SEL.on) {
         pd.querySelectorAll('[data-t],[data-f]').forEach(function (b) { var o = b.onclick; b.onclick = function () { SEL.ids = {}; o(); selBar(); }; });
-        pd.querySelectorAll('[data-d]').forEach(function (t) { t.onclick = function (e) { e.preventDefault(); var id = t.getAttribute('data-d'); if (SEL.ids[id]) delete SEL.ids[id]; else SEL.ids[id] = 1; t.classList.toggle('is-sel', !!SEL.ids[id]); selBar(); }; });
+        /* every design can be picked: to post, paused, and posted ones (on the Grid tab those show as the live Instagram tiles) */
+        pd.querySelectorAll('[data-d],[data-dp]').forEach(function (t) { t.onclick = function (e) { e.preventDefault(); e.stopPropagation(); var id = t.getAttribute('data-d') || t.getAttribute('data-dp'); if (SEL.ids[id]) delete SEL.ids[id]; else SEL.ids[id] = 1; t.classList.toggle('is-sel', !!SEL.ids[id]); selBar(); }; });
         marks();
       }
       if (canDrag) dragSort(pd.querySelector('#igDg'), function (ids) {
@@ -1852,7 +1853,8 @@
   }
   function refreshTab(t) { S.media = null; S.prof = null; igGo(t || S.view); }
 
-  /* photos → JPEG (Instagram only takes JPEG), at most 1440 px wide, trimmed to a shape Instagram accepts */
+  /* photos → JPEG (Instagram only takes JPEG), 1080 px wide (Instagram's own size, so it doesn't shrink them
+     itself and blur them), trimmed to a shape Instagram accepts */
   function toJpeg(file, ratio) {
     return new Promise(function (ok, no) {
       var url = URL.createObjectURL(file), im = new Image();
@@ -1860,10 +1862,10 @@
         var w = im.naturalWidth, h = im.naturalHeight, r = w / h, sx = 0, sy = 0, sw = w, sh = h;
         if (ratio && r < ratio[0] - 0.01) { sh = Math.round(w / ratio[0]); sy = Math.round((h - sh) / 2); }
         else if (ratio && r > ratio[1] + 0.01) { sw = Math.round(h * ratio[1]); sx = Math.round((w - sw) / 2); }
-        var k = Math.min(1, 1440 / sw), cw = Math.round(sw * k), ch = Math.round(sh * k), c = document.createElement('canvas'); c.width = cw; c.height = ch;
-        var g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, cw, ch); g.drawImage(im, sx, sy, sw, sh, 0, 0, cw, ch);
+        var k = Math.min(1, 1080 / sw), cw = Math.round(sw * k), ch = Math.round(sh * k), c = document.createElement('canvas'); c.width = cw; c.height = ch;
+        var g = c.getContext('2d'); g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high'; g.fillStyle = '#fff'; g.fillRect(0, 0, cw, ch); g.drawImage(im, sx, sy, sw, sh, 0, 0, cw, ch);
         URL.revokeObjectURL(url);
-        c.toBlob(function (b) { if (!b) return no(new Error('Couldn’t read this photo.')); ok({ file: b, name: 'photo.jpg', w: cw, h: ch, preview: URL.createObjectURL(b) }); }, 'image/jpeg', 0.92);
+        c.toBlob(function (b) { if (!b) return no(new Error('Couldn’t read this photo.')); ok({ file: b, name: 'photo.jpg', w: cw, h: ch, preview: URL.createObjectURL(b) }); }, 'image/jpeg', 0.95);
       };
       im.onerror = function () { URL.revokeObjectURL(url); no(new Error('This photo type can’t be read here. Save it as JPG or PNG and try again.')); };
       im.src = url;
