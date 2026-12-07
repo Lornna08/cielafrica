@@ -1,5 +1,5 @@
 {
- "v": 94,
+ "v": 95,
  "note": "Ready-made Ciel Africa designs. They appear in Ciel Admin → Instagram → Planner; edits there are saved separately and win over this file.",
  "items": [
   {
@@ -4444,7 +4444,7 @@
    "seq": 230
   },
   {
-   "id": "b-r-ad-hush",
+   "id": "b-r-ad-hush-hq",
    "kind": "reel",
    "title": "Ad reel · Let your shop make some noise. (Hush audio shop: city noise tuned down, product spotlight, M-Pesa paid, Ciel outro, with sound)",
    "caption": "Matatu horns. Traffic. Noise. Then one tap, and the city goes quiet. 🎧\n\nA hero that hums. Products that step into the light. A cart that fills at midnight and an M-Pesa ping by morning.\n\nStill photos whisper. Living shops sell.\n\n🌐 https://cielafrica.com\n✉️ hello@cielafrica.com\n📞 +254117959105\n\n#CielAfrica #WebDesignKenya #OnlineShopKenya #EcommerceKenya #NairobiBusiness #MPesa #ShopOnlineKE #KenyanBrands",
@@ -4455,7 +4455,7 @@
    "thumb": [
     "/assets/ig/t/r-ad-hush-cover.jpg"
    ],
-   "seq": 231,
+   "seq": 0.05,
    "shareToFeed": true,
    "dur": 21.6
   }
@@ -4494,7 +4494,8 @@
   "b-s-ad-sell",
   "b-s-sc-ux-ab",
   "b-r-ad-lumen",
-  "b-s-ad-judged"
+  "b-s-ad-judged",
+  "b-r-ad-hush"
  ],
  "pause": {
   "79": [
