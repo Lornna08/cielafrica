@@ -208,6 +208,20 @@
     m.querySelectorAll('[data-a]').forEach(function (b) { b.onclick = function () { var a = b.getAttribute('data-a'); m.remove(); if (a === 'now') ask('Share this reel to your story now?').then(function (ok) { if (ok) postStoryOf(p); }); if (a === 'sched') editor(fromPlanStory(p)); if (a === 'open') editor(q); }; });
   }
   function mediaBody(x) { return x ? { kind: x.kind, src: x.src || '', path: x.path || '', url: x.url || '', w: x.w, h: x.h, name: x.name, altText: x.altText || '', userTags: x.userTags || [] } : null; }
+  /* full-screen look at a design: the whole picture at its real shape on black, swipe through a carousel, a reel plays */
+  function fullView(p) {
+    var imgs = p.images || [], vid = p.kind === 'reel' && p.videoUrl;
+    var o = document.createElement('div'); o.className = 'pl-fv';
+    o.innerHTML = '<button class="pl-fvx" aria-label="Close">' + IC.x + '</button><div class="pl-fvs">' +
+      (vid ? '<video src="' + esc(p.videoUrl) + '"' + (imgs[0] ? ' poster="' + esc(imgs[0]) + '"' : '') + ' controls autoplay playsinline></video>' : imgs.map(function (u) { return '<div><img src="' + esc(u) + '" alt=""></div>'; }).join('')) + '</div>' +
+      (!vid && imgs.length > 1 ? '<span class="pl-fvn">1 / ' + imgs.length + '</span>' : '');
+    var close = function () { o.remove(); document.removeEventListener('keydown', key); }, key = function (e) { if (e.key === 'Escape') close(); };
+    o.querySelector('.pl-fvx').onclick = close;
+    o.addEventListener('click', function (e) { if (e.target === o || e.target.classList.contains('pl-fvs') || (e.target.tagName === 'DIV' && e.target.parentNode.classList.contains('pl-fvs'))) close(); });
+    var sc = o.querySelector('.pl-fvs'), n = o.querySelector('.pl-fvn');
+    if (n) sc.addEventListener('scroll', function () { n.textContent = (Math.round(sc.scrollLeft / sc.clientWidth) + 1) + ' / ' + imgs.length; }, { passive: true });
+    document.addEventListener('keydown', key); document.body.appendChild(o);
+  }
   /* tapping a design: post, schedule, pause, download, share to the Instagram app (for music and stickers), edit */
   /* menu: a long press on a design opens just its options (the same actions as the sheet) */
   function planSheet(p, menu) {
@@ -235,6 +249,9 @@
       '<div class="pl-acts">' + main + '</div>' +
       '<details class="pl-more"><summary>' + IC.dots + '<span>More options</span></summary><div class="pl-ml">' + more + '</div></details></div></div></div>');
     if (menu) m.classList.add('igx-menum'); else    m.classList.add('pl-m');
+    /* tap the picture in the sheet to see it full size (the sheet stays underneath) */
+    var dp = !menu && m.querySelector('.pl-dsp');
+    if (dp && p.images && p.images.length) { dp.classList.add('is-tap'); dp.onclick = function () { fullView(p); }; }
     if (k && /iPhone|iPad|iPod|Android/i.test(navigator.userAgent) && p.images && p.images.length) { try { k.prep(k.files(p)).catch(function () { }); } catch (e) { } }
     m.querySelectorAll('[data-a]').forEach(function (b) {
       b.onclick = function () {
