@@ -1,5 +1,5 @@
 {
- "v": 81,
+ "v": 82,
  "note": "Ready-made Ciel Africa designs. They appear in Ciel Admin → Instagram → Planner; edits there are saved separately and win over this file.",
  "items": [
   {
@@ -4385,13 +4385,13 @@
   {
    "id": "b-s-ad-trio",
    "kind": "story",
-   "title": "Ad story · Apps people love to come back to (Encore events, Solace skincare, sales dashboard)",
+   "title": "Ad story · Your business, in every pocket (Encore events, Solace skincare, sales dashboard)",
    "caption": "",
    "src": [
-    "/assets/ig/s/ad-trio-v1.jpg"
+    "/assets/ig/s/ad-trio-v2.jpg"
    ],
    "thumb": [
-    "/assets/ig/t/s-ad-trio-v1.jpg"
+    "/assets/ig/t/s-ad-trio-v2.jpg"
    ],
    "seq": 222
   }
