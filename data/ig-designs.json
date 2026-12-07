@@ -1,5 +1,5 @@
 {
- "v": 84,
+ "v": 85,
  "note": "Ready-made Ciel Africa designs. They appear in Ciel Admin → Instagram → Planner; edits there are saved separately and win over this file.",
  "items": [
   {
@@ -4400,10 +4400,10 @@
    "kind": "story",
    "title": "Ad story · Small business. Big-brand website. (Nomad & Clay site and phone)",
    "src": [
-    "/assets/ig/s/ad-brand2.jpg"
+    "/assets/ig/s/ad-brand3.jpg"
    ],
    "thumb": [
-    "/assets/ig/t/s-ad-brand2.jpg"
+    "/assets/ig/t/s-ad-brand3.jpg"
    ],
    "seq": 226
   },
@@ -4412,10 +4412,10 @@
    "kind": "story",
    "title": "Ad story · Guests book in two taps (The Linden boutique hotel, site and phone)",
    "src": [
-    "/assets/ig/s/ad-stay.jpg"
+    "/assets/ig/s/ad-stay2.jpg"
    ],
    "thumb": [
-    "/assets/ig/t/s-ad-stay.jpg"
+    "/assets/ig/t/s-ad-stay2.jpg"
    ],
    "seq": 227
   },
@@ -4424,28 +4424,28 @@
    "kind": "story",
    "title": "Ad story · Look world-class online (Kilima safari camps, site and two phones)",
    "src": [
-    "/assets/ig/s/ad-wild.jpg"
+    "/assets/ig/s/ad-wild2.jpg"
    ],
    "thumb": [
-    "/assets/ig/t/s-ad-wild.jpg"
+    "/assets/ig/t/s-ad-wild2.jpg"
    ],
    "seq": 228
   },
   {
    "id": "b-r-ad-lumen",
    "kind": "reel",
-   "title": "Ad reel · Your shop, open all night (Lumen jewellery: browse, add to bag, pay with M-Pesa, new order)",
-   "caption": "Your shop, open all night. 🌙\n\nWhile you sleep, customers browse, tap, add to bag and pay with M-Pesa. You wake up to orders, not unread DMs.\n\nLumen is a jewellery shop concept we designed: a fast online store with M-Pesa checkout, and an admin that pings you the second an order lands.\n\n🌐 https://cielafrica.com\n✉️ hello@cielafrica.com\n📞 +254117959105\n\n#CielAfrica #WebDesignKenya #PortfolioWebsite #NairobiPhotographer #KenyanCreatives #CreativesKE #MPesa #NairobiBusiness",
-   "video": "/assets/ig/r/ad-lumen.mp4",
+   "title": "Ad reel · Lumen jewellery: the store comes alive, a ring is engraved and added to bag, paid by M-Pesa, the order lands live in the owner’s dashboard",
+   "caption": "Look expensive from day one. ✨\n\nWhile customers browse, pick a size, add an engraving and pay with M-Pesa on their phone, you watch it all happen live in your own dashboard: every tap, every order, every shilling.\n\nLumen is a jewellery store concept we designed: a premium online shop with M-Pesa checkout and a live admin built in.\n\n🌐 https://cielafrica.com\n✉️ hello@cielafrica.com\n📞 +254117959105\n\n#CielAfrica #WebDesignKenya #PortfolioWebsite #NairobiPhotographer #KenyanCreatives #CreativesKE #MPesa #NairobiBusiness",
+   "video": "/assets/ig/r/ad-lumen2.mp4",
    "src": [
-    "/assets/ig/r/ad-lumen-cover.jpg"
+    "/assets/ig/r/ad-lumen2-cover.jpg"
    ],
    "thumb": [
-    "/assets/ig/t/r-ad-lumen-cover.jpg"
+    "/assets/ig/t/r-ad-lumen2-cover.jpg"
    ],
    "seq": 229,
    "shareToFeed": true,
-   "dur": 14.0
+   "dur": 16.0
   }
  ],
  "retired": [
