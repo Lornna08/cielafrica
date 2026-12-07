@@ -1,5 +1,5 @@
 {
- "v": 100,
+ "v": 101,
  "note": "Ready-made Ciel Africa designs. They appear in Ciel Admin → Instagram → Planner; edits there are saved separately and win over this file.",
  "items": [
   {
@@ -4458,6 +4458,19 @@
    "seq": 240,
    "shareToFeed": true,
    "dur": 21.6
+  },
+  {
+   "id": "b-p-ad-dream",
+   "kind": "post",
+   "title": "Ad post · Got a dream? Let’s give it a home online. (sneaker page, furniture home page, gadget store)",
+   "caption": "Got a dream? Let’s give it a home online. ✨\n\nA sneaker drop that sells out by noon. A furniture shop you can walk through from your sofa. A gadget store that delivers before your tea gets cold.\n\nThree businesses, three different personalities, one thing in common: websites built to be loved and built to sell. Yours could be next.\n\nTell us about your idea: cielafrica.com/quote\n\n🌐 https://cielafrica.com\n✉️ hello@cielafrica.com\n📞 +254117959105\n\n#CielAfrica #WebDesignKenya #OnlineShopKenya #EcommerceKenya #NairobiBusiness #KenyanBrands #WebsiteDesign #SmallBusinessKenya",
+   "src": [
+    "/assets/ig/p/ad-dream-v1.jpg"
+   ],
+   "thumb": [
+    "/assets/ig/t/p-ad-dream-v1.jpg"
+   ],
+   "seq": 241
   }
  ],
  "retired": [
