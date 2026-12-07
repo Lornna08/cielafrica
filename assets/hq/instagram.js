@@ -224,7 +224,7 @@
     var more = (menu ? '<button data-a="select">' + IC.check + '<span>Select</span></button>' : '') + (p.kind === 'reel' && p.videoUrl && !(p.dur > 60) ? '<button data-a="story">' + IC.ig + '<span>Share to stories (post or schedule)</span></button>' : '') + (!posted && t ? '<button data-a="next">' + IC.up + '<span>Post this one next</span></button><button data-a="from">' + IC.play + '<span>Start auto-posting from here</span></button>' : '') +
       (!posted ? '<button data-a="pause">' + IC.clock + '<span>' + (p.paused ? 'Resume auto-posting it' : 'Pause (auto-post skips it)') + '</span></button>' : '') +
       (p.images && p.images.length ? '<button data-a="share">' + IC.ig + '<span>Share to the Instagram app' + (p.sticker ? ' (add the sticker)' : ' (add music)') + '</span></button><button data-a="big">' + IC.ext + '<span>See it full size</span></button>' : '') +
-      (p.caption ? '<button data-a="copy">' + IC.msg + '<span>Copy caption</span></button>' : '') + (k && k.canEdit() ? '<button data-a="edit">' + IC.alt + '<span>Edit design</span></button>' : '') +
+      (p.caption ? '<button data-a="copy">' + IC.msg + '<span>Copy caption</span></button>' : '') + (k && k.canEdit() ? '<button data-a="replace">' + IC.img + '<span>' + (p.kind === 'reel' ? 'Replace video or cover' : 'Replace with a new upload') + '</span></button><button data-a="edit">' + IC.alt + '<span>Edit design</span></button>' : '') +
       (posted ? '<button data-a="unpost">' + IC.x + '<span>Mark as not posted</span></button>' : '<button data-a="posted">' + IC.check + '<span>Mark as posted</span></button>');
     var m = menu ? H.modal('<div class="igx-sheet"><div class="igx-shh"><div><b>' + esc(p.title || kind) + '</b></div></div><div class="igx-menu pl-lm">' + main.replace(/ class="pl-a( pl-a--p)?"/g, '') + more + '<button data-x>Cancel</button></div></div>') :
   H.modal('<div class="pl-sheet pl-ds"><div class="pl-sh"><div><h3>' + esc(p.title || kind) + '</h3><small>' + esc(kind) + (p.images && p.images.length > 1 ? ' · ' + p.images.length + ' pictures' : '') + '</small></div><button class="pl-x" data-x aria-label="Close">' + IC.x + '</button></div>' +
@@ -247,6 +247,7 @@
         if (a === 'share' && k) k.share(p);
         if (a === 'copy') copyText(p.caption, 'Caption copied');
         if (a === 'edit' && k) k.edit(p, { connected: false });
+        if (a === 'replace' && k) k.replace(p);
         if (a === 'pause' || a === 'posted' || a === 'unpost') api('design-save', a === 'pause' ? { id: p.id, paused: !p.paused } : { id: p.id, status: a === 'posted' ? 'posted' : 'ready' }).then(function () { H.toast(a === 'pause' ? (p.paused ? 'Back in the queue' : 'Paused: auto-posting skips it') : a === 'posted' ? 'Marked as posted' : 'Back to ready', 'ok'); kitChange(); }, function (e) { H.toast(e.message, 'err'); });
         if (a === 'from') startFrom(p);
         if (a === 'story') storySheet(p);
@@ -2174,7 +2175,26 @@
       m.classList.add('igx-pickm');
       var pics = function () {
         var box = m.querySelector('#igDp'), many = d.kind === 'carousel';
-        if (d.builtin) { box.innerHTML = (d.videoUrl ? '<span class="igq-dpic igq-dvid"><video src="' + esc(d.videoUrl) + '#t=0.5" muted playsinline preload="metadata"></video><small>Video</small></span>' : '') + d.images.map(function (u) { return '<span class="igq-dpic"><img src="' + esc(u) + '" alt=""></span>'; }).join('') + '<small class="igq-dfix">A ready-made Ciel design: the picture stays as designed. Edit the caption and name here.</small>'; return; }
+        if (d.builtin) {
+          var rl = d.kind === 'reel', mn = d.kind === 'carousel';
+          box.innerHTML = (d.videoUrl ? '<span class="igq-dpic igq-dvid"><video src="' + esc(d.videoUrl) + '#t=0.5" muted playsinline preload="metadata"></video><small>Video</small></span>' : '') + d.images.map(function (u) { return '<span class="igq-dpic"><img src="' + esc(u) + '" alt=""></span>'; }).join('') +
+            (rl ? '<button class="igq-dadd" id="igDrv">' + IC.reels + '<span>Replace video</span></button>' : '') +
+            '<button class="igq-dadd" id="igDrp">' + IC.img + '<span>' + (rl ? 'Replace cover' : mn ? 'Replace pictures' : 'Replace picture') + '</span></button>';
+          var rv = box.querySelector('#igDrv'), rp = box.querySelector('#igDrp');
+          if (rv) rv.onclick = function () {
+            var inp = document.createElement('input'); inp.type = 'file'; inp.accept = 'video/mp4,video/quicktime';
+            inp.onchange = function () { var f = inp.files && inp.files[0]; if (!f) return; rv.disabled = true; rv.querySelector('span').textContent = 'Uploading…'; sendVideo(f, function (pc) { rv.querySelector('span').textContent = pc + '%'; }).then(function (path) { d.videoPath = path; d.videoUrl = URL.createObjectURL(f); d.repVid = true; pics(); }, function (e) { H.toast((e && e.message) || 'Upload failed.', 'err'); pics(); }); };
+            inp.click();
+          };
+          rp.onclick = function () {
+            pickFiles(d.kind, mn, function (fs) {
+              var np = [], ni = []; rp.disabled = true; rp.querySelector('span').textContent = 'Uploading…';
+              fs.slice(0, 10).reduce(function (pr, f) { return pr.then(function () { return sendOne(f, d.kind).then(function (path) { np.push(path); ni.push(URL.createObjectURL(f)); }); }); }, Promise.resolve())
+                .then(function () { if (np.length) { d.paths = np; d.images = ni; d.repImg = true; } pics(); }, function (e) { H.toast((e && e.message) || 'Upload failed.', 'err'); pics(); });
+            });
+          };
+          return;
+        }
         var isReel = d.kind === 'reel';
         box.innerHTML = (isReel ? '<span class="igq-dpic igq-dvid">' + (d.videoUrl ? '<video src="' + esc(d.videoUrl) + '#t=0.5" muted playsinline preload="metadata"></video>' : '<i>' + IC.reels + '</i>') + '<button data-vid title="' + (d.videoUrl ? 'Change the video' : 'Add the video') + '">' + (d.videoUrl ? IC.reels : IC.plus) + '</button><small>' + (d.videoUrl ? 'Video' : 'Add the video') + '</small></span>' : '') + d.images.map(function (u, i) { return '<span class="igq-dpic"><img src="' + esc(u) + '" alt="">' + (d.images.length > 1 ? '<button data-l="' + i + '" title="Move left">' + IC.l + '</button>' : '') + '<button data-r="' + i + '" title="Remove">' + IC.x + '</button></span>'; }).join('') +
           ((many ? d.images.length < 10 : !d.images.length) ? '<button class="igq-dadd" id="igDa">' + IC.plus + '<span>' + (d.images.length ? 'Add a picture' : 'Add the picture') + '</span></button>' : (!many ? '<button class="igq-dadd" id="igDa">' + IC.img + '<span>Change picture</span></button>' : ''));
@@ -2201,13 +2221,29 @@
       m.querySelector('#igDv').onclick = function () {
         var b = this; if (!d.builtin && !d.paths.length) return H.toast('Add a picture first.', 'err');
         b.disabled = true; b.textContent = 'Saving…';
-        api('design-save', { id: d.id, kind: d.kind, paths: d.builtin ? undefined : d.paths, videoPath: d.builtin ? undefined : d.videoPath, title: m.querySelector('#igDt').value, caption: m.querySelector('#igDc').value, status: m.querySelector('#igDs').checked ? 'posted' : 'ready' })
+        api('design-save', { id: d.id, kind: d.kind, paths: d.builtin ? (d.repImg ? d.paths : undefined) : d.paths, videoPath: d.builtin ? (d.repVid ? d.videoPath : undefined) : d.videoPath, replace: d.builtin && (d.repImg || d.repVid) ? true : undefined, title: m.querySelector('#igDt').value, caption: m.querySelector('#igDc').value, status: m.querySelector('#igDs').checked ? 'posted' : 'ready' })
           .then(function () { m.remove(); H.toast('Design saved', 'ok'); changed(); }, function (e) { b.disabled = false; b.textContent = 'Save'; H.toast(e.message, 'err'); });
       };
       var del = m.querySelector('#igDd');
       if (del) del.onclick = function () { ask('Delete this design?').then(function (ok) { if (!ok) return; api('design-del', { id: d.id }).then(function () { m.remove(); H.toast('Design deleted'); changed(); }, function (e) { H.toast(e.message, 'err'); }); }); };
     }
-    return { files: filesOf, prep: function (l, on) { return blobs(l, on); }, ready: ready, forget: function (l) { l.forEach(function (f) { delete FC[f.url]; }); }, saveUrl: saveUrl, download: download, downloadMany: downloadMany, share: share, preview: function (p) { big(p); }, edit: edit, thumb: function (u) { return u; }, big: big, packPanel: packPanel, canEdit: function () { return true; }, order: order, KINDS: KINDS, ST: [], add: addMany, onChange: null };
+    /* replace a design's picture(s), or a reel's video or cover, in one step: it keeps its place, caption and schedule */
+    function replace(p) {
+      var reel = p.kind === 'reel', many = p.kind === 'carousel';
+      var inp = document.createElement('input'); inp.type = 'file'; inp.multiple = many; inp.accept = reel ? 'video/mp4,video/quicktime,image/*' : 'image/*';
+      inp.onchange = function () {
+        var fs = [].slice.call(inp.files || []); if (!fs.length) return;
+        var vid = fs.filter(function (f) { return /^video\//.test(f.type) || /\.(mp4|mov)$/i.test(f.name); })[0], pics = fs.filter(function (f) { return f !== vid; }).slice(0, many ? 10 : 1);
+        H.toast('Uploading…');
+        var out = { id: p.id, replace: true };
+        (vid ? sendVideo(vid).then(function (path) { out.videoPath = path; }) : Promise.resolve())
+          .then(function () { return pics.reduce(function (pr, f) { return pr.then(function () { return sendOne(f, p.kind).then(function (path) { (out.paths = out.paths || []).push(path); }); }); }, Promise.resolve()); })
+          .then(function () { if (!p.builtin && out.paths === undefined) out.paths = (p.paths || []).slice(); return api('design-save', out); })
+          .then(function () { H.toast(vid && !pics.length ? 'Video replaced' : 'Replaced', 'ok'); changed(); }, function (e) { H.toast((e && e.message) || 'Couldn’t replace it.', 'err'); });
+      };
+      inp.click();
+    }
+    return { replace: replace, files: filesOf, prep: function (l, on) { return blobs(l, on); }, ready: ready, forget: function (l) { l.forEach(function (f) { delete FC[f.url]; }); }, saveUrl: saveUrl, download: download, downloadMany: downloadMany, share: share, preview: function (p) { big(p); }, edit: edit, thumb: function (u) { return u; }, big: big, packPanel: packPanel, canEdit: function () { return true; }, order: order, KINDS: KINDS, ST: [], add: addMany, onChange: null };
   })();
   A.igPlannerKit = KIT;
   KIT.onChange = kitChange;
