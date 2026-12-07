@@ -215,12 +215,21 @@
     o.innerHTML = '<button class="pl-fvx" aria-label="Close">' + IC.x + '</button><div class="pl-fvs">' +
       (vid ? '<video src="' + esc(p.videoUrl) + '"' + (imgs[0] ? ' poster="' + esc(imgs[0]) + '"' : '') + ' controls autoplay playsinline></video>' : imgs.map(function (u) { return '<div><img src="' + esc(u) + '" alt=""></div>'; }).join('')) + '</div>' +
       (!vid && imgs.length > 1 ? '<span class="pl-fvn">1 / ' + imgs.length + '</span>' : '');
-    var close = function () { o.remove(); document.removeEventListener('keydown', key); }, key = function (e) { if (e.key === 'Escape') close(); };
-    o.querySelector('.pl-fvx').onclick = close;
-    o.addEventListener('click', function (e) { if (e.target === o || e.target.classList.contains('pl-fvs') || (e.target.tagName === 'DIV' && e.target.parentNode.classList.contains('pl-fvs'))) close(); });
+    /* nothing that happens on this view may reach the planner or Ciel Admin underneath: every touch and click stops here,
+       and the view fades out before it is removed so a tap can't land on whatever sits behind the ✕ */
+    var shut = false, close = function (fromBack) { if (shut) return; shut = true; window.removeEventListener('popstate', back); if (fromBack !== true && history.state && history.state.plfv) history.back(); document.removeEventListener('keydown', key, true); o.style.pointerEvents = 'none'; o.classList.add('is-out'); setTimeout(function () { o.remove(); }, 380); },
+      key = function (e) { if (e.key === 'Escape') { e.stopPropagation(); e.preventDefault(); close(); } };
+    ['pointerdown', 'pointerup', 'mousedown', 'mouseup', 'touchstart', 'touchend'].forEach(function (t) { o.addEventListener(t, function (e) { e.stopPropagation(); }, { passive: true }); });
+    o.addEventListener('click', function (e) {
+      e.stopPropagation(); e.preventDefault();
+      var t = e.target; if (t.closest('.pl-fvx') || t === o || t.classList.contains('pl-fvs') || (t.tagName === 'DIV' && t.parentNode && t.parentNode.classList.contains('pl-fvs'))) close();
+    });
     var sc = o.querySelector('.pl-fvs'), n = o.querySelector('.pl-fvn');
     if (n) sc.addEventListener('scroll', function () { n.textContent = (Math.round(sc.scrollLeft / sc.clientWidth) + 1) + ' / ' + imgs.length; }, { passive: true });
-    document.addEventListener('keydown', key); document.body.appendChild(o);
+    /* the phone's back gesture closes this view too, instead of leaving Instagram */
+    var back = function () { close(true); };
+    try { history.pushState({ plfv: 1 }, '', location.href); window.addEventListener('popstate', back); } catch (e) {}
+    document.addEventListener('keydown', key, true); document.body.appendChild(o);
   }
   /* tapping a design: post, schedule, pause, download, share to the Instagram app (for music and stickers), edit */
   /* menu: a long press on a design opens just its options (the same actions as the sheet) */
