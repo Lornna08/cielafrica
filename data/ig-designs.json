@@ -1,5 +1,5 @@
 {
- "v": 86,
+ "v": 87,
  "note": "Ready-made Ciel Africa designs. They appear in Ciel Admin → Instagram → Planner; edits there are saved separately and win over this file.",
  "items": [
   {
@@ -4432,30 +4432,30 @@
    "seq": 228
   },
   {
-   "id": "b-r-ad-lumen",
+   "id": "b-r-ad-hush",
    "kind": "reel",
-   "title": "Ad reel · 2:14 a.m. Nairobi is asleep… You were asleep. Your website wasn’t. (Lumen jewellery, store and owner dashboard)",
-   "caption": "2:14 a.m. Nairobi is asleep. 🌙\n\nSomeone, somewhere, falls for your ring. Picks a size. Types a name to engrave. Pays in four digits.\n\nYou were asleep. Your website wasn’t.\n\nA store that sells while you rest, takes M-Pesa without a single phone call, and shows you every order the moment it lands.\n\n🌐 https://cielafrica.com\n✉️ hello@cielafrica.com\n📞 +254117959105\n\n#CielAfrica #WebDesignKenya #PortfolioWebsite #NairobiPhotographer #KenyanCreatives #CreativesKE #MPesa #NairobiBusiness",
-   "video": "/assets/ig/r/ad-2am.mp4",
+   "title": "Ad reel · Let your shop make some noise. (Hush audio shop: living hero, product spotlight, M-Pesa paid)",
+   "caption": "Some shops sit still. Some shops sing. 🎧\n\nA hero that hums. Products that step into the light. A cart that fills at midnight and an M-Pesa ping by morning.\n\nStill photos whisper. Living shops sell.\n\n🌐 https://cielafrica.com\n✉️ hello@cielafrica.com\n📞 +254117959105\n\n#CielAfrica #WebDesignKenya #OnlineShopKenya #EcommerceKenya #NairobiBusiness #MPesa #ShopOnlineKE #KenyanBrands",
+   "video": "/assets/ig/r/ad-hush.mp4",
    "src": [
-    "/assets/ig/r/ad-2am-cover.jpg"
+    "/assets/ig/r/ad-hush-cover.jpg"
    ],
    "thumb": [
-    "/assets/ig/t/r-ad-2am-cover.jpg"
+    "/assets/ig/t/r-ad-hush-cover.jpg"
    ],
    "seq": 229,
    "shareToFeed": true,
-   "dur": 17.5
+   "dur": 19.5
   },
   {
-   "id": "b-s-ad-judged",
+   "id": "b-s-ad-shops",
    "kind": "story",
-   "title": "Ad story · They judged you in 0.05 seconds. Make it a yes. (restaurant, salon and tailor sites on three phones)",
+   "title": "Ad story · They judged your shop in 0.05 seconds. (sneaker, fashion and cake shops on three phones)",
    "src": [
-    "/assets/ig/s/ad-judged.jpg"
+    "/assets/ig/s/ad-shops.jpg"
    ],
    "thumb": [
-    "/assets/ig/t/s-ad-judged.jpg"
+    "/assets/ig/t/s-ad-shops.jpg"
    ],
    "seq": 230
   }
@@ -4492,7 +4492,9 @@
   "b-s-ad-cash",
   "b-s-ad-dms",
   "b-s-ad-sell",
-  "b-s-sc-ux-ab"
+  "b-s-sc-ux-ab",
+  "b-r-ad-lumen",
+  "b-s-ad-judged"
  ],
  "pause": {
   "79": [
