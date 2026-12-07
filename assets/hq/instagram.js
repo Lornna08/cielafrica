@@ -2064,7 +2064,7 @@
     function sendVideo(f, onPc) { return videoInfo(f).then(function (r) { return upload(r.file, r.name, onPc || function () { }); }).then(function (u) { return u.path; }); }
     var fname = function (p, i, ext) { return 'ciel-' + String(p.title || p.kind || 'design').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40) + (i ? '-' + i : '') + '.' + ext; };
     function filesOf(p) {
-      var list = (p.images || []).map(function (u, i) { return { url: u, name: fname(p, p.images.length > 1 ? i + 1 : 0, 'jpg') }; });
+      var list = (p.images || []).map(function (u, i) { return { url: (p.dl && p.dl[i]) || u, name: fname(p, p.images.length > 1 ? i + 1 : 0, 'jpg') }; });
       if (p.videoUrl) list = [{ url: p.videoUrl, name: fname(p, 0, 'mp4') }].concat(list.map(function (x) { return { url: x.url, name: fname(p, 0, 'cover.jpg') }; }));
       return list;
     }
