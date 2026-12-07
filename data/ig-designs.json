@@ -1,5 +1,5 @@
 {
- "v": 103,
+ "v": 104,
  "note": "Ready-made Ciel Africa designs. They appear in Ciel Admin → Instagram → Planner; edits there are saved separately and win over this file.",
  "items": [
   {
@@ -3827,25 +3827,25 @@
   {
    "id": "b-p-cr-checklist",
    "kind": "post",
-   "title": "5 things every Kenyan business website needs",
-   "caption": "How many does your website have? Swipe and count. 👀\n\n1. M-Pesa at checkout\n2. A WhatsApp button that opens a chat\n3. Prices on the page\n4. Your location on a real map\n5. Loads fast on mobile data\n\nMissing one? We'll add it. Or we'll build the whole thing, properly. Request a quote at cielafrica.com/quote\n\n🌐 https://cielafrica.com\n✉️ hello@cielafrica.com\n📞 +254117959105\n\n#SmallBusinessKenya #WebsiteTips #NairobiBusiness #WebDesignKenya #MpesaPayments #CielAfrica",
+   "title": "5 things your website can do that you probably didn’t know",
+   "caption": "5 things your website can do that you probably didn’t know. Swipe and count how many yours does. 👀\n\n1. Links that sell: shared on WhatsApp, your page arrives as a photo, name and price\n2. Stars and prices right on Google, before anyone clicks\n3. Carts that come back: a friendly reminder when someone leaves their bag\n4. M-Pesa deposits at booking, so no-shows stop costing you\n5. Your shop on their home screen, like an app, no Play Store needed\n\nWe build all five in. Request a quote at cielafrica.com/quote\n\n🌐 https://cielafrica.com\n✉️ hello@cielafrica.com\n📞 +254117959105 · +254706549703\n\n#SmallBusinessKenya #WebsiteTips #NairobiBusiness #WebDesignKenya #MpesaPayments #CielAfrica",
    "src": [
-    "/assets/ig/p/checklist-cr-v1-0.jpg",
-    "/assets/ig/p/checklist-cr-v1-1.jpg",
-    "/assets/ig/p/checklist-cr-v1-2.jpg",
-    "/assets/ig/p/checklist-cr-v1-3.jpg",
-    "/assets/ig/p/checklist-cr-v1-4.jpg",
-    "/assets/ig/p/checklist-cr-v1-5.jpg",
-    "/assets/ig/p/checklist-cr-v1-6.jpg"
+    "/assets/ig/p/checklist-v2-0.jpg",
+    "/assets/ig/p/checklist-v2-1.jpg",
+    "/assets/ig/p/checklist-v2-2.jpg",
+    "/assets/ig/p/checklist-v2-3.jpg",
+    "/assets/ig/p/checklist-v2-4.jpg",
+    "/assets/ig/p/checklist-v2-5.jpg",
+    "/assets/ig/p/checklist-v2-6.jpg"
    ],
    "thumb": [
-    "/assets/ig/t/p-checklist-cr-v1-0.jpg",
-    "/assets/ig/t/p-checklist-cr-v1-1.jpg",
-    "/assets/ig/t/p-checklist-cr-v1-2.jpg",
-    "/assets/ig/t/p-checklist-cr-v1-3.jpg",
-    "/assets/ig/t/p-checklist-cr-v1-4.jpg",
-    "/assets/ig/t/p-checklist-cr-v1-5.jpg",
-    "/assets/ig/t/p-checklist-cr-v1-6.jpg"
+    "/assets/ig/t/p-checklist-v2-0.jpg",
+    "/assets/ig/t/p-checklist-v2-1.jpg",
+    "/assets/ig/t/p-checklist-v2-2.jpg",
+    "/assets/ig/t/p-checklist-v2-3.jpg",
+    "/assets/ig/t/p-checklist-v2-4.jpg",
+    "/assets/ig/t/p-checklist-v2-5.jpg",
+    "/assets/ig/t/p-checklist-v2-6.jpg"
    ],
    "seq": 204
   },
