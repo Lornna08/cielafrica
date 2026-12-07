@@ -1,5 +1,5 @@
 {
- "v": 83,
+ "v": 84,
  "note": "Ready-made Ciel Africa designs. They appear in Ciel Admin → Instagram → Planner; edits there are saved separately and win over this file.",
  "items": [
   {
@@ -4396,52 +4396,56 @@
    "seq": 222
   },
   {
-   "id": "b-s-ad-cash",
-   "kind": "story",
-   "title": "Ad story · Get paid while you sleep (online shop, M-Pesa orders overnight)",
-   "src": [
-    "/assets/ig/s/ad-cash.jpg"
-   ],
-   "thumb": [
-    "/assets/ig/t/s-ad-cash.jpg"
-   ],
-   "seq": 223
-  },
-  {
-   "id": "b-s-ad-dms",
-   "kind": "story",
-   "title": "Ad story · Stop answering “price?” all day (DM inbox vs your own shop)",
-   "src": [
-    "/assets/ig/s/ad-dms.jpg"
-   ],
-   "thumb": [
-    "/assets/ig/t/s-ad-dms.jpg"
-   ],
-   "seq": 224
-  },
-  {
-   "id": "b-s-ad-sell",
-   "kind": "story",
-   "title": "Ad story · Whatever you sell, we’ll put it online (bakery, restaurant, salon, real estate)",
-   "src": [
-    "/assets/ig/s/ad-sell.jpg"
-   ],
-   "thumb": [
-    "/assets/ig/t/s-ad-sell.jpg"
-   ],
-   "seq": 225
-  },
-  {
    "id": "b-s-ad-brand",
    "kind": "story",
    "title": "Ad story · Small business. Big-brand website. (Nomad & Clay site and phone)",
    "src": [
-    "/assets/ig/s/ad-brand.jpg"
+    "/assets/ig/s/ad-brand2.jpg"
    ],
    "thumb": [
-    "/assets/ig/t/s-ad-brand.jpg"
+    "/assets/ig/t/s-ad-brand2.jpg"
    ],
    "seq": 226
+  },
+  {
+   "id": "b-s-ad-stay",
+   "kind": "story",
+   "title": "Ad story · Guests book in two taps (The Linden boutique hotel, site and phone)",
+   "src": [
+    "/assets/ig/s/ad-stay.jpg"
+   ],
+   "thumb": [
+    "/assets/ig/t/s-ad-stay.jpg"
+   ],
+   "seq": 227
+  },
+  {
+   "id": "b-s-ad-wild",
+   "kind": "story",
+   "title": "Ad story · Look world-class online (Kilima safari camps, site and two phones)",
+   "src": [
+    "/assets/ig/s/ad-wild.jpg"
+   ],
+   "thumb": [
+    "/assets/ig/t/s-ad-wild.jpg"
+   ],
+   "seq": 228
+  },
+  {
+   "id": "b-r-ad-lumen",
+   "kind": "reel",
+   "title": "Ad reel · Your shop, open all night (Lumen jewellery: browse, add to bag, pay with M-Pesa, new order)",
+   "caption": "Your shop, open all night. 🌙\n\nWhile you sleep, customers browse, tap, add to bag and pay with M-Pesa. You wake up to orders, not unread DMs.\n\nLumen is a jewellery shop concept we designed: a fast online store with M-Pesa checkout, and an admin that pings you the second an order lands.\n\n🌐 https://cielafrica.com\n✉️ hello@cielafrica.com\n📞 +254117959105\n\n#CielAfrica #WebDesignKenya #PortfolioWebsite #NairobiPhotographer #KenyanCreatives #CreativesKE #MPesa #NairobiBusiness",
+   "video": "/assets/ig/r/ad-lumen.mp4",
+   "src": [
+    "/assets/ig/r/ad-lumen-cover.jpg"
+   ],
+   "thumb": [
+    "/assets/ig/t/r-ad-lumen-cover.jpg"
+   ],
+   "seq": 229,
+   "shareToFeed": true,
+   "dur": 14.0
   }
  ],
  "retired": [
@@ -4473,6 +4477,9 @@
   "b-r-njia",
   "b-r-pb-start",
   "b-r-usiku",
+  "b-s-ad-cash",
+  "b-s-ad-dms",
+  "b-s-ad-sell",
   "b-s-sc-ux-ab"
  ],
  "pause": {
