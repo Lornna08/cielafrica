@@ -1,5 +1,5 @@
 {
- "v": 82,
+ "v": 83,
  "note": "Ready-made Ciel Africa designs. They appear in Ciel Admin → Instagram → Planner; edits there are saved separately and win over this file.",
  "items": [
   {
@@ -4394,6 +4394,54 @@
     "/assets/ig/t/s-ad-trio-v2.jpg"
    ],
    "seq": 222
+  },
+  {
+   "id": "b-s-ad-cash",
+   "kind": "story",
+   "title": "Ad story · Get paid while you sleep (online shop, M-Pesa orders overnight)",
+   "src": [
+    "/assets/ig/s/ad-cash.jpg"
+   ],
+   "thumb": [
+    "/assets/ig/t/s-ad-cash.jpg"
+   ],
+   "seq": 223
+  },
+  {
+   "id": "b-s-ad-dms",
+   "kind": "story",
+   "title": "Ad story · Stop answering “price?” all day (DM inbox vs your own shop)",
+   "src": [
+    "/assets/ig/s/ad-dms.jpg"
+   ],
+   "thumb": [
+    "/assets/ig/t/s-ad-dms.jpg"
+   ],
+   "seq": 224
+  },
+  {
+   "id": "b-s-ad-sell",
+   "kind": "story",
+   "title": "Ad story · Whatever you sell, we’ll put it online (bakery, restaurant, salon, real estate)",
+   "src": [
+    "/assets/ig/s/ad-sell.jpg"
+   ],
+   "thumb": [
+    "/assets/ig/t/s-ad-sell.jpg"
+   ],
+   "seq": 225
+  },
+  {
+   "id": "b-s-ad-brand",
+   "kind": "story",
+   "title": "Ad story · Small business. Big-brand website. (Nomad & Clay site and phone)",
+   "src": [
+    "/assets/ig/s/ad-brand.jpg"
+   ],
+   "thumb": [
+    "/assets/ig/t/s-ad-brand.jpg"
+   ],
+   "seq": 226
   }
  ],
  "retired": [

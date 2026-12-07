@@ -1,18 +1,35 @@
-# Publishes Instagram posts scheduled in Ciel Admin (cielafrica.com/admin → Instagram), runs the daily auto-post,
-# and checks Instagram for new messages, comments, likes, followers and tags on every run
+# Publishes Instagram posts scheduled in Ciel Admin (cielafrica.com/admin → Instagram), runs auto-post,
+# and checks Instagram for new messages, comments, likes, followers and tags on every pass
 # (they show in Ciel Admin's bell and as phone notifications).
-# Messages, comments and mentions also arrive instantly once webhooks are on (Instagram → ⋯ → Instant notifications).
-# GitHub may start a scheduled run a few minutes late.
+#
+# GitHub only starts scheduled runs a few times a day, so this job doesn't rely on the schedule:
+# one run stays on for about 5 h 40 min, calling the scheduler every 10 minutes, then starts the next run
+# itself. The schedule below is only a backstop in case the chain ever stops. Only one run is active at a time.
+# (The repository is public, so these minutes are free.)
 name: instagram-scheduler
 on:
   schedule:
-    - cron: '*/10 * * * *'
+    - cron: '23 */3 * * *'
   workflow_dispatch:
-permissions: {}
+concurrency:
+  group: instagram-scheduler
+  cancel-in-progress: false
+permissions:
+  actions: write
 jobs:
   due:
     runs-on: ubuntu-latest
-    timeout-minutes: 3
+    timeout-minutes: 355
     steps:
-      - name: Publish due posts and check for new activity
-        run: curl -sS --max-time 90 "https://cielafrica.com/api/hq?route=ig-cron" || true
+      - name: Publish due posts and check for new activity, every 10 minutes
+        run: |
+          end=$((SECONDS + 340 * 60))
+          while [ $SECONDS -lt $end ]; do
+            curl -sS --max-time 90 -o /dev/null -w "%{http_code} $(date -u +%H:%M)\n" "https://cielafrica.com/api/hq?route=ig-cron" || true
+            sleep 600
+          done
+      - name: Start the next run
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run instagram.yml --ref main -R "$GITHUB_REPOSITORY"

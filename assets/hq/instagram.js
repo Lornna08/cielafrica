@@ -143,7 +143,15 @@
   /* the auto-post lane a design is in: reels shown on the grid share the grid's queue (you get a reminder for those) */
   var laneOf = function (p) { if (p.kind === 'story') return 'story'; if (p.kind === 'reel') return p.videoUrl ? (p.shareToFeed === false ? 'reel' : 'grid') : ''; return p.kind === 'highlight' ? '' : 'grid'; };
   var inGrid = function (p) { return tabOf(p) === 'grid' || (p.kind === 'reel' && p.videoUrl && p.shareToFeed !== false); };
-  var gridTimes = function (a) { return [a.time || '19:00'].concat(a.twice && a.time2 ? [a.time2] : []).sort(); };
+  var gridTimes = function (a) { return (a.times && a.times.length ? a.times.slice() : [a.time || '19:00'].concat(a.twice && a.time2 ? [a.time2] : [])).sort(); };
+  /* a bottom sheet on a phone: drag the handle or the title bar down to close it */
+  function dragClose(m) {
+    var p = m.querySelector('.igk-modal__p'), y0 = null, dy = 0;
+    var grab = function (e) { return e.target.closest('.pl-grab, .pl-sh') && !e.target.closest('button'); };
+    m.addEventListener('touchstart', function (e) { if (!grab(e) || window.innerWidth > 620) return; y0 = e.touches[0].clientY; dy = 0; p.style.transition = 'none'; }, { passive: true });
+    m.addEventListener('touchmove', function (e) { if (y0 === null) return; dy = Math.max(0, e.touches[0].clientY - y0); p.style.transform = 'translateY(' + dy + 'px)'; }, { passive: true });
+    m.addEventListener('touchend', function () { if (y0 === null) return; y0 = null; p.style.transition = 'transform .2s'; if (dy > 90) { p.style.transform = 'translateY(100%)'; setTimeout(function () { m.remove(); }, 180); } else p.style.transform = ''; });
+  }
   /* tm (optional) gets each design's time of day */
   function autoDates(items, which, tm) {
     var a = AU.a, out = {}, L = LANE[which]; tm = tm || {}; if (!a || !L || !a[L[0]]) return out;
@@ -330,6 +338,26 @@
       if (!S.kicked) { S.kicked = 1; api('cron').catch(function () { }); }   /* publish anything due while the admin is open */
     }).catch(function (e) { b.querySelector('#igBody').innerHTML = '<div class="igk-card"><div class="igk-card__b"><p>' + esc(e.message) + '</p></div></div>'; });
   }
+  /* pull down from the top of any Instagram page to refresh it, as in the Instagram app (the installed app has no reload button) */
+  (function () {
+    var y0 = null, dy = 0, ring = null, busy = false, LIM = 78;
+    var top = function () { var sc = document.querySelector('.a-app'); return Math.max(window.scrollY || 0, document.scrollingElement ? document.scrollingElement.scrollTop : 0, sc ? sc.scrollTop : 0); };
+    var ok = function (e) { return A.S.section === 'instagram' && !busy && !document.querySelector('.igk-modal, .modal, .igv, .igl, .igr') && !document.body.classList.contains('igr-on') && !document.body.classList.contains('igx-selon') && !(e.target.closest && e.target.closest('input, textarea, select, [draggable="true"], .igx-g--drag')) && top() <= 0; };
+    var show = function () { if (!ring) { ring = document.createElement('div'); ring.className = 'ig-ptr'; ring.innerHTML = '<i></i>'; document.body.appendChild(ring); } return ring; };
+    document.addEventListener('touchstart', function (e) { if (e.touches.length === 1 && ok(e)) { y0 = e.touches[0].clientY; dy = 0; } else y0 = null; }, { passive: true });
+    document.addEventListener('touchmove', function (e) {
+      if (y0 === null) return; var d = e.touches[0].clientY - y0; if (d <= 0 || top() > 0) { if (ring) ring.style.opacity = 0; dy = 0; return; }
+      dy = Math.min(140, d * .5); var r = show(); r.style.transition = 'none'; r.style.opacity = Math.min(1, dy / 40); r.style.transform = 'translate(-50%,' + dy + 'px) rotate(' + dy * 3 + 'deg)'; r.classList.toggle('is-go', dy >= LIM);
+    }, { passive: true });
+    document.addEventListener('touchend', function () {
+      if (y0 === null) return; y0 = null; if (!ring) return; var r = ring;
+      if (dy < LIM) { r.style.transition = 'transform .2s, opacity .2s'; r.style.transform = 'translate(-50%,0)'; r.style.opacity = 0; return; }
+      busy = true; r.style.transition = 'transform .2s'; r.style.transform = 'translate(-50%,60px)'; r.classList.add('is-spin');
+      S.prof = S.media = S.tagged = S.reels = S.after = S.st = null; S.feedAll = S.feedR = S.feed = null; S.fresh = Date.now(); PL.at = 0; AU.at = 0;
+      try { var h = (location.hash || '').replace(/^#instagram\/?/, '').split('/'); render(h[0] || '', h.slice(1).join('/')); } catch (err) { location.reload(); }
+      setTimeout(function () { r.style.transition = 'transform .25s, opacity .25s'; r.style.transform = 'translate(-50%,0)'; r.style.opacity = 0; r.classList.remove('is-spin', 'is-go'); busy = false; }, 900);
+    });
+  })();
   /* phone: five tabs along the bottom like the Instagram app; Create, Activity, Messages and the Ciel Admin bell
      along the top (Ciel Admin's own header is hidden on phones while Instagram is open, its menu is the ☰ here) */
   var MBOT = [['feed', 'Home', 'home'], ['search', 'Search', 'search'], ['reels', 'Reels', 'reels'], ['planner', 'Planner', 'cal'], ['profile', 'Profile', 'user']];
@@ -559,33 +587,56 @@
      arranged the way it will post. Hold and drag to reorder. */
   var PT = { tab: 'grid', filter: 'open' };
   function t12(v) { var x = String(v || '').split(':'), h = +x[0], m = x[1] || '00'; return (h % 12 || 12) + ':' + m + (h < 12 ? ' am' : ' pm'); }
-  function autoControls(box, items) {
-    var a = AU.a || { on: false, time: '19:00', twice: false, time2: '12:00', stories: false, storyTime: '12:00', reels: false, reelTime: '18:00', reelEvery: 3 };
+  /* the Auto-post sheet: changes are kept here until Save, so a half-set day of times never goes live */
+  function autoControls(box, items, done) {
+    var a0 = AU.a || { on: false, time: '19:00', twice: false, time2: '12:00', stories: false, storyTime: '12:00', reels: false, reelTime: '18:00', reelEvery: 3 };
+    var D = box._d || (box._d = { on: !!a0.on, times: gridTimes(a0).slice(), reels: !!a0.reels, reelTime: a0.reelTime || '18:00', reelEvery: +a0.reelEvery || 3, stories: !!a0.stories, storyTime: a0.storyTime || '12:00', reelStory: a0.reelStory !== false });
     var next = function (which) {
       var tm = {}, dd = autoDates(items, which, tm), ids = Object.keys(dd).sort(function (x, y) { return (dd[x] + tm[x]) < (dd[y] + tm[y]) ? -1 : 1; }), p = ids[0] && items.filter(function (x) { return x.id === ids[0]; })[0];
-      var r = ids.filter(function (id) { return items.some(function (x) { return x.id === id && x.kind === 'reel'; }); })[0], rp = r && items.filter(function (x) { return x.id === r; })[0];
-      return (p ? 'Next: <b>' + esc(p.title || 'design') + '</b> · ' + dayLabel(dd[ids[0]]) + ' at ' + t12(tm[ids[0]]) + ' · ' + ids.length + ' in the queue.' : 'Nothing left in the queue.') + (rp && rp !== p ? ' Next reel reminder: <b>' + esc(rp.title || 'reel') + '</b> · ' + dayLabel(dd[r]) + ' at ' + t12(tm[r]) + '.' : '');
+      return p ? 'Next: <b>' + esc(p.title || 'design') + '</b> · ' + dayLabel(dd[ids[0]]) + ' at ' + t12(tm[ids[0]]) + ' · ' + ids.length + ' in the queue.' : 'Nothing left in the queue.';
     };
-    var row = function (id, on, label, tid, time, extra) { return '<label class="igq-aur"><span class="igq-sw"><input type="checkbox" id="' + id + '"' + (on ? ' checked' : '') + '><i></i></span><span>' + label + '</span>' + (extra || '') + '<input type="time" id="' + tid + '" value="' + esc(time) + '"></label>'; };
-    var every = '<select id="igAuRE" aria-label="How often">' + [[1, 'every day'], [2, 'every 2 days'], [3, 'every 3 days'], [4, 'every 4 days'], [7, 'once a week']].map(function (o) { return '<option value="' + o[0] + '"' + (+a.reelEvery === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select>';
-    var times = '<select id="igAuN" aria-label="How many a day"><option value="1"' + (a.twice ? '' : ' selected') + '>1 a day</option><option value="2"' + (a.twice ? ' selected' : '') + '>2 a day</option></select><span>at</span>';
-    box.innerHTML = '<div class="igq-auto' + (a.on || a.stories || a.reels ? ' is-on' : '') + '"><div class="igq-auh"><span class="igq-aui">' + IC.clock + '</span><div><b>Auto-post</b><small>In the order below. Paused ones are skipped.</small></div></div>' +
-      row('igAuOn', a.on, 'Grid,', 'igAuT', a.time, times) + (a.twice ? '<label class="igq-aur igq-aur--2"><span class="igq-sw igq-sw--ph"></span><span>and at</span><input type="time" id="igAuT2" value="' + esc(a.time2 || '12:00') + '"></label>' : '') +
-      (a.on ? '<p class="igq-aun">' + next('grid') + ' Reels in the grid aren’t posted for you: you get a reminder when it’s their turn.</p>' : '') +
-      row('igAuR', a.reels, 'Reels not on the grid: remind me', 'igAuRT', a.reelTime || '18:00', every + '<span>at</span>') + (a.reels ? '<p class="igq-aun">' + next('reel') + '</p>' : '') +
-      row('igAuS', a.stories, 'Stories, daily at', 'igAuST', a.storyTime) + (a.stories ? '<p class="igq-aun">' + next('story') + ' Stories with a poll, quiz or question sticker aren’t auto-posted: post those from the Instagram app.</p>' : '') +
-      '<label class="igq-aur"><span class="igq-sw"><input type="checkbox" id="igAuRS"' + (a.reelStory !== false ? ' checked' : '') + '><i></i></span><span>Share each reel to stories the day it goes up</span></label>' + '</div>';
+    var sw = function (id, on) { return '<span class="igq-sw"><input type="checkbox" id="' + id + '"' + (on ? ' checked' : '') + '><i></i></span>'; };
+    var tin = function (id, v, lab) { return '<label class="au-t"><span>' + lab + '</span><input type="time" id="' + id + '" value="' + esc(v) + '"></label>'; };
+    var every = '<select id="igAuRE" aria-label="How often">' + [[1, 'Every day'], [2, 'Every 2 days'], [3, 'Every 3 days'], [4, 'Every 4 days'], [7, 'Once a week']].map(function (o) { return '<option value="' + o[0] + '"' + (D.reelEvery === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select>';
+    var n = D.times.length, saved = AU.a && AU.a.on === D.on && JSON.stringify(gridTimes(AU.a)) === JSON.stringify(D.times.slice().sort());
+    box.innerHTML = '<div class="igq-auto au2">' +
+      '<section class="au-s"><label class="au-h">' + sw('igAuOn', D.on) + '<span><b>Grid posts</b><small>Photos and carousels go out by themselves. Reels in the grid get a reminder.</small></span></label>' +
+      (D.on ? '<div class="au-c"><div class="au-n"><span>Posts a day</span><div class="au-step"><button type="button" data-n="-1" aria-label="Fewer"' + (n <= 1 ? ' disabled' : '') + '>−</button><b>' + n + '</b><button type="button" data-n="1" aria-label="More"' + (n >= 10 ? ' disabled' : '') + '>+</button></div></div>' +
+        '<div class="au-ts">' + D.times.map(function (t, i) { return tin('igAuT' + i, t, n > 1 ? 'Post ' + (i + 1) : 'At'); }).join('') + '</div>' +
+        (saved ? '<p class="igq-aun">' + next('grid') + '</p>' : '') + '</div>' : '') + '</section>' +
+      '<section class="au-s"><label class="au-h">' + sw('igAuR', D.reels) + '<span><b>Reels not on the grid</b><small>A reminder when it’s their turn.</small></span></label>' +
+      (D.reels ? '<div class="au-c"><div class="au-ts"><label class="au-t"><span>How often</span>' + every + '</label>' + tin('igAuRT', D.reelTime, 'At') + '</div></div>' : '') + '</section>' +
+      '<section class="au-s"><label class="au-h">' + sw('igAuS', D.stories) + '<span><b>Stories</b><small>One a day. Ones with a poll, quiz or question sticker are left for you.</small></span></label>' +
+      (D.stories ? '<div class="au-c"><div class="au-ts">' + tin('igAuST', D.storyTime, 'Daily at') + '</div></div>' : '') + '</section>' +
+      '<section class="au-s"><label class="au-h">' + sw('igAuRS', D.reelStory) + '<span><b>Share each reel to stories</b><small>The day it goes up.</small></span></label></section>' +
+      '</div><div class="au-foot"><button type="button" class="pl-btn" data-x>Cancel</button><button type="button" class="pl-btn pl-btn--p" data-save>Save</button></div>';
     var v = function (s) { return box.querySelector(s); };
-    var save = function () { api('auto-save', { on: v('#igAuOn').checked, time: v('#igAuT').value, twice: v('#igAuN').value === '2', time2: v('#igAuT2') ? v('#igAuT2').value : (a.time2 || '12:00'), reels: v('#igAuR').checked, reelTime: v('#igAuRT').value, reelEvery: +v('#igAuRE').value, stories: v('#igAuS').checked, storyTime: v('#igAuST').value, reelStory: v('#igAuRS').checked }).then(function (r) { AU.a = r.auto; AU.at = Date.now(); H.toast(r.auto.on || r.auto.stories || r.auto.reels ? 'Auto-post is on' : 'Auto-post is off', 'ok'); kitChange(true); autoControls(box, items); }, function (e) { H.toast(e.message, 'err'); }); };
-    box.querySelectorAll('input, select').forEach(function (x) { x.onchange = save; });
+    var read = function () {
+      D.on = v('#igAuOn').checked; D.reels = v('#igAuR').checked; D.stories = v('#igAuS').checked; D.reelStory = v('#igAuRS').checked;
+      D.times = D.times.map(function (t, i) { var x = v('#igAuT' + i); return x && x.value || t; });
+      if (v('#igAuRT')) D.reelTime = v('#igAuRT').value || D.reelTime; if (v('#igAuRE')) D.reelEvery = +v('#igAuRE').value; if (v('#igAuST')) D.storyTime = v('#igAuST').value || D.storyTime;
+    };
+    /* a new slot goes after the last one, two hours later (or earlier if that runs past midnight) */
+    var add = function () { var s = D.times.slice().sort(), last = s[s.length - 1] || '09:00', h = +last.slice(0, 2), m = last.slice(3), t = (h + 2 <= 23 ? h + 2 : Math.max(0, h - 2)), x = (t < 10 ? '0' : '') + t + ':' + m; while (D.times.indexOf(x) > -1 && t < 23) { t++; x = (t < 10 ? '0' : '') + t + ':' + m; } D.times.push(x); };
+    box.querySelectorAll('[data-n]').forEach(function (b) { b.onclick = function () { read(); if (+b.getAttribute('data-n') > 0) { if (D.times.length < 10) add(); } else if (D.times.length > 1) D.times.pop(); autoControls(box, items, done); }; });
+    ['#igAuOn', '#igAuR', '#igAuS'].forEach(function (s) { v(s).onchange = function () { read(); autoControls(box, items, done); }; });
+    v('[data-save]').onclick = function () {
+      read(); var ts = D.times.filter(function (t, i, l) { return /^\d\d:\d\d$/.test(t) && l.indexOf(t) === i; }).sort();
+      if (D.on && ts.length < D.times.length) return H.toast('Two posts are set for the same time. Change one of them.', 'err');
+      var btn = v('[data-save]'); btn.disabled = true; btn.textContent = 'Saving…';
+      api('auto-save', { on: D.on, times: ts, time: ts[0], twice: ts.length > 1, time2: ts[1] || ts[0], reels: D.reels, reelTime: D.reelTime, reelEvery: D.reelEvery, stories: D.stories, storyTime: D.storyTime, reelStory: D.reelStory }).then(function (r) {
+        AU.a = r.auto; AU.at = Date.now(); H.toast(r.auto.on || r.auto.stories || r.auto.reels ? 'Saved. Auto-post is on' : 'Saved. Auto-post is off', 'ok'); kitChange(true); if (done) done();
+      }, function (e) { btn.disabled = false; btn.textContent = 'Save'; H.toast(e.message, 'err'); });
+    };
   }
   /* the auto-post line at the top of the Planner: what's on, then Change opens the switches */
   function autoPanel(box, items) {
     var a = AU.a || {}, on = [a.on ? 'grid ' + gridTimes(a).map(t12).join(' & ') : '', a.reels ? 'reel reminders every ' + ((+a.reelEvery || 3) === 1 ? 'day' : (+a.reelEvery === 7 ? 'week' : (+a.reelEvery || 3) + ' days')) + ' ' + t12(a.reelTime || '18:00') : '', a.stories ? 'stories daily ' + t12(a.storyTime) : ''].filter(Boolean);
     box.innerHTML = '<div class="pl-auto' + (on.length ? ' is-on' : '') + '"><span class="pl-auto__i">' + IC.clock + '</span><div><b>Auto-post ' + (on.length ? 'is on' : 'is off') + '</b><small>' + (on.length ? esc(on.join(' · ')) : 'Turn it on and designs go out by themselves, in the order below.') + '</small></div><button class="pl-btn" type="button" data-auto>' + (on.length ? 'Change' : 'Set up') + '</button></div>';
     box.querySelector('[data-auto]').onclick = function () {
-      var m = H.modal('<div class="pl-sheet pl-sheet--auto"><div class="pl-sh"><h3>Auto-post</h3><button class="pl-x" data-x aria-label="Close">' + IC.x + '</button></div><div id="plAu"></div></div>'); m.classList.add('pl-m');
-      autoControls(m.querySelector('#plAu'), items);
+      var m = H.modal('<div class="pl-sheet pl-sheet--auto"><i class="pl-grab" aria-hidden="true"></i><div class="pl-sh"><h3>Auto-post</h3><button class="pl-x" data-x aria-label="Close">' + IC.x + '</button></div><div id="plAu"></div></div>'); m.classList.add('pl-m');
+      autoControls(m.querySelector('#plAu'), items, function () { m.remove(); });
+      dragClose(m);
     };
   }
   function planner(el) {
@@ -692,8 +743,8 @@
       rows.sort(function (x, y) { return x.t - y.t; }); rows = rows.slice(0, 16);
       var sig = JSON.stringify(rows.map(function (r) { return [r.id, r.when, r.st]; })); if (pq.getAttribute('data-sig') === sig) return; pq.setAttribute('data-sig', sig);
       var LN = { grid: 'Post', reel: 'Reel', story: 'Story' };
-      pq.innerHTML = '<div class="pl-next"><div class="pl-nh"><b>Up next</b><small>' + (rows.length ? 'scheduled, drafts and auto-post, by date' : '') + '</small></div>' + (rows.length ? '<div class="pl-nr">' + rows.map(function (r) {
-        return '<button class="pl-nc pl-nc--' + r.lane + (r.st === 'failed' ? ' is-fail' : '') + '" data-' + r.k + '="' + esc(r.id) + '"><span class="pl-ni">' + (r.img ? (r.vid ? '<video src="' + esc(r.img) + '#t=0.5" muted playsinline preload="metadata"></video>' : '<img src="' + esc(r.img) + '" alt="" loading="lazy" decoding="async">') : IC.img) + '<em>' + LN[r.lane] + '</em></span><b>' + esc(r.when) + '</b><small>' + (r.st === 'remind' ? 'Reminder · post it yourself' : r.st === 'auto' ? 'Auto-post' : r.st === 'failed' ? 'Tap to see why' : STATUS[r.st] ? STATUS[r.st][0] : 'Draft') + '</small></button>';
+      pq.innerHTML = '<div class="pl-next"><div class="pl-nh"><b>Up next</b><small>' + (rows.length ? 'scheduled, drafts and auto-post, by date' : '') + '</small></div>' + (rows.length ? '<div class="pl-nr">' + rows.map(function (r, i) {
+        return '<button class="pl-nc pl-nc--' + r.lane + (r.st === 'failed' ? ' is-fail' : '') + '" data-' + r.k + '="' + esc(r.id) + '"><span class="pl-ni">' + (r.img ? (r.vid ? '<video src="' + esc(r.img) + '#t=0.5" muted playsinline preload="metadata"></video>' : '<img src="' + esc(r.img) + '" alt="" decoding="async"' + (i > 5 ? ' loading="lazy"' : '') + '>') : IC.img) + '<em>' + LN[r.lane] + '</em></span><b>' + esc(r.when) + '</b><small>' + (r.st === 'remind' ? 'Reminder · post it yourself' : r.st === 'auto' ? 'Auto-post' : r.st === 'failed' ? 'Tap to see why' : STATUS[r.st] ? STATUS[r.st][0] : 'Draft') + '</small></button>';
       }).join('') + '</div>' : '<p class="pl-empty">Nothing scheduled yet. Tap a design below to post it or schedule it, or turn on auto-post.</p>') + '</div>';
       bindPosts(pq); bindDesigns(pq, designs || []);
     };
