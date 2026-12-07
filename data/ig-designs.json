@@ -1,5 +1,5 @@
 {
- "v": 85,
+ "v": 86,
  "note": "Ready-made Ciel Africa designs. They appear in Ciel Admin → Instagram → Planner; edits there are saved separately and win over this file.",
  "items": [
   {
@@ -4398,54 +4398,66 @@
   {
    "id": "b-s-ad-brand",
    "kind": "story",
-   "title": "Ad story · Small business. Big-brand website. (Nomad & Clay site and phone)",
+   "title": "Ad story · Dress your business like it’s already famous. (Nomad & Clay site and phone)",
    "src": [
-    "/assets/ig/s/ad-brand3.jpg"
+    "/assets/ig/s/ad-famous.jpg"
    ],
    "thumb": [
-    "/assets/ig/t/s-ad-brand3.jpg"
+    "/assets/ig/t/s-ad-famous.jpg"
    ],
    "seq": 226
   },
   {
    "id": "b-s-ad-stay",
    "kind": "story",
-   "title": "Ad story · Guests book in two taps (The Linden boutique hotel, site and phone)",
+   "title": "Ad story · Empty rooms don’t pay rent. (The Linden hotel booking, site and phone)",
    "src": [
-    "/assets/ig/s/ad-stay2.jpg"
+    "/assets/ig/s/ad-rooms.jpg"
    ],
    "thumb": [
-    "/assets/ig/t/s-ad-stay2.jpg"
+    "/assets/ig/t/s-ad-rooms.jpg"
    ],
    "seq": 227
   },
   {
    "id": "b-s-ad-wild",
    "kind": "story",
-   "title": "Ad story · Look world-class online (Kilima safari camps, site and two phones)",
+   "title": "Ad story · They fell in love before they landed. (Kilima safari camps, site and two phones)",
    "src": [
-    "/assets/ig/s/ad-wild2.jpg"
+    "/assets/ig/s/ad-landed.jpg"
    ],
    "thumb": [
-    "/assets/ig/t/s-ad-wild2.jpg"
+    "/assets/ig/t/s-ad-landed.jpg"
    ],
    "seq": 228
   },
   {
    "id": "b-r-ad-lumen",
    "kind": "reel",
-   "title": "Ad reel · Lumen jewellery: the store comes alive, a ring is engraved and added to bag, paid by M-Pesa, the order lands live in the owner’s dashboard",
-   "caption": "Look expensive from day one. ✨\n\nWhile customers browse, pick a size, add an engraving and pay with M-Pesa on their phone, you watch it all happen live in your own dashboard: every tap, every order, every shilling.\n\nLumen is a jewellery store concept we designed: a premium online shop with M-Pesa checkout and a live admin built in.\n\n🌐 https://cielafrica.com\n✉️ hello@cielafrica.com\n📞 +254117959105\n\n#CielAfrica #WebDesignKenya #PortfolioWebsite #NairobiPhotographer #KenyanCreatives #CreativesKE #MPesa #NairobiBusiness",
-   "video": "/assets/ig/r/ad-lumen2.mp4",
+   "title": "Ad reel · 2:14 a.m. Nairobi is asleep… You were asleep. Your website wasn’t. (Lumen jewellery, store and owner dashboard)",
+   "caption": "2:14 a.m. Nairobi is asleep. 🌙\n\nSomeone, somewhere, falls for your ring. Picks a size. Types a name to engrave. Pays in four digits.\n\nYou were asleep. Your website wasn’t.\n\nA store that sells while you rest, takes M-Pesa without a single phone call, and shows you every order the moment it lands.\n\n🌐 https://cielafrica.com\n✉️ hello@cielafrica.com\n📞 +254117959105\n\n#CielAfrica #WebDesignKenya #PortfolioWebsite #NairobiPhotographer #KenyanCreatives #CreativesKE #MPesa #NairobiBusiness",
+   "video": "/assets/ig/r/ad-2am.mp4",
    "src": [
-    "/assets/ig/r/ad-lumen2-cover.jpg"
+    "/assets/ig/r/ad-2am-cover.jpg"
    ],
    "thumb": [
-    "/assets/ig/t/r-ad-lumen2-cover.jpg"
+    "/assets/ig/t/r-ad-2am-cover.jpg"
    ],
    "seq": 229,
    "shareToFeed": true,
-   "dur": 16.0
+   "dur": 17.5
+  },
+  {
+   "id": "b-s-ad-judged",
+   "kind": "story",
+   "title": "Ad story · They judged you in 0.05 seconds. Make it a yes. (restaurant, salon and tailor sites on three phones)",
+   "src": [
+    "/assets/ig/s/ad-judged.jpg"
+   ],
+   "thumb": [
+    "/assets/ig/t/s-ad-judged.jpg"
+   ],
+   "seq": 230
   }
  ],
  "retired": [
