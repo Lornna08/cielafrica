@@ -1,5 +1,5 @@
 {
- "v": 97,
+ "v": 98,
  "note": "Ready-made Ciel Africa designs. They appear in Ciel Admin → Instagram → Planner; edits there are saved separately and win over this file.",
  "items": [
   {
@@ -4455,7 +4455,7 @@
    "thumb": [
     "/assets/ig/t/r-ad-hush-cover.jpg"
    ],
-   "seq": 0.05,
+   "seq": 240,
    "shareToFeed": true,
    "dur": 21.6
   }
