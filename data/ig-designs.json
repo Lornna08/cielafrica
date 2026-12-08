@@ -1,5 +1,5 @@
 {
- "v": 112,
+ "v": 113,
  "note": "Ready-made Ciel Africa designs. They appear in Ciel Admin → Instagram → Planner; edits there are saved separately and win over this file.",
  "items": [
   {
@@ -4744,6 +4744,21 @@
     "/assets/ig/p/fun-09.jpg"
    ],
    "seq": 262
+  },
+  {
+   "id": "b-p-idea-47",
+   "kind": "post",
+   "title": "47 unfinished projects and another idea",
+   "caption": "I may look normal, but I have 47 unfinished projects… and another idea. 💡\n\nBe honest, what number are you on? 👇\n\nWe can’t stop the ideas coming (and we wouldn’t want to). But we can help you finish one. Send us the project that keeps you up at night, and we’ll turn it into a website, app or online shop that actually launches.\n\n🌐 https://cielafrica.com\n✉️ hello@cielafrica.com\n📞 +254117959105 · +254706549703\n\n#CielAfrica #EntrepreneurLife #NairobiBusiness #SmallBusinessKenya #WebDesignKenya #IdeasToLaunch",
+   "src": [
+    "/assets/ig/p/idea-47.jpg"
+   ],
+   "thumb": [
+    "/assets/ig/p/idea-47.jpg"
+   ],
+   "seq": 263,
+   "on": "2026-12-09",
+   "onTime": "08:30"
   }
  ],
  "retired": [
