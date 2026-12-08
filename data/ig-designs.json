@@ -1,5 +1,5 @@
 {
- "v": 110,
+ "v": 111,
  "note": "Ready-made Ciel Africa designs. They appear in Ciel Admin → Instagram → Planner; edits there are saved separately and win over this file.",
  "items": [
   {
@@ -4627,54 +4627,6 @@
     "/assets/ig/p/shade-12-v3.jpg"
    ],
    "seq": 253
-  },
-  {
-   "id": "b-p-xmas-23",
-   "kind": "post",
-   "title": "Christmas · Merry Christmas from Ciel Africa (gift tag + Wrap & Ribbon shop) · 23 Dec",
-   "caption": "Merry Christmas from Ciel Africa. 🎄\n\nMay every cart reach checkout, every order find its way home, and every business we built with this year get a well-earned rest.\n\nThank you for trusting us with your ideas in 2026. Here’s to an even bigger 2027.\n\n🌐 https://cielafrica.com\n✉️ hello@cielafrica.com\n📞 +254117959105 · +254706549703\n\n#MerryChristmas #CielAfrica #NairobiBusiness #WebDesignKenya #SmallBusinessKenya #SeasonsGreetings",
-   "src": [
-    "/assets/ig/p/xmas-23.jpg"
-   ],
-   "thumb": [
-    "/assets/ig/p/xmas-23.jpg"
-   ],
-   "seq": 254,
-   "on": "2026-12-23",
-   "onTime": "12:00"
-  },
-  {
-   "id": "b-s-xmas-23",
-   "kind": "story",
-   "title": "Christmas story · Out of office? Your website isn’t. · 23 Dec",
-   "caption": "",
-   "src": [
-    "/assets/ig/s/xmas-23.jpg"
-   ],
-   "thumb": [
-    "/assets/ig/t/s-xmas-23.jpg"
-   ],
-   "seq": 255,
-   "on": "2026-12-23",
-   "onTime": "09:00"
-  },
-  {
-   "id": "b-r-xmas-23",
-   "kind": "reel",
-   "title": "Christmas reel · Ciel Africa homepage in its Christmas best, with sound · 23 Dec",
-   "caption": "We decked our own halls. 🎄✨\n\nSnow on the homepage, lights on the menu and every project gift-wrapped. The Ciel Africa team wishes you a Merry Christmas and a Happy New Year.\n\nThank you for an amazing 2026. 🧡\n\n🎵 An original arrangement of the traditional carol “We Wish You a Merry Christmas”.\n\n🌐 https://cielafrica.com\n✉️ hello@cielafrica.com\n📞 +254117959105 · +254706549703\n\n#MerryChristmas #HappyNewYear #CielAfrica #WebDesignKenya #NairobiBusiness #SeasonsGreetings",
-   "video": "/assets/ig/r/xmas-ciel.mp4",
-   "src": [
-    "/assets/ig/r/xmas-ciel-cover.jpg"
-   ],
-   "thumb": [
-    "/assets/ig/t/r-xmas-ciel-cover.jpg"
-   ],
-   "seq": 256,
-   "shareToFeed": true,
-   "dur": 22.6,
-   "on": "2026-12-23",
-   "onTime": "18:00"
   }
  ],
  "retired": [
@@ -4712,7 +4664,10 @@
   "b-s-sc-ux-ab",
   "b-r-ad-lumen",
   "b-s-ad-judged",
-  "b-r-ad-hush"
+  "b-r-ad-hush",
+  "b-p-xmas-23",
+  "b-s-xmas-23",
+  "b-r-xmas-23"
  ],
  "pause": {
   "79": [
