@@ -333,6 +333,22 @@
   var installEv = null;
   window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); installEv = e; var b = document.getElementById('inst'); if (b) b.hidden = false; });
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('/hq-sw.js', { scope: '/admin' }).catch(function () { });
+  /* a style sheet that came through empty (a dropped connection, a half-published update) leaves a page unstyled:
+     check each of Ciel Admin's sheets once the page has loaded, and fetch any missing one again, fresh from the server */
+  function sheetOk(l) { try { return !!(l.sheet && l.sheet.cssRules && l.sheet.cssRules.length); } catch (e) { return true; } }
+  function healSheets(n) {
+    var bad = [].filter.call(document.querySelectorAll('link[rel="stylesheet"][href*="/assets/hq/"]'), function (l) { return !sheetOk(l); });
+    if (!bad.length) return;
+    bad.forEach(function (l) {
+      var href = l.getAttribute('href'), base = href.replace(/[?&]r=\d+/, '');
+      if (window.caches) caches.keys().then(function (ks) { ks.forEach(function (k) { if (/^hq-files/.test(k)) caches.open(k).then(function (c) { c.delete(base); c.delete(new URL(base, location.href).href); }); }); }).catch(function () { });
+      var nl = document.createElement('link'); nl.rel = 'stylesheet'; nl.href = base + (base.indexOf('?') < 0 ? '?' : '&') + 'r=' + Date.now();
+      nl.onload = function () { if (sheetOk(nl)) l.remove(); };
+      l.parentNode.insertBefore(nl, l.nextSibling);
+    });
+    if ((n || 0) < 2) setTimeout(function () { healSheets((n || 0) + 1); }, 4000);
+  }
+  if (document.readyState === 'complete') setTimeout(healSheets, 300); else window.addEventListener('load', function () { setTimeout(healSheets, 300); });
   if ('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message', function (ev) { var d = ev.data || {}; if (d.type === 'hq-go' && d.url) { var h = d.url.split('#')[1]; if (h) { if (location.hash === '#' + h) route(); else location.hash = h; } else location.hash = 'overview'; } });
   function standalone() { return (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone; }
   function isIOS() { return /iphone|ipad|ipod/i.test(navigator.userAgent); }

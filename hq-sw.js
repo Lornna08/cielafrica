@@ -2,7 +2,7 @@
    The app itself (the page, its scripts, styles and fonts) is kept on the device so Ciel Admin opens
    straight away, then quietly checks for a newer version in the background. Order, customer and
    message data is never stored here: it always comes live from the server (/api is never cached). */
-var SHELL = 'hq-shell-v1', FILES = 'hq-files-v1';
+var SHELL = 'hq-shell-v1', FILES = 'hq-files-v2';
 self.addEventListener('install', function () { self.skipWaiting(); });
 self.addEventListener('activate', function (e) {
   e.waitUntil(caches.keys().then(function (ks) { return Promise.all(ks.filter(function (k) { return /^hq-/.test(k) && k !== SHELL && k !== FILES; }).map(function (k) { return caches.delete(k); })); }).then(function () { return self.clients.claim(); }));
@@ -43,7 +43,14 @@ self.addEventListener('fetch', function (e) {
   if (/^\/api\//.test(u.pathname)) return;
   e.respondWith(caches.open(FILES).then(function (c) { return c.match(req).then(function (hit) {
     if (hit) return hit;
-    return fetch(req).then(function (r) { if (r.ok || r.type === 'opaque') c.put(req, r.clone()); return r; });
+    return fetch(req).then(function (r) {
+      /* keep a file only when it is really that file: a style sheet must arrive as CSS and a script as JavaScript
+         (a page or an error sent in its place during a publish would otherwise stay on the phone and break the app) */
+      var ct = (r.headers.get('content-type') || '').toLowerCase(), p = u.pathname;
+      var right = /\.css$/.test(p) ? ct.indexOf('text/css') >= 0 : /\.js$/.test(p) ? /javascript|ecmascript/.test(ct) : ct.indexOf('text/html') < 0;
+      if ((r.ok && !r.redirected && right) || r.type === 'opaque') c.put(req, r.clone());
+      return r;
+    });
   }); }));
 });
 self.addEventListener('push', function (e) {
