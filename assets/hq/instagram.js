@@ -128,6 +128,8 @@
     if (!n) return null; if (p.kind === 'story') return n === 1 ? 'story' : null;
     if (p.kind === 'post' || p.kind === 'carousel') return n > 1 ? 'carousel' : 'photo'; return null;
   }
+  /* a picture of a design as [site src, stored path]: a combined carousel keeps uploads in src as 'path:' + path */
+  var planSP = function (p, i) { var s0 = (p.src || [])[i] || ''; return /^path:/.test(s0) ? ['', s0.slice(5)] : [s0, (p.paths || [])[i] || '']; };
   /* where a design goes: 'grid' (photos and carousels), 'reel' (every reel; most also show on the grid when posted), 'story', or 'cover' (highlight covers and spare reel covers, set by hand) */
   var tabOf = function (p) { if (p.kind === 'story') return 'story'; if (p.kind === 'highlight' || (p.kind === 'reel' && !p.videoUrl)) return 'cover'; return p.kind === 'reel' ? 'reel' : 'grid'; };
   var postLane = function (x) { return x.type === 'story' ? 'story' : x.type === 'reel' ? 'reel' : 'grid'; };
@@ -188,7 +190,7 @@
       '<span class="igx-pb"><span class="igk-chip ' + s[1] + '">' + s[0] + (p.at && (p.status === 'scheduled' || p.status === 'paused') ? ' · ' + esc(when(p.at)) : '') + '</span>' + (p.error ? '<small>' + esc(p.error) + '</small>' : p.caption ? '<small>' + esc(p.caption.slice(0, 70)) + '</small>' : '') + '</span></button>';
   }
   function fromPlan(p) {
-    var t = planType(p) || 'photo', img = function (u, i) { return { plan: true, url: u, kind: 'image', src: (p.src || [])[i] || '', path: (p.paths || [])[i] || '' }; };
+    var t = planType(p) || 'photo', img = function (u, i) { var sp = planSP(p, i); return { plan: true, url: u, kind: 'image', src: sp[0], path: sp[1] }; };
     var media = t === 'reel' ? [{ plan: true, kind: 'video', url: p.videoUrl, src: p.video || '', path: p.videoPath || '' }] : (p.images || []).slice(0, 10).map(img);
     return { type: t, caption: p.kind === 'story' ? '' : (p.caption || ''), media: media, cover: t === 'reel' && p.images && p.images[0] ? img(p.images[0], 0) : null, planId: p.id, altText: '', collaborators: [], shareToFeed: p.shareToFeed !== false, audioName: p.audioName || '', at: null, status: 'draft' };
   }
@@ -741,6 +743,7 @@
       var n = ps.length, anyPosted = ps.some(function (p) { return p.status === 'posted'; }), anyOpen = ps.some(function (p) { return p.status !== 'posted'; }), anyPaused = ps.some(function (p) { return p.paused; });
       var m = H.modal('<div class="igx-sheet"><div class="igx-shh"><div><b>' + n + ' design' + (n > 1 ? 's' : '') + '</b></div></div><div class="igx-menu">' +
         (n === 1 && anyOpen && !ps[0].paused ? '<button data-m="from">Start auto-posting from this one</button>' : '') +
+        (canMerge(ps) ? '<button data-m="merge">Combine into one carousel</button>' : '') +
         (anyOpen ? '<button data-m="posted">Mark as posted</button>' : '') + (anyPosted ? '<button data-m="ready">Mark as not posted</button>' : '') +
         '<button data-m="pause">Pause (skip when auto-posting)</button>' + (anyPaused ? '<button data-m="resume">Resume</button>' : '') +
         '<button data-m="del" class="is-r">Delete from the planner</button><button data-x>Cancel</button></div></div>');
@@ -751,11 +754,37 @@
           var ids = ps.map(function (p) { return p.id; });
           var run = function (b, done) { H.toast('Saving…'); api('design-bulk', Object.assign({ ids: ids }, b)).then(function () { H.toast(done, 'ok'); PL.at = 0; selOff(); planItems(function (items) { designs = items; both(); }, true); }, function (e) { H.toast(e.message, 'err'); }); };
           if (a === 'from') { selOff(); startFrom(ps[0], function () { planItems(function (items) { designs = items; both(); }, true); }); }
+          if (a === 'merge') return mergeSheet(ps);
           if (a === 'posted' || a === 'ready') run({ status: a }, a === 'posted' ? n + ' marked as posted' : n + ' back to ready');
           if (a === 'pause' || a === 'resume') run({ paused: a === 'pause' }, a === 'pause' ? n + ' paused' : n + ' resumed');
           if (a === 'del') ask('Delete ' + n + ' design' + (n > 1 ? 's' : '') + ' from the planner? This can’t be undone.').then(function (ok) { if (ok) run({ del: true }, n + ' deleted'); });
         };
       });
+    }
+    /* feed posts (2 or more, not yet posted, 10 pictures at most) can become one carousel */
+    var picsOf = function (p) { return (p.thumbs && p.thumbs.length ? p.thumbs : p.images || []); };
+    function canMerge(ps) { return ps.length > 1 && ps.every(function (p) { return (p.kind === 'post' || p.kind === 'carousel') && p.status !== 'posted'; }); }
+    function mergeSheet(ps0) {
+      var ps = ps0.slice().sort(function (a, b) { return (+a.seq || 1e9) - (+b.seq || 1e9); });
+      var m = H.modal('<div class="igx-sheet igx-merge"><div class="igx-shh"><div><b>Combine into one carousel</b></div><button class="pl-x" data-x aria-label="Close">' + IC.x + '</button></div><div class="igx-mgb"></div></div>');
+      var body = m.querySelector('.igx-mgb');
+      function draw() {
+        var total = ps.reduce(function (t, p) { return t + picsOf(p).length; }, 0), over = total > 10;
+        body.innerHTML = '<p class="igx-mgt">Swipe order, left to right. The first picture is the cover, and the carousel takes its caption and its place in the queue. The ' + ps.length + ' separate posts leave the planner.</p>' +
+          '<div class="igx-mgl">' + ps.map(function (p, i) { var pics = picsOf(p);
+            return '<div class="igx-mgi"><div class="igx-mgp">' + pics.map(function (u) { return '<img src="' + esc(planThumb(u, p)) + '" alt="">'; }).join('') + '<em>' + (i + 1) + '</em></div>' +
+              '<small>' + esc(p.title || 'Post') + '</small><div class="igx-mga"><button data-l="' + i + '"' + (i ? '' : ' disabled') + ' aria-label="Move earlier">‹</button><button data-r="' + i + '"' + (i < ps.length - 1 ? '' : ' disabled') + ' aria-label="Move later">›</button></div></div>'; }).join('') + '</div>' +
+          '<p class="igx-mgn' + (over ? ' is-r' : '') + '">' + total + ' of 10 pictures' + (over ? ': Instagram allows 10 at most, so pick fewer.' : '') + '</p>' +
+          '<button class="pl-a pl-a--p igx-mgok"' + (over ? ' disabled' : '') + '>Combine ' + ps.length + ' posts</button>';
+        body.querySelectorAll('[data-l],[data-r]').forEach(function (b) { b.onclick = function () { var i = +(b.getAttribute('data-l') || b.getAttribute('data-r')), j = b.hasAttribute('data-l') ? i - 1 : i + 1; var t = ps[i]; ps[i] = ps[j]; ps[j] = t; draw(); }; });
+        body.querySelector('.igx-mgok').onclick = function () {
+          var btn = this; btn.disabled = true; btn.textContent = 'Combining…';
+          api('design-merge', { ids: ps.map(function (p) { return p.id; }) }).then(function () {
+            m.remove(); H.toast('Combined into one carousel', 'ok'); PL.at = 0; selOff(); planItems(function (items) { designs = items; both(); }, true);
+          }, function (e) { btn.disabled = false; btn.textContent = 'Combine ' + ps.length + ' posts'; H.toast(e.message, 'err'); });
+        };
+      }
+      draw();
     }
     var marks = function () { pd.querySelectorAll('[data-d],[data-dp]').forEach(function (t) { t.classList.toggle('is-sel', !!SEL.ids[t.getAttribute('data-d') || t.getAttribute('data-dp')]); }); };
     var stopSel = function () { if (!document.body.contains(el) && bar) { bar.remove(); bar = null; document.body.classList.remove('igx-selon'); window.removeEventListener('hashchange', stopSel); } };
@@ -1702,7 +1731,7 @@
             var pics = []; items.forEach(function (p) { (p.images || []).forEach(function (u, i) { pics.push({ p: p, u: u, i: i }); }); });
             var pm = H.modal('<div class="igx-pick"><div class="igx-sech"><h2>Pick a cover</h2><button class="igk-b igk-b--sm igk-b--ghost" data-x>✕</button></div><div class="igx-g igx-g--pick igx-g--tall">' + pics.map(function (x, k) { return '<button class="igx-t" data-k="' + k + '" style="aspect-ratio:9/16"><img src="' + esc(planThumb(x.u, x.p)) + '" alt="" loading="lazy"></button>'; }).join('') + '</div></div>');
             pm.classList.add('igx-pickm');
-            pm.querySelectorAll('[data-k]').forEach(function (t) { t.onclick = function () { var x = pics[+t.getAttribute('data-k')]; d.cover = { plan: true, kind: 'image', url: x.u, src: (x.p.src || [])[x.i] || '', path: (x.p.paths || [])[x.i] || '' }; d.thumbOffset = 0; pm.remove(); cover(); draw(); }; });
+            pm.querySelectorAll('[data-k]').forEach(function (t) { t.onclick = function () { var x = pics[+t.getAttribute('data-k')]; var sp = planSP(x.p, x.i); d.cover = { plan: true, kind: 'image', url: x.u, src: sp[0], path: sp[1] }; d.thumbOffset = 0; pm.remove(); cover(); draw(); }; });
           });
           if (c === 'file') { var inp = document.createElement('input'); inp.type = 'file'; inp.accept = 'image/*'; inp.onchange = function () { var f = inp.files && inp.files[0]; if (!f) return; msg('Uploading the cover…'); toJpegHQ(f, RATIO.reel).then(function (r) { return upload(r.file, r.name, function () { }).then(function (u) { d.cover = { kind: 'image', url: r.preview, path: u.path }; d.thumbOffset = 0; cover(); draw(); msg(''); }); }).catch(function (e) { msg((e && e.message) || 'Upload failed.', true); }); }; inp.click(); }
         };
