@@ -160,7 +160,10 @@
     var today = nboKey(Date.now()), last = a[L[1]], every = which === 'reel' ? (+a.reelEvery || 3) : 1, busy = {};
     var times = which === 'grid' ? gridTimes(a) : [a[L[2]] || '19:00'];
     (S.posts || []).forEach(function (x) { if ((x.type === 'story' ? 'story' : x.type === 'reel' && x.shareToFeed === false ? 'reel' : 'grid') !== which) return; var t = x.status === 'published' ? x.publishedAt : (x.status === 'scheduled' || x.status === 'processing') ? x.at : 0; if (t) { var k = nboKey(t); busy[k] = (busy[k] || 0) + 1; } });
-    var q = items.filter(function (p) { return p.status !== 'posted' && !p.paused && !p.remindedAt && !planFor(p.id) && planType(p) && laneOf(p) === which && !(which === 'story' && p.sticker); }).sort(function (x, y) { return planOrder(x) - planOrder(y); });
+    var open = function (p) { return p.status !== 'posted' && !p.paused && !p.remindedAt && !planFor(p.id) && planType(p) && laneOf(p) === which && !(which === 'story' && p.sticker); };
+    /* designs pinned to a date go out that day at their own time and take one of that day's slots */
+    items.forEach(function (p) { if (p.on && p.on >= today && open(p)) { busy[p.on] = (busy[p.on] || 0) + 1; out[p.id] = p.on; tm[p.id] = p.onTime || '09:00'; } });
+    var q = items.filter(function (p) { return open(p) && !(p.on && p.on >= today); }).sort(function (x, y) { return planOrder(x) - planOrder(y); });
     var d = new Date(today + 'T12:00:00Z'), done0 = 0;
     if (which === 'grid') done0 = a.feedDay === today ? (+a.feedN || 0) : (last === today ? 1 : 0);
     else if (last) { var nx = new Date(last + 'T12:00:00Z'); nx.setUTCDate(nx.getUTCDate() + every); if (nx > d) d = nx; }
