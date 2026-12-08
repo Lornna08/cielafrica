@@ -125,6 +125,7 @@
   function planType(p) {
     var n = (p.images || []).length;
     if (p.kind === 'reel') return p.videoUrl ? 'reel' : null;
+    if (p.kind === 'story' && p.videoUrl) return 'story';
     if (!n) return null; if (p.kind === 'story') return n === 1 ? 'story' : null;
     if (p.kind === 'post' || p.kind === 'carousel') return n > 1 ? 'carousel' : 'photo'; return null;
   }
@@ -183,7 +184,7 @@
     var img = p.thumbs && p.thumbs[0] || p.images && p.images[0], q = planFor(p.id), when = dates && dates[p.id];
     var chip = p.status === 'posted' ? ['Posted', 'igk-chip--g'] : q ? (STATUS[q.status] || STATUS.draft) : p.paused ? ['Paused', 'igk-chip--y'] : p.kind === 'reel' && p.remindedAt ? ['Post it', 'igk-chip--y'] : when ? [(p.kind === 'reel' ? '⏰ ' : '') + dayLabel(when), 'igk-chip--b'] : null;
     return '<button class="igx-t igx-t--d' + (p.paused ? ' is-paused' : '') + '" data-d="' + esc(p.id) + '" style="aspect-ratio:' + ratio + '">' + (img ? '<img src="' + esc(img) + '" alt="" decoding="async" draggable="false"' + (i > 11 ? ' loading="lazy"' : ' fetchpriority="high"') + '>' : '<span class="igx-noimg">' + IC.img + '<small>No picture yet</small></span>') +
-      (p.kind === 'reel' && p.videoUrl ? '<em>' + IC.reels + '</em>' : p.images && p.images.length > 1 ? '<em>' + IC.layers + '</em>' : '') + (p.sticker && p.status !== 'posted' ? '<span class="igx-stk" title="Needs a sticker in the Instagram app">' + IC.ig + '</span>' : '') +
+      ((p.kind === 'reel' || p.kind === 'story') && p.videoUrl ? '<em>' + IC.reels + '</em>' : p.images && p.images.length > 1 ? '<em>' + IC.layers + '</em>' : '') + (p.sticker && p.status !== 'posted' ? '<span class="igx-stk" title="Needs a sticker in the Instagram app">' + IC.ig + '</span>' : '') +
       (chip ? '<span class="igx-pc"><span class="igk-chip ' + chip[1] + '">' + esc(chip[0]) + '</span></span>' : '') +
       (!noDl && (p.images && p.images.length || p.videoUrl) ? '<span class="igx-tdl" data-dl role="button" tabindex="0" title="Download" aria-label="Download">' + IC.down + '</span>' : '') + '</button>';
   }
@@ -196,7 +197,7 @@
   }
   function fromPlan(p) {
     var t = planType(p) || 'photo', img = function (u, i) { var sp = planSP(p, i); return { plan: true, url: u, kind: 'image', src: sp[0], path: sp[1] }; };
-    var media = t === 'reel' ? [{ plan: true, kind: 'video', url: p.videoUrl, src: p.video || '', path: p.videoPath || '' }] : (p.images || []).slice(0, 10).map(img);
+    var media = t === 'reel' || (t === 'story' && p.videoUrl) ? [{ plan: true, kind: 'video', url: p.videoUrl, src: p.video || '', path: p.videoPath || '' }] : (p.images || []).slice(0, 10).map(img);
     return { type: t, caption: p.kind === 'story' ? '' : (p.caption || ''), media: media, cover: t === 'reel' && p.images && p.images[0] ? img(p.images[0], 0) : null, planId: p.id, altText: '', collaborators: [], shareToFeed: p.shareToFeed !== false, audioName: p.audioName || '', at: null, status: 'draft' };
   }
   /* a reel shared as a story: the same video, no caption; it is linked to the reel's design as "<id>#story" */
@@ -258,7 +259,7 @@
       (posted ? '<button data-a="unpost">' + IC.x + '<span>Mark as not posted</span></button>' : '<button data-a="posted">' + IC.check + '<span>Mark as posted</span></button>');
     var m = menu ? H.modal('<div class="igx-sheet"><div class="igx-shh"><div><b>' + esc(p.title || kind) + '</b></div></div><div class="igx-menu pl-lm">' + main.replace(/ class="pl-a( pl-a--p)?"/g, '') + more + '<button data-x>Cancel</button></div></div>') :
   H.modal('<div class="pl-sheet pl-ds"><div class="pl-sh"><div><h3>' + esc(p.title || kind) + '</h3><small>' + esc(kind) + (p.images && p.images.length > 1 ? ' · ' + p.images.length + ' pictures' : '') + '</small></div><button class="pl-x" data-x aria-label="Close">' + IC.x + '</button></div>' +
-      '<div class="pl-dsb"><div class="pl-dsp' + (tall ? ' is-tall' : '') + '"' + (imgT && imgT !== img ? ' style="background:url(' + esc(imgT) + ') center/cover"' : '') + '>' + (img ? '<img src="' + esc(img) + '" alt="" decoding="async">' : '<span>' + IC.img + '</span>') + (p.kind === 'reel' && p.videoUrl ? '<em>' + IC.reels + '</em>' : p.images && p.images.length > 1 ? '<em>' + IC.layers + '</em>' : '') + '</div>' +
+      '<div class="pl-dsb"><div class="pl-dsp' + (tall ? ' is-tall' : '') + '"' + (imgT && imgT !== img ? ' style="background:url(' + esc(imgT) + ') center/cover"' : '') + '>' + (img ? '<img src="' + esc(img) + '" alt="" decoding="async">' : '<span>' + IC.img + '</span>') + ((p.kind === 'reel' || p.kind === 'story') && p.videoUrl ? '<em>' + IC.reels + '</em>' : p.images && p.images.length > 1 ? '<em>' + IC.layers + '</em>' : '') + '</div>' +
       '<div class="pl-dsi"><span class="pl-st pl-st--' + state[1] + '">' + esc(state[0]) + '</span>' +
       (p.note && !posted ? '<p class="pl-stk">' + IC.ig + '<span><b>Finish in the Instagram app:</b> ' + esc(p.note) + '</span></p>' : '') +
       (p.caption ? '<p class="pl-cap">' + esc(p.caption) + '</p>' : '<p class="pl-cap pl-cap--e">No caption.</p>') +

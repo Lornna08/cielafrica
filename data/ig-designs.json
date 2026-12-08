@@ -1,5 +1,5 @@
 {
- "v": 115,
+ "v": 116,
  "note": "Ready-made Ciel Africa designs. They appear in Ciel Admin → Instagram → Planner; edits there are saved separately and win over this file.",
  "items": [
   {
@@ -4759,6 +4759,127 @@
    "seq": 263,
    "on": "2026-12-09",
    "onTime": "08:30"
+  },
+  {
+   "id": "b-s-s2-kiln",
+   "kind": "story",
+   "title": "Story · Shaped by hand, sold while you sleep. (Kiln & Co., a handmade ceramics shop)",
+   "caption": "",
+   "seq": 264,
+   "src": [
+    "/assets/ig/s/s2-kiln.jpg"
+   ],
+   "thumb": [
+    "/assets/ig/s/s2-kiln.jpg"
+   ]
+  },
+  {
+   "id": "b-s-s2-packd",
+   "kind": "story",
+   "title": "Story · Moving is stressful. Booking shouldn’t be. (PACKD, a moving company (video))",
+   "caption": "",
+   "seq": 265,
+   "src": [
+    "/assets/ig/s/s2-packd-cover.jpg"
+   ],
+   "thumb": [
+    "/assets/ig/s/s2-packd-cover.jpg"
+   ],
+   "video": "/assets/ig/s/s2-packd.mp4",
+   "dur": 10.0
+  },
+  {
+   "id": "b-s-s2-folio",
+   "kind": "story",
+   "title": "Story · Lost in a good book? Found in one search. (Folio House, an independent bookshop)",
+   "caption": "",
+   "seq": 266,
+   "src": [
+    "/assets/ig/s/s2-folio.jpg"
+   ],
+   "thumb": [
+    "/assets/ig/s/s2-folio.jpg"
+   ]
+  },
+  {
+   "id": "b-s-s2-still",
+   "kind": "story",
+   "title": "Story · Breathe in. Book in one tap. (Still Studio, a yoga studio app)",
+   "caption": "",
+   "seq": 267,
+   "src": [
+    "/assets/ig/s/s2-still.jpg"
+   ],
+   "thumb": [
+    "/assets/ig/s/s2-still.jpg"
+   ]
+  },
+  {
+   "id": "b-s-s2-ridgeview",
+   "kind": "story",
+   "title": "Story · Tee times, not phone calls. (Ridgeview Golf Club (video))",
+   "caption": "",
+   "seq": 268,
+   "src": [
+    "/assets/ig/s/s2-ridgeview-cover.jpg"
+   ],
+   "thumb": [
+    "/assets/ig/s/s2-ridgeview-cover.jpg"
+   ],
+   "video": "/assets/ig/s/s2-ridgeview.mp4",
+   "dur": 10.0
+  },
+  {
+   "id": "b-s-s2-octave",
+   "kind": "story",
+   "title": "Story · Lessons in C major, bookings in one tap. (Octave, a music school)",
+   "caption": "",
+   "seq": 269,
+   "src": [
+    "/assets/ig/s/s2-octave.jpg"
+   ],
+   "thumb": [
+    "/assets/ig/s/s2-octave.jpg"
+   ]
+  },
+  {
+   "id": "b-s-s2-petal",
+   "kind": "story",
+   "title": "Story · Roses are red, so is the Buy button. (Petal & Stem, a florist)",
+   "caption": "",
+   "seq": 270,
+   "src": [
+    "/assets/ig/s/s2-petal.jpg"
+   ],
+   "thumb": [
+    "/assets/ig/s/s2-petal.jpg"
+   ]
+  },
+  {
+   "id": "b-s-s2-sharp",
+   "kind": "story",
+   "title": "Story · Fresh cut at 10 am. Booked at 2 am. (Sharp & Co., a barbershop)",
+   "caption": "",
+   "seq": 271,
+   "src": [
+    "/assets/ig/s/s2-sharp.jpg"
+   ],
+   "thumb": [
+    "/assets/ig/s/s2-sharp.jpg"
+   ]
+  },
+  {
+   "id": "b-s-s2-kingsway",
+   "kind": "story",
+   "title": "Story · Measured twice, booked once. (Kingsway Tailors, bespoke suits)",
+   "caption": "",
+   "seq": 272,
+   "src": [
+    "/assets/ig/s/s2-kingsway.jpg"
+   ],
+   "thumb": [
+    "/assets/ig/s/s2-kingsway.jpg"
+   ]
   }
  ],
  "retired": [
