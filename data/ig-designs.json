@@ -1,5 +1,5 @@
 {
- "v": 111,
+ "v": 112,
  "note": "Ready-made Ciel Africa designs. They appear in Ciel Admin → Instagram → Planner; edits there are saved separately and win over this file.",
  "items": [
   {
@@ -4627,6 +4627,123 @@
     "/assets/ig/p/shade-12-v3.jpg"
    ],
    "seq": 253
+  },
+  {
+   "id": "b-p-fun-01",
+   "kind": "post",
+   "title": "The Digital Shade · Your website is like your ex’s apology.",
+   "caption": "Your website is like your ex’s apology. Slow, vague and two years late. 💔\n\nYour customers deserve a site that says exactly what you do, shows the price and lets them book in seconds.\n\n🌐 https://cielafrica.com\n✉️ hello@cielafrica.com\n📞 +254117959105 · +254706549703\n\n#TheDigitalShade #CielAfrica #WebDesignKenya #NairobiBusiness #SmallBusinessKenya",
+   "src": [
+    "/assets/ig/p/fun-01.jpg"
+   ],
+   "thumb": [
+    "/assets/ig/p/fun-01.jpg"
+   ],
+   "seq": 254
+  },
+  {
+   "id": "b-p-fun-02",
+   "kind": "post",
+   "title": "The Digital Shade · Kenyans don’t read terms and conditions.",
+   "caption": "Kenyans don’t read terms and conditions. They don’t read slow websites either. 📜\n\nIf the page hasn’t loaded by the time they scroll past, they’re gone.\n\n🌐 https://cielafrica.com\n✉️ hello@cielafrica.com\n📞 +254117959105 · +254706549703\n\n#TheDigitalShade #CielAfrica #WebDesignKenya #NairobiBusiness #SmallBusinessKenya",
+   "src": [
+    "/assets/ig/p/fun-02.jpg"
+   ],
+   "thumb": [
+    "/assets/ig/p/fun-02.jpg"
+   ],
+   "seq": 255
+  },
+  {
+   "id": "b-p-fun-03",
+   "kind": "post",
+   "title": "The Digital Shade · Your shop closes at 7.",
+   "caption": "Your shop closes at 7. Your customers’ scrolling doesn’t. 🌙\n\nThe best orders come in at 11:47 pm. Is your shop open then?\n\n🌐 https://cielafrica.com\n✉️ hello@cielafrica.com\n📞 +254117959105 · +254706549703\n\n#TheDigitalShade #CielAfrica #WebDesignKenya #NairobiBusiness #SmallBusinessKenya",
+   "src": [
+    "/assets/ig/p/fun-03.jpg"
+   ],
+   "thumb": [
+    "/assets/ig/p/fun-03.jpg"
+   ],
+   "seq": 256
+  },
+  {
+   "id": "b-p-fun-04",
+   "kind": "post",
+   "title": "The Digital Shade · Your landlord increased rent again.",
+   "caption": "Your landlord increased rent again. Our hosting didn’t. 🏷️\n\nA website is the one shop window that doesn’t come with a rent review.\n\n🌐 https://cielafrica.com\n✉️ hello@cielafrica.com\n📞 +254117959105 · +254706549703\n\n#TheDigitalShade #CielAfrica #WebDesignKenya #NairobiBusiness #SmallBusinessKenya",
+   "src": [
+    "/assets/ig/p/fun-04.jpg"
+   ],
+   "thumb": [
+    "/assets/ig/p/fun-04.jpg"
+   ],
+   "seq": 257
+  },
+  {
+   "id": "b-p-fun-05",
+   "kind": "post",
+   "title": "The Digital Shade · “Send me your location.”",
+   "caption": "“Send me your location.” The customer has left the chat. 📍\n\nLet them drop a pin, pick a time and pay, without the back-and-forth.\n\n🌐 https://cielafrica.com\n✉️ hello@cielafrica.com\n📞 +254117959105 · +254706549703\n\n#TheDigitalShade #CielAfrica #WebDesignKenya #NairobiBusiness #SmallBusinessKenya",
+   "src": [
+    "/assets/ig/p/fun-05.jpg"
+   ],
+   "thumb": [
+    "/assets/ig/p/fun-05.jpg"
+   ],
+   "seq": 258
+  },
+  {
+   "id": "b-p-fun-06",
+   "kind": "post",
+   "title": "The Digital Shade · If your customers need to call to place an order…",
+   "caption": "If your customers need to call to place an order… …it’s 2009 calling. ☎️\n\nLet them book and pay online while you get on with the work.\n\n🌐 https://cielafrica.com\n✉️ hello@cielafrica.com\n📞 +254117959105 · +254706549703\n\n#TheDigitalShade #CielAfrica #WebDesignKenya #NairobiBusiness #SmallBusinessKenya",
+   "src": [
+    "/assets/ig/p/fun-06.jpg"
+   ],
+   "thumb": [
+    "/assets/ig/p/fun-06.jpg"
+   ],
+   "seq": 259
+  },
+  {
+   "id": "b-p-fun-07",
+   "kind": "post",
+   "title": "The Digital Shade · Your cousin built your website for free.",
+   "caption": "Your cousin built your website for free. It shows. 🧢\n\nNo shade to Kevin. Your business deserves better than “Image not found”.\n\n🌐 https://cielafrica.com\n✉️ hello@cielafrica.com\n📞 +254117959105 · +254706549703\n\n#TheDigitalShade #CielAfrica #WebDesignKenya #NairobiBusiness #SmallBusinessKenya",
+   "src": [
+    "/assets/ig/p/fun-07.jpg"
+   ],
+   "thumb": [
+    "/assets/ig/p/fun-07.jpg"
+   ],
+   "seq": 260
+  },
+  {
+   "id": "b-p-fun-08",
+   "kind": "post",
+   "title": "The Digital Shade · M-Pesa takes 5 seconds.",
+   "caption": "M-Pesa takes 5 seconds. Why does your checkout take 5 minutes? ⏱️\n\nNobody wants your postal code. They want to pay and go.\n\n🌐 https://cielafrica.com\n✉️ hello@cielafrica.com\n📞 +254117959105 · +254706549703\n\n#TheDigitalShade #CielAfrica #WebDesignKenya #NairobiBusiness #SmallBusinessKenya",
+   "src": [
+    "/assets/ig/p/fun-08.jpg"
+   ],
+   "thumb": [
+    "/assets/ig/p/fun-08.jpg"
+   ],
+   "seq": 261
+  },
+  {
+   "id": "b-p-fun-09",
+   "kind": "post",
+   "title": "The Digital Shade · Your competitor’s website just got your customer.",
+   "caption": "Your competitor’s website just got your customer. Let that sink in. 🚰\n\nWhile your DM sat on “Seen”, their checkout said “Thank you, Amina!”\n\n🌐 https://cielafrica.com\n✉️ hello@cielafrica.com\n📞 +254117959105 · +254706549703\n\n#TheDigitalShade #CielAfrica #WebDesignKenya #NairobiBusiness #SmallBusinessKenya",
+   "src": [
+    "/assets/ig/p/fun-09.jpg"
+   ],
+   "thumb": [
+    "/assets/ig/p/fun-09.jpg"
+   ],
+   "seq": 262
   }
  ],
  "retired": [
