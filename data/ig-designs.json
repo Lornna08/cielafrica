@@ -1,5 +1,5 @@
 {
- "v": 116,
+ "v": 117,
  "note": "Ready-made Ciel Africa designs. They appear in Ciel Admin → Instagram → Planner; edits there are saved separately and win over this file.",
  "items": [
   {
@@ -4880,6 +4880,38 @@
    "thumb": [
     "/assets/ig/s/s2-kingsway.jpg"
    ]
+  },
+  {
+   "id": "b-r-lune-glass",
+   "kind": "reel",
+   "title": "Ad reel · Some things deserve a reveal. (LUNE jewellery: one click shatters the glass over the hero to reveal the Nightfall collection, ring added to bag, M-Pesa paid, Ciel outro, with sound)",
+   "caption": "One click. The glass shatters. Nightfall arrives. ✨\n\nA launch should feel like an event, not an update. A hero that keeps your new collection behind glass, a reveal your customers remember, and a checkout that takes M-Pesa without a second thought.\n\nLaunching something new? Let’s make it unforgettable.\n\n🌐 https://cielafrica.com\n✉️ hello@cielafrica.com\n📞 +254117959105 · +254706549703\n\n#CielAfrica #WebDesignKenya #JewelleryKenya #NairobiBusiness #EcommerceKenya #ProductLaunch #MPesa #KenyanBrands",
+   "video": "/assets/ig/r/lune-glass.mp4",
+   "src": [
+    "/assets/ig/r/lune-glass-cover.jpg"
+   ],
+   "thumb": [
+    "/assets/ig/r/lune-glass-cover.jpg"
+   ],
+   "seq": 273,
+   "shareToFeed": true,
+   "dur": 21.6
+  },
+  {
+   "id": "b-r-tidal-ripple",
+   "kind": "reel",
+   "title": "Ad reel · Websites that make waves. (TIDAL paddle tours, Watamu: the hero is water that ripples under the cursor and the finger, tour booked, M-Pesa paid, Ciel outro, with sound)",
+   "caption": "Move your cursor. The sea moves with it. 🌊\n\nA website for a Watamu paddle company where the hero is real water: touch it and it ripples. Then a tour, a date, two paddlers and M-Pesa, all in under a minute.\n\nYour business is alive. Your website should be too.\n\n🌐 https://cielafrica.com\n✉️ hello@cielafrica.com\n📞 +254117959105 · +254706549703\n\n#CielAfrica #WebDesignKenya #WatamuKenya #TourismKenya #KenyanCoast #TourOperatorsKenya #MPesa #NairobiBusiness",
+   "video": "/assets/ig/r/tidal-ripple.mp4",
+   "src": [
+    "/assets/ig/r/tidal-ripple-cover.jpg"
+   ],
+   "thumb": [
+    "/assets/ig/r/tidal-ripple-cover.jpg"
+   ],
+   "seq": 274,
+   "shareToFeed": true,
+   "dur": 21.6
   }
  ],
  "retired": [
