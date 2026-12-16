@@ -43,7 +43,7 @@ function maskText(t) {
   return String(t || '').replace(/[A-Za-z]{3,}(?:[ \t]+[A-Za-z]{3,})+/g, '•••').replace(/\d{7,}/g, m => '•••' + m.slice(-3));
 }
 function forRole(doc, role) {
-  const out = { members: doc.members, settings: doc.settings, transactions: doc.transactions, rev: doc.rev, updatedAt: doc.updatedAt };
+  const out = { members: doc.members, settings: doc.settings, transactions: doc.transactions, withdrawals: doc.withdrawals || [], rev: doc.rev, updatedAt: doc.updatedAt };
   if (role === 'viewer') out.transactions = doc.transactions.map(t => Object.assign({}, t, { details: t.maskNames === false ? maskText(t.details) : maskText(t.details), note: t.note || '' }));
   return out;
 }
@@ -62,6 +62,15 @@ function cleanTx(t) {
     createdAt: String(t.createdAt || new Date().toISOString()).slice(0, 40)
   };
 }
+/* Money taken out of the account: when, how much, what it was for. */
+function cleanWd(w) {
+  if (!w || typeof w !== 'object') return null;
+  const amount = Math.round(+w.amount * 100) / 100;
+  const reason = String(w.reason || '').trim().slice(0, 140);
+  if (!w.id || !isDate(w.date) || !(amount > 0) || !reason) return null;
+  return { id: String(w.id).slice(0, 60), date: w.date, amount, reason, reference: String(w.reference || '').trim().slice(0, 80),
+    createdAt: String(w.createdAt || new Date().toISOString()).slice(0, 40) };
+}
 function cleanMember(m) {
   if (!m || !m.id || !m.code) return null;
   return { id: String(m.id).slice(0, 40), code: String(m.code).slice(0, 6).toUpperCase(), shareName: String(m.shareName || '').slice(0, 24), order: +m.order || 0,
@@ -72,8 +81,9 @@ function cleanAll(d) {
   const members = (Array.isArray(d && d.members) ? d.members : []).map(cleanMember).filter(Boolean);
   const ids = new Set(members.map(m => m.id));
   const transactions = (Array.isArray(d && d.transactions) ? d.transactions : []).map(cleanTx).filter(t => t && ids.has(t.memberId));
+  const withdrawals = (Array.isArray(d && d.withdrawals) ? d.withdrawals : []).map(w => cleanWd(Object.assign({ reason: 'Withdrawal' }, w))).filter(Boolean);
   if (!members.length) return null;
-  return { members, transactions, settings: cleanSettings(d.settings) };
+  return { members, transactions, withdrawals, settings: cleanSettings(d.settings) };
 }
 
 async function saveDoc(doc) {
@@ -157,6 +167,14 @@ module.exports = async function handler(req, res) {
       if (i >= 0) doc.transactions[i] = t; else doc.transactions.push(t);
     } else if (body.op === 'deleteTx') {
       doc.transactions = doc.transactions.filter(x => x.id !== String(body.id));
+    } else if (body.op === 'saveWd') {
+      const w = cleanWd(body.wd);
+      if (!w) return res.status(400).json({ ok: false, error: 'That withdrawal needs a date, an amount and what it was for.' });
+      doc.withdrawals = Array.isArray(doc.withdrawals) ? doc.withdrawals : [];
+      const i = doc.withdrawals.findIndex(x => x.id === w.id);
+      if (i >= 0) doc.withdrawals[i] = w; else doc.withdrawals.push(w);
+    } else if (body.op === 'deleteWd') {
+      doc.withdrawals = (doc.withdrawals || []).filter(x => x.id !== String(body.id));
     } else if (body.op === 'saveSettings') {
       doc.settings = cleanSettings(body.settings);
     } else if (body.op === 'saveMembers') {
