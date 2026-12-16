@@ -68,7 +68,8 @@ function cleanWd(w) {
   const amount = Math.round(+w.amount * 100) / 100;
   const reason = String(w.reason || '').trim().slice(0, 140);
   if (!w.id || !isDate(w.date) || !(amount > 0) || !reason) return null;
-  return { id: String(w.id).slice(0, 60), date: w.date, amount, reason, reference: String(w.reference || '').trim().slice(0, 80),
+  /* by: 'both' = shared, nobody pays it back; a member id = that member took it and pays it back */
+  return { id: String(w.id).slice(0, 60), date: w.date, amount, by: w.by && w.by !== 'both' ? String(w.by).slice(0, 40) : 'both', reason, reference: String(w.reference || '').trim().slice(0, 80),
     createdAt: String(w.createdAt || new Date().toISOString()).slice(0, 40) };
 }
 function cleanMember(m) {
@@ -81,7 +82,8 @@ function cleanAll(d) {
   const members = (Array.isArray(d && d.members) ? d.members : []).map(cleanMember).filter(Boolean);
   const ids = new Set(members.map(m => m.id));
   const transactions = (Array.isArray(d && d.transactions) ? d.transactions : []).map(cleanTx).filter(t => t && ids.has(t.memberId));
-  const withdrawals = (Array.isArray(d && d.withdrawals) ? d.withdrawals : []).map(w => cleanWd(Object.assign({ reason: 'Withdrawal' }, w))).filter(Boolean);
+  const withdrawals = (Array.isArray(d && d.withdrawals) ? d.withdrawals : []).map(w => cleanWd(Object.assign({ reason: 'Withdrawal' }, w))).filter(Boolean)
+    .map(w => (w.by === 'both' || ids.has(w.by) ? w : Object.assign(w, { by: 'both' })));
   if (!members.length) return null;
   return { members, transactions, withdrawals, settings: cleanSettings(d.settings) };
 }
@@ -170,6 +172,7 @@ module.exports = async function handler(req, res) {
     } else if (body.op === 'saveWd') {
       const w = cleanWd(body.wd);
       if (!w) return res.status(400).json({ ok: false, error: 'That withdrawal needs a date, an amount and what it was for.' });
+      if (w.by !== 'both' && !doc.members.some(m => m.id === w.by)) return res.status(400).json({ ok: false, error: 'Choose who made the withdrawal.' });
       doc.withdrawals = Array.isArray(doc.withdrawals) ? doc.withdrawals : [];
       const i = doc.withdrawals.findIndex(x => x.id === w.id);
       if (i >= 0) doc.withdrawals[i] = w; else doc.withdrawals.push(w);
