@@ -12,3 +12,10 @@ test('nor when it says it cannot see them', () => { assert.doesNotMatch(B.client
 test('mends line breaks in the AI reply', () => { assert.deepEqual(B.parse('```json\n{"reply":"One.\n\nTwo \\"ok\\".",\n"cards":["work",],}\n```'), { reply: 'One.\n\nTwo "ok".', cards: ['work'] }); });
 test('her voice examples: real cards, no prices', () => { const { V } = require('../lib/sky/voice'); V.forEach(v => { v[4].forEach(id => assert.ok(f.cards[id], v[0] + ' ' + id)); assert.equal(B.honest(v[2], ''), v[2], v[0]); assert.ok(v[2].length < 420, v[0]); v[5].forEach(n => assert.ok(n.length <= 34)); }); });
 test('knows when they want a human', () => { ['Can I talk to a person?', 'what is your phone number', 'how can i reach you'].forEach(t => assert.match(t, B.PERSON)); ['On WhatsApp', 'whatsapp. come on, a rough range', 'are you a real person?', 'they call'].forEach(t => assert.doesNotMatch(t, B.PERSON)); });
+test('a name and number count only if the visitor typed them', () => {
+  const t = 'I bake cakes\nWambui, 0712 345 678';
+  assert.deepEqual(B.reach({ name: 'Wambui', contact: '0712345678' }, t), { name: 'Wambui', contact: '0712345678', mail: false });
+  assert.equal(B.reach({ name: 'Amina', contact: '0722000000' }, t).name, ''); assert.equal(B.reach({ name: 'Amina', contact: '0722000000' }, t).contact, '');
+  assert.equal(B.reach({ name: 'Jo', contact: 'jo@mail.com' }, 'jo, JO@mail.com').contact, 'jo@mail.com');
+  assert.equal(B.reach({ name: 'Wambui', contact: '0712345' }, 'Wambui 0712345').contact, '');
+});

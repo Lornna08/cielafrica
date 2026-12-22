@@ -77,19 +77,6 @@
 .sky-next button{min-height:44px;padding:9px 16px;background:var(--white);border:1.5px solid var(--ink);border-radius:18px 18px 4px 18px;font:500 .97rem/1.25 var(--text);transition:background .15s,color .15s}
 .sky-next button:hover,.sky-next button:active{background:var(--ink);color:#fff}
 
-/* passing it to the team */
-.sky-lead{margin-top:18px;padding:20px 18px 16px;background:var(--white);border-radius:14px;box-shadow:0 0 0 1px var(--line-strong)}
-.sky-lead>b{display:block;margin-bottom:14px;font:700 1.12rem/1.25 var(--disp);letter-spacing:-.018em}
-.sky-lead label{display:block;margin-bottom:12px;font-size:.88rem;color:var(--ink-soft)}
-.sky-lead input{display:block;width:100%;height:48px;margin-top:5px;padding:0 13px;border:1px solid var(--line-strong);border-radius:3px;background:var(--paper);color:var(--ink);font:400 1rem/1 var(--text)}
-.sky-lead input:focus{outline:0;border-color:var(--orange);box-shadow:0 0 0 1px var(--orange)}
-.sky-lead .er{margin:0 0 12px;color:#B3261E;font-size:.92rem;line-height:1.4}
-.sky-lead button{width:100%;height:50px;border:0;border-radius:3px;background:var(--orange);color:#fff;font:600 1.02rem/1 var(--text)}.sky-lead button:hover{background:var(--orange-ink)}.sky-lead button:disabled{opacity:.65}
-.sky-lead a{display:block;padding:14px 0 4px;text-align:center;font-weight:500;font-size:.95rem;color:var(--ink);text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--line-strong)}
-.sky-sent{display:flex;gap:14px;align-items:flex-start;margin-top:18px;padding:18px;background:var(--white);border-radius:14px;box-shadow:0 0 0 1px var(--line-strong)}
-.sky-sent svg{flex:none;width:34px;height:34px;padding:7px;border-radius:50%;background:var(--orange);color:#fff}
-.sky-sent p{margin:0;font-size:.96rem;line-height:1.45;color:var(--ink-soft);overflow-wrap:anywhere}.sky-sent b{display:block;font:700 1.08rem/1.3 var(--disp);color:var(--ink)}
-
 .sky-in{flex:none;margin:0;padding:10px 14px calc(14px + env(safe-area-inset-bottom));background:var(--paper)}
 .sky-in>div{display:flex;align-items:flex-end;gap:6px;padding:4px;background:var(--white);border-radius:28px;box-shadow:0 0 0 1px var(--line-strong);transition:box-shadow .2s}
 .sky-in>div:focus-within{box-shadow:0 0 0 1.5px var(--ink)}
