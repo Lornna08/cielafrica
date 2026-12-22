@@ -43,9 +43,20 @@ function maskText(t) {
   return String(t || '').replace(/[A-Za-z]{3,}(?:[ \t]+[A-Za-z]{3,})+/g, '•••').replace(/\d{7,}/g, m => '•••' + m.slice(-3));
 }
 function forRole(doc, role) {
-  const out = { members: doc.members, settings: doc.settings, transactions: doc.transactions, withdrawals: doc.withdrawals || [], rev: doc.rev, updatedAt: doc.updatedAt };
-  if (role === 'viewer') out.transactions = doc.transactions.map(t => Object.assign({}, t, { details: t.maskNames === false ? maskText(t.details) : maskText(t.details), note: t.note || '' }));
+  const out = { members: doc.members, settings: doc.settings, transactions: doc.transactions, withdrawals: doc.withdrawals || [], breaks: doc.breaks || [], archives: doc.archives || [], rev: doc.rev, updatedAt: doc.updatedAt };
+  const mask = list => (list || []).map(t => Object.assign({}, t, { details: maskText(t.details), note: t.note || '' }));
+  if (role === 'viewer') {
+    out.transactions = mask(doc.transactions);
+    out.archives = out.archives.map(x => Object.assign({}, x, { data: Object.assign({}, x.data, { transactions: mask(x.data && x.data.transactions) }) }));
+  }
   return out;
+}
+/* Agreed breaks: kind "skip" (from..to, nothing due) or "reset" (fresh start from a date). */
+function cleanBreak(b) {
+  if (!b || typeof b !== 'object' || !b.id || !isDate(b.from)) return null;
+  const kind = b.kind === 'reset' ? 'reset' : 'skip';
+  const to = kind === 'skip' ? (isDate(b.to) && b.to >= b.from ? b.to : b.from) : undefined;
+  return { id: String(b.id).slice(0, 60), kind, from: b.from, ...(to ? { to } : {}), note: String(b.note || '').trim().slice(0, 120), createdAt: String(b.createdAt || new Date().toISOString()).slice(0, 40) };
 }
 
 function cleanTx(t) {
@@ -86,7 +97,8 @@ function cleanAll(d) {
   const withdrawals = (Array.isArray(d && d.withdrawals) ? d.withdrawals : []).map(w => cleanWd(Object.assign({ reason: 'Withdrawal' }, w))).filter(Boolean)
     .map(w => (w.by === 'both' || ids.has(w.by) ? w : Object.assign(w, { by: 'both' })));
   if (!members.length) return null;
-  return { members, transactions, withdrawals, settings: cleanSettings(d.settings) };
+  const breaks = (Array.isArray(d && d.breaks) ? d.breaks : []).map(cleanBreak).filter(Boolean);
+  return { members, transactions, withdrawals, breaks, settings: cleanSettings(d.settings) };
 }
 
 async function saveDoc(doc) {
@@ -179,6 +191,29 @@ module.exports = async function handler(req, res) {
       if (i >= 0) doc.withdrawals[i] = w; else doc.withdrawals.push(w);
     } else if (body.op === 'deleteWd') {
       doc.withdrawals = (doc.withdrawals || []).filter(x => x.id !== String(body.id));
+    } else if (body.op === 'saveBreak') {
+      const b = cleanBreak(body.brk);
+      if (!b) return res.status(400).json({ ok: false, error: 'Pick the dates.' });
+      doc.breaks = (Array.isArray(doc.breaks) ? doc.breaks : []).filter(x => x.id !== b.id).concat([b]);
+    } else if (body.op === 'deleteBreak') {
+      doc.breaks = (doc.breaks || []).filter(x => x.id !== String(body.id));
+    } else if (body.op === 'restart') {
+      // finish this savings: keep everything as a read-only round, start a new one with the same members
+      const start = String(body.start || '');
+      const ar = body.archive || {};
+      if (!isDate(start)) return res.status(400).json({ ok: false, error: 'Pick the start date of the new savings.' });
+      const name = String(ar.name || '').trim().slice(0, 60);
+      if (!name) return res.status(400).json({ ok: false, error: 'Give the finished savings a name.' });
+      const num = v => (isFinite(+v) ? Math.round(+v * 100) / 100 : 0);
+      doc.archives = Array.isArray(doc.archives) ? doc.archives : [];
+      doc.archives.push({
+        id: 'round-' + Date.now().toString(36), name, from: isDate(ar.from) ? ar.from : (doc.settings && doc.settings.startDate) || start,
+        to: isDate(ar.to) ? ar.to : start, saved: num(ar.saved), withdrawn: num(ar.withdrawn), balance: num(ar.balance), archivedAt: new Date().toISOString(),
+        data: { members: doc.members, settings: doc.settings, transactions: doc.transactions, withdrawals: doc.withdrawals || [], breaks: doc.breaks || [] }
+      });
+      const carry = !!body.carry && num(ar.balance) > 0;
+      doc.settings = Object.assign({}, doc.settings, { startDate: start, balanceMode: carry ? 'opening_plus' : 'deposits', openingBalance: carry ? num(ar.balance) : 0 });
+      doc.transactions = []; doc.withdrawals = []; doc.breaks = [];
     } else if (body.op === 'saveSettings') {
       doc.settings = cleanSettings(body.settings);
     } else if (body.op === 'saveMembers') {
