@@ -32,3 +32,12 @@ test('collects the name and number in the chat without a slip', async () => {
   r = await ask({ reply: 'Lovely.', about }, { say: ['boutique', 'Achieng 0712345678', 'thanks'], name: 'Achieng', about, sent: true }); assert.equal(r.lead, null);
   r = await ask({ reply: 'Everyone asks “price?” all day.', question: 'Do you hold stock?' }, { say: ['I sell clothes'] }); assert.match(r.text, /Do you hold stock\?$/);
 });
+test('an order problem is not a project; Swahili gets Swahili', async () => {
+  for (const t of ["my photo book hasn't arrived, I'm Mercy, 0700 000 002", 'where is my order', 'I paid but it did not come', 'I want a refund for my order', 'the book came damaged, wrong cover, book is damaged']) assert.match(t, B.TROUBLE, t);
+  for (const t of ['people should order online and pay with M-Pesa', 'I sell books and want an online shop', 'customers order on WhatsApp', 'I’d like to make a photo book', 'they should book a table and pay a deposit']) assert.doesNotMatch(t, B.TROUBLE, t);
+  let r = await ask({ reply: 'I’m so sorry. Send the team your order reference.', about: 'Photo book has not arrived.' }, { say: ["my photo book hasn't arrived, I'm Mercy, 0700 000 002"] });
+  assert.equal(r.lead, null); assert.match(r.text, /sorry/); assert.deepEqual(r.cards.map(c => c.id), ['whatsapp', 'email']); assert.equal(r.about, '');
+  r = await ask({ reply: 'Asante Kamau. Vyumba kumi na mbili.', name: 'Kamau', about: 'Small hotel in Naivasha.' }, { say: ['Nina hoteli ndogo Naivasha', 'naitwa Kamau, 0700 000 001'] });
+  assert.equal(r.lead.name, 'Kamau'); assert.match(r.text, /^Asante, Kamau\. Timu imepata/);
+  r = await ask({ reply: 'A shop can take M-Pesa and arrange delivery.' }, { say: ['I sell shoes'] }); assert.match(r.text, /show delivery options at checkout/);
+});
