@@ -82,10 +82,11 @@
       return '<p>' + (live && !still ? link(p).split(/( )(?![^<]*>)/).map(function (w) { return w === ' ' || !w || /[<>]/.test(w) ? w : '<span class="t" style="animation-delay:' + Math.min(1400, n++ * 28) + 'ms">' + w + '</span>'; }).join('') : link(p)) + '</p>';
     }).join('') + '</div>';
   }
-  function wa() { return 'https://wa.me/' + WA + '?text=' + encodeURIComponent('Hello Ciel Africa, ' + (st.about ? 'I was chatting with Sky about my project.\n\n' + st.about : 'I was chatting with Sky and I have a question.')); }
-  function cards(cs) {
+  // the team sees what it's about: the project, or the question they just asked Sky
+  function wa(q) { var ask = q && !/person|human|someone|whats ?app|call me|contact|number/i.test(q) ? q : ''; return 'https://wa.me/' + WA + '?text=' + encodeURIComponent('Hello Ciel Africa, ' + (ask ? 'I was chatting with Sky. ' + ask : st.about ? 'I was chatting with Sky about my project.\n\n' + st.about : 'I was chatting with Sky and I have a question.')); }
+  function cards(cs, q) {
     if (!cs || !cs.length) return '';
-    var out = function (c) { return /^https?:/.test(c.href) || c.film ? ' target="_blank" rel="noopener"' : ''; }, to = function (c) { return esc(c.id === 'whatsapp' ? wa() : c.href); };
+    var out = function (c) { return /^https?:/.test(c.href) || c.film ? ' target="_blank" rel="noopener"' : ''; }, to = function (c) { return esc(c.id === 'whatsapp' ? wa(q) : c.href); };
     var shots = cs.filter(function (c) { return c.img; }), rows = cs.filter(function (c) { return !c.img; });
     return (shots.length ? '<div class="sky-shots' + (shots.length > 1 ? ' many' : '') + '">' + shots.map(function (c) { return '<a href="' + to(c) + '"' + out(c) + '>' + pic(c.img, c.film) + '<span><b>' + esc(c.title) + '</b>' + esc(c.sub) + '</span><em>' + esc(c.cta) + '</em></a>'; }).join('') + '</div>' : '') +
       (rows.length ? '<div class="sky-rows">' + rows.map(function (c) { return '<a href="' + to(c) + '"' + out(c) + '><span><b>' + esc(c.title) + '</b>' + esc(c.sub) + '</span>' + GO + '</a>'; }).join('') + '</div>' : '');
@@ -102,7 +103,7 @@
   function paint(live) {
     var last = st.x.length - 1, at = -1; box.classList.toggle('new', last < 0); st.x.forEach(function (m, i) { if (m.lead) at = i; });
     body.innerHTML = last < 0 ? hello() : st.x.map(function (m, i) {
-      return '<div class="sky-q">' + esc(m.q) + '</div>' + (m.a ? her(m.a, live && i === last) + '<div class="sky-more' + (live && i === last ? ' in' : '') + '">' + cards(m.cards) + (i === at ? reach() : '') + (i === last ? taps(m.next) : '') + '</div>' : '<div class="sky-fly" role="img" aria-label="Sky is writing">' + BIRD + '</div>');
+      return '<div class="sky-q">' + esc(m.q) + '</div>' + (m.a ? her(m.a, live && i === last) + '<div class="sky-more' + (live && i === last ? ' in' : '') + '">' + cards(m.cards, m.q) + (i === at ? reach() : '') + (i === last ? taps(m.next) : '') + '</div>' : '<div class="sky-fly" role="img" aria-label="Sky is writing">' + BIRD + '</div>');
     }).join('');
     films();
   }
