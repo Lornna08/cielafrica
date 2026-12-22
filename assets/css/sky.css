@@ -1,0 +1,88 @@
+/* ============================================================
+   SKY — Ciel Africa's assistant. Ciel's own paper, ink and
+   orange; the designs do the showing. No blur.
+   ============================================================ */
+.sky-btn,.sky,.sky *{box-sizing:border-box}
+.sky-disc{position:relative;display:grid;place-items:center;border-radius:50%;background:linear-gradient(150deg,#ff9a1f,#ff4d12)}
+.sky-bird{display:block;overflow:visible}
+.sky-bird .w{fill:var(--ink);stroke:var(--ink)}.sky-bird .b{fill:#fff;stroke:#fff}
+.sky-bird .w1{transform-origin:34px 38px}.sky-bird .w2{transform-origin:43px 37px}
+@keyframes sky-w1{0%,100%{transform:none}50%{transform:scaleY(-.62) skewX(-14deg)}}
+@keyframes sky-w2{0%,100%{transform:none}50%{transform:scaleY(-.5) skewX(10deg)}}
+
+/* the button */
+.sky-btn{--s:60px;--e:clamp(1rem,3vw,1.6rem);position:fixed;z-index:79;right:calc(var(--e) - 1px);bottom:calc(var(--e) + 58px + .85rem);height:var(--s);padding:0;display:flex;align-items:center;background:none;border:0;border-radius:30px;cursor:pointer;color:#fff}
+.sky-btn .sky-disc{width:var(--s);height:var(--s);box-shadow:0 10px 22px -8px rgba(232,78,20,.6),0 3px 8px rgba(20,20,20,.14);transition:transform .3s var(--ease)}
+.sky-btn .sky-bird{width:46px;height:46px;transform:translate(1px,-3px)}
+.sky-btn__t{position:absolute;right:26px;top:6px;bottom:6px;display:flex;align-items:center;padding:0 48px 0 20px;background:var(--ink);border-radius:24px;font:600 1rem/1 var(--disp);letter-spacing:-.01em;white-space:nowrap;opacity:0;transform:translateX(16px);pointer-events:none;transition:opacity .25s,transform .4s var(--ease)}
+.sky-btn.hello .sky-btn__t{opacity:1;transform:none}
+.sky-btn.hello .w1{animation:sky-w1 .42s ease-in-out 4}.sky-btn.hello .w2{animation:sky-w2 .42s ease-in-out 4}
+@media(hover:hover){.sky-btn:hover .sky-btn__t{opacity:1;transform:none}.sky-btn:hover .sky-disc{transform:translateY(-2px)}.sky-btn:hover .w1{animation:sky-w1 .42s ease-in-out 3}.sky-btn:hover .w2{animation:sky-w2 .42s ease-in-out 3}}
+.sky-btn:focus-visible,.sky button:focus-visible,.sky a:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
+.sky-btn.off,.cart-open .sky-btn,.menu-open .sky-btn,.sky-open .wa-float{opacity:0;pointer-events:none}
+@media(max-width:640px){.sky-btn{--s:54px;bottom:calc(var(--e) + 52px + .8rem)}.sky-btn .sky-bird{width:41px;height:41px}}
+
+/* the window */
+.sky{position:fixed;z-index:199;right:clamp(1rem,3vw,1.6rem);bottom:clamp(1rem,3vw,1.6rem);width:430px;height:min(760px,calc(100dvh - 2.6rem));display:flex;flex-direction:column;overflow:hidden;
+  background:var(--paper);color:var(--ink);border-radius:18px;box-shadow:0 0 0 1px rgba(20,20,20,.08),0 40px 90px -30px rgba(20,20,20,.5);font:400 1rem/1.55 var(--text);
+  opacity:0;visibility:hidden;transform:translateY(18px) scale(.985);transform-origin:100% 100%;transition:opacity .2s,transform .4s var(--ease),visibility 0s .3s}
+.sky.on{opacity:1;visibility:visible;transform:none;transition:opacity .2s,transform .4s var(--ease),visibility 0s}
+@media(max-width:640px){.sky{top:0;left:0;right:0;bottom:auto;width:100%;height:100dvh;border-radius:0;box-shadow:none}html.sky-open{overflow:hidden}}
+.sky button{font-family:inherit;color:inherit;cursor:pointer}
+
+.sky-top{flex:none;display:flex;align-items:center;gap:12px;padding:12px 10px 12px 18px;border-bottom:1px solid var(--line)}
+.sky-top .sky-disc{width:42px;height:42px;flex:none}.sky-top .sky-bird{width:32px;height:32px;transform:translate(1px,-2px)}
+.sky-top b{flex:1;font:700 1.2rem/1.1 var(--disp);letter-spacing:-.02em}
+.sky-top small{display:block;margin-top:3px;font:400 .82rem/1.2 var(--text);letter-spacing:0;color:var(--ink-soft)}
+.sky-top button{width:44px;height:44px;border:0;background:none;display:grid;place-items:center;border-radius:50%}.sky-top button:hover{background:var(--paper-3)}
+.sky-top svg:not(.sky-bird){width:22px;height:22px}
+.sky.busy .w1,.sky-fly .w1{animation:sky-w1 .46s ease-in-out infinite}.sky.busy .w2,.sky-fly .w2{animation:sky-w2 .46s ease-in-out infinite}
+
+.sky-body{position:relative;flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:22px 18px 26px;-webkit-user-select:text;user-select:text;scrollbar-width:thin}
+
+/* first look */
+.sky-hi h2{margin:0 0 16px;font:700 1.72rem/1.14 var(--disp);letter-spacing:-.035em;color:var(--ink)}
+.sky-tiles{display:grid;grid-template-columns:1fr 1fr;gap:14px 12px}
+.sky-tiles button{padding:0;border:0;background:none;text-align:left;font:600 .98rem/1.25 var(--disp);letter-spacing:-.012em}
+.sky i{position:relative;display:block;aspect-ratio:16/10;overflow:hidden;border-radius:10px;background:var(--paper-3);box-shadow:0 0 0 1px rgba(20,20,20,.09)}
+.sky i img,.sky i video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
+.sky-tiles i{margin-bottom:9px;transition:box-shadow .2s}.sky-tiles button:hover i{box-shadow:0 0 0 2px var(--orange)}
+.sky-rows{margin-top:18px;border-top:1px solid var(--line-strong)}
+.sky-rows>*{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:9px 0;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;color:var(--ink);text-decoration:none}
+.sky-rows span{flex:1;font-size:.88rem;line-height:1.4;color:var(--ink-soft)}.sky-rows b{display:block;font:600 1rem/1.3 var(--disp);letter-spacing:-.01em;color:var(--ink)}
+.sky-rows svg{width:19px;height:19px;color:var(--orange-ink);flex:none;transition:transform .25s var(--ease)}.sky-rows>*:hover svg{transform:translateX(3px)}
+.sky-hi .sky-rows{margin-top:16px}.sky-hi .sky-rows>*:last-child{border-bottom:0}
+.sky.new [data-new]{visibility:hidden}
+
+/* the conversation */
+.sky-q{width:fit-content;max-width:84%;margin:26px 0 14px auto;padding:11px 16px;background:var(--ink);color:#fff;border-radius:18px 18px 4px 18px;overflow-wrap:anywhere;white-space:pre-wrap;line-height:1.45}
+.sky-q:first-child{margin-top:0}
+.sky-a p{margin:0;max-width:none;font-size:1.04rem;line-height:1.55;color:var(--ink)}.sky-a p+p{margin-top:.7em}
+.sky-a a{color:var(--orange-ink);text-decoration:underline;text-underline-offset:3px}
+.sky-a .t{opacity:0;animation:sky-in .3s ease forwards}@keyframes sky-in{to{opacity:1}}
+.sky-more.in{animation:sky-up .5s .35s var(--ease) both}@keyframes sky-up{from{opacity:0;transform:translateY(10px)}}
+.sky-fly{height:52px;display:flex;align-items:center;padding-left:4px}.sky-fly svg{width:40px;height:40px;animation:sky-bob .92s ease-in-out infinite}
+.sky-fly .b{fill:var(--orange);stroke:var(--orange)}
+@keyframes sky-bob{50%{transform:translateY(-4px)}}
+
+.sky-shots{margin-top:16px}
+.sky-shots.many{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:18px;margin-left:-18px;margin-right:-18px;padding:1px 18px 4px;scrollbar-width:none}.sky-shots::-webkit-scrollbar{display:none}
+.sky-shots a{display:grid;grid-template-columns:1fr auto;align-items:center;gap:0 14px;color:var(--ink);text-decoration:none}.sky-shots.many a{flex:0 0 82%;scroll-snap-align:start}
+.sky-shots i{grid-column:1/-1;margin-bottom:10px}
+.sky-shots span{font-size:.88rem;line-height:1.4;color:var(--ink-soft);min-width:0}.sky-shots b{display:block;font:600 1.02rem/1.25 var(--disp);letter-spacing:-.012em;color:var(--ink)}
+.sky-shots em{font-style:normal;font-weight:600;font-size:.92rem;padding:9px 15px;border:1px solid var(--ink);border-radius:3px;white-space:nowrap;transition:background .2s,color .2s}.sky-shots a:hover em{background:var(--ink);color:#fff}
+
+/* their likely answers, on their side of the conversation */
+.sky-next{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;margin-top:18px}
+.sky-next button{min-height:44px;padding:9px 16px;background:var(--white);border:1.5px solid var(--ink);border-radius:18px 18px 4px 18px;font:500 .97rem/1.25 var(--text);transition:background .15s,color .15s}
+.sky-next button:hover,.sky-next button:active{background:var(--ink);color:#fff}
+
+.sky-in{flex:none;margin:0;padding:10px 14px calc(14px + env(safe-area-inset-bottom));background:var(--paper)}
+.sky-in>div{display:flex;align-items:flex-end;gap:6px;padding:4px;background:var(--white);border-radius:28px;box-shadow:0 0 0 1px var(--line-strong);transition:box-shadow .2s}
+.sky-in>div:focus-within{box-shadow:0 0 0 1.5px var(--ink)}
+.sky-in textarea{flex:1;min-width:0;height:48px;max-height:120px;padding:12px 4px 12px 16px;border:0;outline:0;background:none;resize:none;color:var(--ink);font:400 1rem/1.5 var(--text);box-shadow:none}
+.sky-in textarea::placeholder{color:#6f6e68;opacity:1}
+.sky-in button{flex:none;width:48px;height:48px;border:0;border-radius:50%;background:var(--orange);display:grid;place-items:center;transition:background .2s}.sky-in button svg{width:22px;height:22px;color:#fff}
+.sky-in button:disabled{background:var(--paper-3);cursor:default}.sky-in button:disabled svg{color:#8a897f}
+@media(max-width:360px){.sky-hi h2{font-size:1.5rem}}
+@media(prefers-reduced-motion:reduce){.sky,.sky *,.sky-btn *{transition:none!important;animation:none!important}.sky-a .t{opacity:1}}
