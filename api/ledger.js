@@ -59,7 +59,8 @@ function cleanTx(t) {
     id: String(t.id).slice(0, 60), date: t.date, memberId: String(t.memberId).slice(0, 40), amount,
     reference: String(t.reference || '').slice(0, 80), details: String(t.details || '').slice(0, 400), note: String(t.note || '').slice(0, 300),
     maskNames: t.maskNames !== false, source: t.source === 'import' ? 'import' : 'manual', allocation: alloc,
-    createdAt: String(t.createdAt || new Date().toISOString()).slice(0, 40)
+    createdAt: String(t.createdAt || new Date().toISOString()).slice(0, 40),
+    ...(t.repays ? { repays: String(t.repays).slice(0, 60) } : {}) /* pays back this withdrawal */
   };
 }
 /* Money taken out of the account: when, how much, what it was for. */

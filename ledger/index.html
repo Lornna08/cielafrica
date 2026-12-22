@@ -88,6 +88,12 @@ h3{font-size:16px;font-weight:700}
 @media (max-width:1439px){.wd-top.btn{padding-inline:11px}}
 .wbadge{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--surface-2);border:1px solid var(--line-strong);color:var(--bad);font:800 18px/1 var(--font-display);flex:none}
 .lrow .amt.out{color:var(--bad)}
+.lrow .amt.out.done{color:var(--muted);text-decoration:line-through}
+.lrow.static{cursor:default;border-bottom:0;padding:4px 0}
+.paidback{font-size:14px;border:1px solid var(--line);border-radius:10px;padding:4px 12px}
+.paidback div{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid var(--line)}
+.paidback div:last-child{border-bottom:0}
+.paidback .pos{color:var(--good)}.paidback .neg{color:var(--bad)}
 .wd-total{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:10px 4px 0;margin-top:4px;border-top:1px solid var(--line);font-size:14px;color:var(--ink-2)}
 .wd-total b{font-family:var(--font-display);font-size:16px;color:var(--ink)}
 @media (min-width:1180px){.lock-lbl{display:inline}}
@@ -1081,6 +1087,23 @@ var Ledger = (function () {
       info[t.id].positionAfter = depCum[t.memberId] - owed - expectedThrough(t.memberId, t.date);
     });
 
+    /* Pay-backs: a deposit marked repays:<withdrawal id> refunds that member's withdrawal. */
+    var wdInfo = {}, repaidBy = {}, toRepay = {};
+    memberIds.forEach(function (id) { repaidBy[id] = 0; toRepay[id] = 0; });
+    wds.forEach(function (w) { wdInfo[w.id] = { repaid: 0, owed: 0, payments: [] }; });
+    txs.forEach(function (t) {
+      var wi = t.repays && wdInfo[t.repays]; if (!wi) return;
+      var w = wds.filter(function (x) { return x.id === t.repays; })[0];
+      if (!w || w.by !== t.memberId) return;
+      wi.repaid += +t.amount; wi.payments.push(t);
+    });
+    wds.forEach(function (w) {
+      var wi = wdInfo[w.id];
+      if (!w.by || w.by === 'both' || back[w.by] == null) return;
+      wi.owed = Math.max(0, +w.amount - wi.repaid);
+      repaidBy[w.by] += Math.min(wi.repaid, +w.amount); toRepay[w.by] += wi.owed;
+    });
+
     /* Member summaries. */
     var todayIdx = today < start ? -1 : (index[today] != null ? index[today] : days.length - 1);
     var summaries = {};
@@ -1104,7 +1127,7 @@ var Ledger = (function () {
       outstanding += overBack[id] || 0;
       var variance = net - expectedToDate;
       summaries[id] = {
-        member: m, contributed: contributed, takenBack: back[id], net: net, expectedToDate: expectedToDate, variance: variance,
+        member: m, contributed: contributed, takenBack: back[id], repaid: repaidBy[id], toRepay: toRepay[id], net: net, expectedToDate: expectedToDate, variance: variance,
         status: variance > 0 ? 'ahead' : variance < 0 ? 'behind' : 'on-track',
         outstanding: outstanding, prepaid: prepaid, unallocated: unallocated,
         daysDue: daysDue, daysCovered: daysCovered, coveredThrough: coveredThrough, nextDue: firstGap,
@@ -1122,6 +1145,7 @@ var Ledger = (function () {
       withdrawn: withdrawn,
       personal: personal,
       joint: withdrawn - personal,
+      toRepay: memberIds.reduce(function (s2, id) { return s2 + toRepay[id]; }, 0),
       balance: saved - withdrawn,
       expectedToDate: members.reduce(function (a, m) { return a + summaries[m.id].expectedToDate; }, 0),
       outstanding: members.reduce(function (a, m) { return a + summaries[m.id].outstanding; }, 0),
@@ -1133,7 +1157,7 @@ var Ledger = (function () {
     totals.variance = deposits - personal - totals.expectedToDate;
 
     return { settings: s, members: members, transactions: txs, withdrawals: wds, info: info, days: days, index: index,
-      summaries: summaries, totals: totals, today: today, todayIdx: todayIdx, expectedThrough: expectedThrough };
+      summaries: summaries, totals: totals, wdInfo: wdInfo, today: today, todayIdx: todayIdx, expectedThrough: expectedThrough };
   }
 
   /* Period aggregation for reports. kind: day | week | month */
@@ -1271,7 +1295,8 @@ function statusPill(st, extra) {
   var label = st === 'ahead' ? 'Ahead' : st === 'behind' ? 'Behind' : 'On track';
   return '<span class="pill ' + st + (extra ? ' ' + extra : '') + '">' + ICON[st] + label + '</span>';
 }
-function txStatusPill(i) {
+function txStatusPill(i, t) {
+  if (t && repaysWd(t)) return '<span class="pill ok inline">Pay-back</span>';
   if (i.takenBack > 0 && !i.allocated && !i.unallocated) return '<span class="pill warn inline">Withdrawn</span>';
   if (i.status === 'unallocated') return '<span class="pill warn inline">Unallocated</span>';
   if (i.status === 'partial') return '<span class="pill warn inline">Partly allocated</span>';
@@ -1280,6 +1305,7 @@ function txStatusPill(i) {
 }
 function allocText(t) {
   var i = model.info[t.id];
+  if (repaysWd(t)) return 'Pays back · ' + repaysWd(t).reason;
   if (!i || !i.from) return i && i.unallocated ? 'Not allocated yet' : i && i.takenBack ? 'Taken out by a withdrawal' : '—';
   var s = range(i.from, i.to) + ' · ' + plural(i.daysTouched, 'day');
   if (i.takenBack > 0) s += ' · ' + money(i.takenBack) + ' taken out';
@@ -1481,7 +1507,7 @@ function renderHome() {
       '<div class="hero-amount"><span class="cur">' + esc(cur()) + '</span>' + num(t.balance) + '</div>' +
       '<div class="hero-sub">Combined deposits <b>' + money(t.deposits) + '</b> · ' + plural(model.transactions.length, 'deposit') +
         (lastTx ? ' · last on <b>' + dm(lastTx.date) + '</b> by ' + esc(mcode(lastTx.memberId)) : '') + '</div>' +
-      (t.withdrawn > 0 ? '<div class="hero-sub">Withdrawn <b>' + money(t.withdrawn) + '</b>' + (t.joint > 0 && t.personal > 0 ? ' · shared ' + money(t.joint) + ' · to be paid back ' + money(t.personal) : t.personal > 0 ? ' · to be paid back' : ' · shared') + '</div>' : '') +
+      (t.withdrawn > 0 ? '<div class="hero-sub">Withdrawn <b>' + money(t.withdrawn) + '</b>' + (t.joint > 0 ? ' · shared ' + money(t.joint) : '') + (t.personal > 0 ? (t.toRepay > 0 ? ' · still to be paid back ' + money(t.toRepay) : ' · ' + money(t.personal) + ' paid back') : '') + '</div>' : '') +
       '<div class="split"><div class="split-bar">' + split + '</div><div class="split-legend">' + legend + '</div></div>' +
     '</div>' +
     '<div class="facts">' +
@@ -1498,12 +1524,14 @@ function renderHome() {
     var covered = s.coveredThrough ? 'Covered through <b>' + dm(s.coveredThrough) + '</b>' : 'No days covered yet';
     var next = s.nextDue ? (s.nextDue <= currentToday ? ' · owes from ' + dm(s.nextDue) : ' · next due ' + dm(s.nextDue)) : '';
     return '<article class="card member">' +
-      '<div class="member-top">' + badge(m.id) + '<div><div class="label">' + (s.takenBack > 0 ? 'Deposited, less withdrawals' : 'Total deposited') + '</div></div>' + statusPill(s.status) + '</div>' +
+      '<div class="member-top">' + badge(m.id) + '<div><div class="label">' + (s.takenBack > s.repaid ? 'Deposited, less withdrawals' : 'Total deposited') + '</div></div>' + statusPill(s.status) + '</div>' +
       '<div class="member-total"><small>' + esc(cur()) + '</small>' + num(s.net) + '</div>' +
       '<div class="ledger-lines">' +
         '<div><span>Expected to date</span><b>' + money(s.expectedToDate) + '</b></div>' +
         '<div><span>Actually deposited</span><b>' + money(s.contributed) + '</b></div>' +
-        (s.takenBack > 0 ? '<div><span>Withdrew, to pay back</span><b class="neg">−' + money(s.takenBack) + '</b></div>' : '') +
+        (s.takenBack > 0 ? '<div><span>Withdrew</span><b class="neg">−' + money(s.takenBack) + '</b></div>' : '') +
+        (s.repaid > 0 ? '<div><span>Paid back</span><b class="pos">+' + money(s.repaid) + '</b></div>' : '') +
+        (s.toRepay > 0 && s.repaid > 0 ? '<div><span>Still to pay back</span><b class="neg">' + money(s.toRepay) + '</b></div>' : '') +
         '<div><span>Difference</span><b class="' + diffCls + '">' + signed(s.variance) + '</b></div>' +
         '<div><span>Outstanding</span><b class="' + (s.outstanding > 0 ? 'neg' : '') + '">' + money(s.outstanding) + '</b></div>' +
         (s.prepaid > 0 ? '<div><span>Prepaid for coming days</span><b class="pos">' + money(s.prepaid) + '</b></div>' : '') +
@@ -1511,6 +1539,7 @@ function renderHome() {
       '<div class="covered-line">' + covered + next + ' · ' + s.daysCovered + ' of ' + plural(s.daysDue, 'day') + ' paid</div>' +
       coverageGrid(m.id) +
       '<div style="display:flex;gap:8px;flex-wrap:wrap" data-write><button class="btn sm" data-act="quick" data-member="' + esc(m.id) + '">+ ' + esc(m.code) + ' deposit</button>' +
+      (s.toRepay > 0 ? '<button class="btn sm ghost" data-act="repay" data-member="' + esc(m.id) + '">Pay back ' + money(s.toRepay) + '</button>' : '') +
       (s.outstanding > 0 ? '<button class="btn sm ghost" data-act="quick" data-member="' + esc(m.id) + '" data-amount="' + s.outstanding + '">Pay ' + money(s.outstanding) + ' due</button>' : '') + '</div>' +
     '</article>';
   }).join('');
@@ -1553,17 +1582,25 @@ function txRowHTML(t) {
   var i = model.info[t.id] || {};
   return '<button class="lrow" data-open="' + esc(t.id) + '">' + badge(t.memberId) +
     '<span style="min-width:0"><span class="t1">' + esc(longDate(t.date)) + '</span><span class="t2" style="display:block">' +
-      (i.from ? 'Covers ' + esc(range(i.from, i.to)) + ' · ' + plural(i.daysTouched, 'day') : i.takenBack ? 'Taken out by a withdrawal' : 'Not allocated') + (t.reference ? ' · <span class="mono">' + esc(t.reference) + '</span>' : '') + '</span></span>' +
+      (repaysWd(t) ? 'Pays back · ' + esc(repaysWd(t).reason) : i.from ? 'Covers ' + esc(range(i.from, i.to)) + ' · ' + plural(i.daysTouched, 'day') : i.takenBack ? 'Taken out by a withdrawal' : 'Not allocated') + (t.reference ? ' · <span class="mono">' + esc(t.reference) + '</span>' : '') + '</span></span>' +
     '<span class="amt">' + money(t.amount) + '</span></button>';
 }
 
-function wdWho(w) { return w.by && w.by !== 'both' && memberById(w.by) ? mcode(w.by) + ' · to pay back' : 'Both · shared'; }
-function wdBadge(w) { return w.by && w.by !== 'both' && memberById(w.by) ? badge(w.by) : '<span class="wbadge" aria-hidden="true">−</span>'; }
+function wdMine(w) { return !!(w && w.by && w.by !== 'both' && memberById(w.by)); }
+function wdPay(w) { return (model.wdInfo && model.wdInfo[w.id]) || { repaid: 0, owed: +w.amount, payments: [] }; }
+function wdWho(w) {
+  if (!wdMine(w)) return 'Both · shared';
+  var i = wdPay(w);
+  return mcode(w.by) + ' · ' + (i.owed <= 0 ? 'paid back' : i.repaid > 0 ? money(i.repaid) + ' of ' + money(w.amount) + ' paid back' : 'to pay back');
+}
+function wdById(id) { return model.withdrawals.filter(function (x) { return x.id === id; })[0]; }
+function repaysWd(t) { var w = t && t.repays && wdById(t.repays); return w && w.by === t.memberId ? w : null; }
+function wdBadge(w) { return wdMine(w) ? badge(w.by) : '<span class="wbadge" aria-hidden="true">−</span>'; }
 function wdRowHTML(w) {
   return '<button class="lrow" data-wd="' + esc(w.id) + '">' + wdBadge(w) +
     '<span style="min-width:0"><span class="t1">' + esc(w.reason || 'Withdrawal') + '</span><span class="t2" style="display:block">' + esc(wdWho(w)) + ' · ' + esc(longDate(w.date)) +
     (w.reference ? ' · <span class="mono">' + esc(w.reference) + '</span>' : '') + '</span></span>' +
-    '<span class="amt out">−' + money(w.amount) + '</span></button>';
+    '<span class="amt out' + (wdMine(w) && wdPay(w).owed <= 0 ? ' done' : '') + '">−' + money(w.amount) + '</span></button>';
 }
 function renderWdAll() {
   var all = model.withdrawals.slice().reverse();
@@ -1790,7 +1827,7 @@ function renderReports() {
   var tiles = [
     ['Total account balance', money(t.balance), (model.settings.balanceMode === 'opening_plus' ? 'Opening balance + deposits' : 'Sum of all deposits') + (t.withdrawn > 0 ? ' − withdrawals' : '')],
   ];
-  if (t.withdrawn > 0) tiles.push(['Total withdrawn', money(t.withdrawn), t.personal > 0 && t.joint > 0 ? 'Shared ' + money(t.joint) + ' · to pay back ' + money(t.personal) : t.personal > 0 ? 'To be paid back' : 'Shared, not paid back']);
+  if (t.withdrawn > 0) tiles.push(['Total withdrawn', money(t.withdrawn), [t.joint > 0 ? 'Shared ' + money(t.joint) : '', t.personal > 0 ? (t.toRepay > 0 ? 'to pay back ' + money(t.toRepay) : 'paid back ' + money(t.personal)) : ''].filter(Boolean).join(' · ').replace(/^t/, 'T')]);
   model.members.forEach(function (m) { tiles.push([m.code + ' total', money(S[m.id].net), plural(S[m.id].txCount, 'deposit') + (S[m.id].takenBack > 0 ? ' · −' + money(S[m.id].takenBack) + ' withdrawn' : '')]); });
   tiles.push(['Total expected', money(t.expectedToDate), 'Schedule up to ' + dm(currentToday)]);
   tiles.push(['Total actually deposited', money(t.deposits), 'All recorded deposits']);
@@ -2047,7 +2084,10 @@ function openWdForm(existing) {
     '<label class="field"><span>Reference</span><input class="input mono" name="reference" maxlength="80" placeholder="Optional" value="' + esc(w.reference || '') + '"></label></div>' +
     '<div class="preview" aria-live="polite"></div>' +
     '<div class="err" hidden></div>' +
+    (existing && wdMine(existing) && wdPay(existing).repaid > 0 ? '<div class="paidback">' + wdPay(existing).payments.map(function (t) { return '<div><span>Paid back ' + esc(dm(t.date, true)) + '</span><b class="pos">+' + money(t.amount) + '</b></div>'; }).join('') +
+      (wdPay(existing).owed > 0 ? '<div><span>Still to pay back</span><b class="neg">' + money(wdPay(existing).owed) + '</b></div>' : '<div><span>Fully paid back</span><b class="pos">✓</b></div>') + '</div>' : '') +
     '<div class="sheet-foot">' + (existing ? '<button class="btn ghost" type="button" data-del style="color:var(--bad);margin-right:auto">Delete</button>' : '') +
+      (existing && wdMine(existing) && wdPay(existing).owed > 0 ? '<button class="btn" type="button" data-repay>Pay back</button>' : '') +
       '<button class="btn" type="button" data-close>Cancel</button><button class="btn primary" type="submit">' + (existing ? 'Save changes' : 'Save withdrawal') + '</button></div>';
   function amt() { return Math.round(parseFloat(f.amount.value) * 100) / 100; }
   function who() { return (f.querySelector('[name=by]:checked') || {}).value || 'both'; }
@@ -2076,6 +2116,8 @@ function openWdForm(existing) {
     p.then(function () { toast((out.by === 'both' ? 'Shared withdrawal' : mcode(out.by) + ' withdrawal') + ' of ' + money(a) + ' recorded.'); }).catch(function () {});
   });
   var body = openModal(existing ? 'Edit withdrawal' : 'Record a withdrawal', f, { focus: '[name=amount]' });
+  var rp = body.querySelector('[data-repay]');
+  if (rp) rp.onclick = function () { closeModal(); openRepay(w.id); };
   var del = body.querySelector('[data-del]');
   if (del) del.onclick = function () {
     closeModal();
@@ -2083,12 +2125,55 @@ function openWdForm(existing) {
       .then(function (ok) { if (ok) { var p = store.deleteWd(w.id); if (store.kind === 'local') renderAll(); p.then(function () { toast('Withdrawal deleted.'); }).catch(function () {}); } });
   };
 }
+/* Pay back a member's withdrawal: recorded as that member's deposit, marked as refunding it. */
+function openRepay(wdId, memberId) {
+  if (!writable) { toast('You can view this ledger but not change it.'); return; }
+  var open = model.withdrawals.filter(function (w) { return wdMine(w) && wdPay(w).owed > 0 && (!memberId || w.by === memberId); });
+  if (!open.length) { toast('Nothing left to pay back.'); return; }
+  var sel = wdId && open.filter(function (w) { return w.id === wdId; })[0] || open[0];
+  var f = document.createElement('form'); f.className = 'stack'; f.setAttribute('autocomplete', 'off');
+  f.innerHTML =
+    (open.length > 1 ? '<label class="field"><span>Which withdrawal?</span><select class="input" name="wd">' + open.map(function (w) {
+      return '<option value="' + esc(w.id) + '"' + (w.id === sel.id ? ' selected' : '') + '>' + esc(mcode(w.by) + ' · ' + w.reason + ' · ' + dm(w.date) + ' · ' + money(wdPay(w).owed) + ' left') + '</option>'; }).join('') + '</select></label>' : '') +
+    '<div class="wdsum"></div>' +
+    '<label class="field"><span>Amount paid back</span><div class="amount-input"><b>' + esc(cur()) + '</b><input class="input" name="amount" type="number" inputmode="decimal" min="1" step="any" required></div></label>' +
+    '<div class="row2"><label class="field"><span>Date</span><input class="input" type="date" name="date" value="' + esc(currentToday) + '" required></label>' +
+    '<label class="field"><span>Reference</span><input class="input mono" name="reference" maxlength="80" placeholder="Optional"></label></div>' +
+    '<div class="preview" aria-live="polite"></div><div class="err" hidden></div>' +
+    '<div class="sheet-foot"><button class="btn" type="button" data-close>Cancel</button><button class="btn primary" type="submit">Save pay-back</button></div>';
+  function cw() { return f.wd ? wdById(f.wd.value) : sel; }
+  function amt() { return Math.round(parseFloat(f.amount.value) * 100) / 100; }
+  function head() {
+    var w = cw(), i = wdPay(w);
+    f.querySelector('.wdsum').innerHTML = '<div class="lrow static">' + badge(w.by) + '<span style="min-width:0"><span class="t1">' + esc(w.reason) + '</span><span class="t2" style="display:block">Withdrew ' + esc(longDate(w.date)) + (i.repaid > 0 ? ' · ' + money(i.repaid) + ' paid back' : '') + '</span></span><span class="amt out">−' + money(w.amount) + '</span></div>';
+    f.amount.value = i.owed;
+  }
+  function sync() {
+    var w = cw(), i = wdPay(w), a = amt(), left = i.owed - (a > 0 ? a : 0);
+    f.querySelector('.preview').innerHTML = a > 0 ? (left <= 0 ? '<b>Fully paid back.</b> ' : 'Still to pay back after this: <b>' + money(left) + '</b>. ') + 'Balance after: <b>' + money(model.totals.balance + a) + '</b>' : 'Left to pay back: <b>' + money(i.owed) + '</b>';
+  }
+  if (f.wd) f.wd.addEventListener('change', function () { head(); sync(); });
+  f.addEventListener('input', sync);
+  head(); sync();
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var w = cw(), i = wdPay(w), a = amt(), err = f.querySelector('.err');
+    if (!(a > 0)) return showErr(err, 'Enter an amount greater than zero.');
+    if (a > i.owed) return showErr(err, 'Only ' + money(i.owed) + ' is left to pay back. Record anything above that as a normal deposit.');
+    if (!Ledger.isDate(f.date.value)) return showErr(err, 'Choose the date.');
+    err.hidden = true;
+    var t = { id: uid('tx'), date: f.date.value, memberId: w.by, amount: a, reference: f.reference.value.trim(), details: '', note: 'Pay back: ' + w.reason,
+      maskNames: true, source: 'manual', allocation: { method: 'auto' }, repays: w.id, createdAt: new Date().toISOString() };
+    saveTx(t).then(function () { closeModal(); toast(mcode(w.by) + (a >= i.owed ? ' has fully paid back ' : ' paid back ') + money(a) + '.'); });
+  });
+  openModal('Pay back a withdrawal', f, { focus: '[name=amount]' });
+}
 function openWdView(id) {
   var w = model.withdrawals.filter(function (x) { return x.id === id; })[0]; if (!w) return;
   if (writable) { openWdForm(w); return; }
   openModal('Withdrawal',
     '<div class="detail-amt" style="color:var(--bad)">−' + money(w.amount) + '</div><div class="muted" style="font-size:14px">' + esc(longDate(w.date)) + '</div>' +
-    '<dl class="kv"><dt>Who</dt><dd>' + esc(wdWho(w)) + '</dd><dt>What it was for</dt><dd>' + esc(w.reason || '—') + '</dd><dt>Reference</dt><dd class="mono">' + (w.reference ? esc(w.reference) : '—') + '</dd></dl>', { focus: '[data-close]' });
+    '<dl class="kv"><dt>Who</dt><dd>' + esc(wdWho(w)) + '</dd>' + (wdMine(w) && wdPay(w).repaid > 0 ? '<dt>Paid back</dt><dd>' + wdPay(w).payments.map(function (t) { return esc(dm(t.date, true)) + ' · ' + money(t.amount); }).join('<br>') + '</dd>' : '') + '<dt>What it was for</dt><dd>' + esc(w.reason || '—') + '</dd><dt>Reference</dt><dd class="mono">' + (w.reference ? esc(w.reference) : '—') + '</dd></dl>', { focus: '[data-close]' });
 }
 
 /* Add / edit transaction */
@@ -2148,7 +2233,7 @@ function openTxForm(existing) {
 }
 function allocPreview(x) {
   var list = state.transactions.filter(function (t) { return t.id !== x.id; }).concat([x]);
-  var m2 = Ledger.compute({ members: state.members, settings: state.settings, transactions: list }, currentToday);
+  var m2 = Ledger.compute({ members: state.members, settings: state.settings, transactions: list, withdrawals: state.withdrawals || [] }, currentToday);
   var i = m2.info[x.id], s = m2.summaries[x.memberId];
   if (!i) return '';
   var out = i.from ? 'Covers <b>' + esc(range(i.from, i.to)) + '</b> · ' + plural(i.daysTouched, 'day') + ' · ' + money(i.allocated) + ' allocated' : 'Not allocated to any day';
@@ -2174,7 +2259,8 @@ function openTxView(id) {
       '<dt>Details</dt><dd><span id="detText">' + (esc(shownDetails(t)) || '—') + '</span>' + (t.details && t.maskNames !== false && maskNames(t.details) !== t.details ? ' <button class="linkbtn" id="revealBtn">Show original</button>' : '') + '</dd>' +
       (t.note ? '<dt>Note</dt><dd>' + esc(t.note) + '</dd>' : '') +
       '<dt>Allocation</dt><dd>' + esc(method) + '</dd>' +
-      '<dt>Status</dt><dd>' + txStatusPill(i) + '</dd>' +
+      (repaysWd(t) ? '<dt>Pays back</dt><dd>' + esc(repaysWd(t).reason) + ' · withdrawn ' + esc(dm(repaysWd(t).date, true)) + '</dd>' : '') +
+      '<dt>Status</dt><dd>' + txStatusPill(i, t) + '</dd>' +
       '<dt>Pays for</dt><dd>' + (i.allocs.length ? '<div class="alloc-days">' + i.allocs.map(function (x) { return '<span class="' + (x.date > currentToday ? 'pre' : '') + '">' + esc(dayName(x.date) + ' ' + dm(x.date)) + ' · ' + num(x.amount) + '</span>'; }).join('') + '</div>' : '—') + '</dd>' +
       (t.source === 'import' ? '<dt>Source</dt><dd>Imported bank record</dd>' : '') +
     '</dl>' +
@@ -2275,9 +2361,9 @@ function exportTxCsv() {
   var rows = [['type', 'id', 'date', 'member', 'amount', 'currency', 'reference', 'description', 'note', 'allocation_method', 'allocated_from', 'allocated_to', 'days_covered', 'allocated', 'unallocated', 'status', 'source']];
   model.transactions.forEach(function (t) {
     var i = model.info[t.id], a = t.allocation || {};
-    rows.push(['deposit', t.id, t.date, mcode(t.memberId), t.amount, cur(), t.reference, shownDetails(t), t.note, a.method || 'auto', i.from || '', i.to || '', i.daysTouched, i.allocated, i.unallocated, i.status, t.source || '']);
+    rows.push([repaysWd(t) ? 'pay-back' : 'deposit', t.id, t.date, mcode(t.memberId), t.amount, cur(), t.reference, shownDetails(t), t.note, a.method || 'auto', i.from || '', i.to || '', i.daysTouched, i.allocated, i.unallocated, i.status, t.source || '']);
   });
-  model.withdrawals.forEach(function (w) { var mine = w.by && w.by !== 'both'; rows.push(['withdrawal', w.id, w.date, mine ? mcode(w.by) : 'BOTH', -w.amount, cur(), w.reference || '', w.reason || '', mine ? 'to pay back' : 'shared', '', '', '', '', '', '', '', 'manual']); });
+  model.withdrawals.forEach(function (w) { var mine = w.by && w.by !== 'both'; rows.push(['withdrawal', w.id, w.date, mine ? mcode(w.by) : 'BOTH', -w.amount, cur(), w.reference || '', w.reason || '', mine ? (wdPay(w).owed <= 0 ? 'paid back' : wdPay(w).repaid > 0 ? 'part paid back' : 'to pay back') : 'shared', '', '', '', '', '', '', '', 'manual']); });
   saveFile('ledger-transactions-' + currentToday + '.csv', rows.map(function (r) { return r.map(csvCell).join(','); }).join('\n'), 'text/csv');
 }
 function exportDaysCsv() {
@@ -2367,13 +2453,17 @@ function summaryData(asOf) {
   var m = Ledger.compute({ members: state.members, settings: state.settings, transactions: txs, withdrawals: wds }, asOf);
   var people = m.members.map(function (mem) {
     var s = m.summaries[mem.id];
-    return { id: mem.id, name: shareName(mem), contributed: s.net, gross: s.contributed, takenBack: s.takenBack, expected: s.expectedToDate, variance: s.variance, outstanding: s.outstanding };
+    return { id: mem.id, name: shareName(mem), contributed: s.net, gross: s.contributed, takenBack: s.takenBack, repaid: s.repaid, toRepay: s.toRepay, expected: s.expectedToDate, variance: s.variance, outstanding: s.outstanding };
   });
   var expected = people.reduce(function (a, p) { return a + p.expected; }, 0);
   return { asOf: asOf, model: m, people: people, txs: m.transactions, wds: m.withdrawals, withdrawn: m.totals.withdrawn, balance: m.totals.balance,
     combined: m.totals.deposits - m.totals.personal, actual: m.totals.saved - m.totals.personal, expected: expected, variance: m.totals.saved - m.totals.personal - expected };
 }
-function shareWho(w, nameOf) { return w.by && w.by !== 'both' && nameOf[w.by] ? nameOf[w.by] + ', to pay back' : 'both, shared'; }
+function shareWho(w, nameOf) {
+  if (!(w.by && w.by !== 'both' && nameOf[w.by])) return 'both, shared';
+  var i = wdPay(w);
+  return nameOf[w.by] + (i.owed <= 0 ? ', paid back' : i.repaid > 0 ? ', ' + smsMoney(i.repaid) + ' paid back, ' + smsMoney(i.owed) + ' to go' : ', to pay back');
+}
 function buildSummaryText(d, format, withRefs) {
   var L = [];
   var nameOf = {}; d.people.forEach(function (p) { nameOf[p.id] = p.name; });
@@ -2407,15 +2497,15 @@ function buildSummaryText(d, format, withRefs) {
     order.forEach(function (p, idx) {
       var mine = d.txs.filter(function (t) { return t.memberId === p.id; }).map(function (t) { return { t: t, date: t.date }; })
         .concat(d.wds.filter(function (w) { return w.by === p.id; }).map(function (w) { return { w: w, date: w.date }; }))
-        .sort(function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : 0; });
+        .sort(function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : (a.w ? 0 : 1) - (b.w ? 0 : 1); });
       if (idx) L.push('');
       L.push(p.name + ':');
       if (!mine.length) { L.push('No deposits yet'); return; }
       mine.forEach(function (e) {
         var when = dd(e.date) + (multiYear ? ' ' + e.date.slice(0, 4) : '');
-        if (e.w) { L.push('• ' + when + ' — withdrew ' + smsMoney(e.w.amount) + (e.w.reason ? ' (' + e.w.reason + ')' : '') + ', to pay back'); return; }
-        var ref = withRefs ? txRef(e.t) : '';
-        L.push('• ' + when + ' — ' + smsMoney(e.t.amount) + (ref ? ' (Ref: ' + ref + ')' : ''));
+        if (e.w) { L.push('• ' + when + ' — withdrew ' + smsMoney(e.w.amount) + (e.w.reason ? ' (' + e.w.reason + ')' : '') + (wdPay(e.w).owed <= 0 ? ', paid back' : ', to pay back')); return; }
+        var ref = withRefs ? txRef(e.t) : '', rw = repaysWd(e.t);
+        L.push('• ' + when + ' — ' + (rw ? 'paid back ' : '') + smsMoney(e.t.amount) + (rw ? ' (' + rw.reason + ')' : '') + (ref ? ' (Ref: ' + ref + ')' : ''));
       });
     });
   }
@@ -2519,6 +2609,7 @@ document.addEventListener('click', function (e) {
   if (a === 'quick') openQuick(act.getAttribute('data-member'), act.getAttribute('data-amount'));
   else if (a === 'add') openTxForm(null);
   else if (a === 'withdraw') openWdForm(null);
+  else if (a === 'repay') openRepay(null, act.getAttribute('data-member'));
   else if (a === 'allocate') openAllocate(txFilter.member !== 'all' ? txFilter.member : null);
   else if (a === 'csv-tx') exportTxCsv();
   else if (a === 'csv-days') exportDaysCsv();
