@@ -136,7 +136,7 @@
     var t0 = Date.now(), lines = [];
     st.x.forEach(function (x) { lines.push({ me: true, text: x.q }); if (x.a && !x.bad) lines.push({ text: x.a }); });
     var ctl = window.AbortController ? new AbortController() : null, late = setTimeout(function () { if (ctl) ctl.abort(); }, 24000);
-    fetch('/api/sky', { method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: ctl ? ctl.signal : undefined, body: JSON.stringify({ lines: lines.slice(-16), brief: st.brief, page: location.pathname }) })
+    fetch('/api/sky', { method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: ctl ? ctl.signal : undefined, body: JSON.stringify({ lines: lines.slice(-16), brief: st.brief, page: location.pathname, seen: [].concat.apply([], st.x.map(function (x) { return (x.cards || []).map(function (c) { return c.id; }); })).filter(Boolean) }) })
       .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.error); return j; }); })
       .then(function (j) { return new Promise(function (ok) { setTimeout(function () { ok(j); }, Math.max(0, 1100 - (Date.now() - t0))); }); })
       .then(function (j) { var x = st.x[st.x.length - 1]; x.a = j.text; x.cards = j.cards; x.next = j.next; if (!st.sent) st.brief = j.brief || st.brief; })
