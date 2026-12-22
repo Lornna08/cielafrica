@@ -6,11 +6,11 @@
 (function () {
   'use strict';
   if (window.__sky) return; window.__sky = 1;
-  var V = '20261222f', KEY = 'ciel:sky4', D = document, WA = '254117959105';
+  var V = '20261222g', KEY = 'ciel:sky4', D = document, WA = '254117959105';
   var phone = matchMedia('(max-width:640px)'), still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var light = !!(navigator.connection && (navigator.connection.saveData || /2g/.test(navigator.connection.effectiveType || '')));
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
-  var st = { x: [], about: '', sent: 0 };
+  var st = { x: [], about: '', name: '', sent: 0 };
   try { var old = JSON.parse(sessionStorage.getItem(KEY) || 'null'); if (old && Array.isArray(old.x)) { st = old; st.x = st.x.filter(function (m) { return m && m.a; }); } } catch (e) { }
   var keep = function () { try { sessionStorage.setItem(KEY, JSON.stringify(st)); } catch (e) { } };
 
@@ -42,7 +42,7 @@
     D.body.appendChild(box);
     body = box.querySelector('.sky-body'); form = box.querySelector('.sky-in'); msg = box.querySelector('textarea'); go = form.querySelector('button');
     box.querySelector('[data-shut]').addEventListener('click', close);
-    box.querySelector('[data-new]').addEventListener('click', function () { if (busy) return; st = { x: [], about: '', sent: 0 }; keep(); paint(); body.scrollTop = 0; });
+    box.querySelector('[data-new]').addEventListener('click', function () { if (busy) return; st = { x: [], about: '', name: '', sent: 0 }; keep(); paint(); body.scrollTop = 0; });
     msg.addEventListener('input', grow);
     msg.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.shiftKey && !phone.matches && !e.isComposing) { e.preventDefault(); submit(); } });
     form.addEventListener('submit', function (e) { e.preventDefault(); submit(); });
@@ -112,10 +112,10 @@
     var m = st.x[st.x.length - 1], t0 = Date.now(), lines = [];
     st.x.forEach(function (k) { lines.push({ me: true, text: k.q }); if (k.a && !k.bad) lines.push({ text: k.a }); });
     var ctl = window.AbortController ? new AbortController() : null, late = setTimeout(function () { if (ctl) ctl.abort(); }, 24000);
-    fetch('/api/sky', { method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: ctl ? ctl.signal : undefined, body: JSON.stringify({ lines: lines.slice(-40), page: location.pathname, sent: !!st.sent, seen: [].concat.apply([], st.x.map(function (k) { return (k.cards || []).map(function (c) { return c.id; }); })).filter(Boolean) }) })
+    fetch('/api/sky', { method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: ctl ? ctl.signal : undefined, body: JSON.stringify({ lines: lines.slice(-40), page: location.pathname, sent: !!st.sent, name: st.name, about: st.about, seen: [].concat.apply([], st.x.map(function (k) { return (k.cards || []).map(function (c) { return c.id; }); })).filter(Boolean) }) })
       .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.error); return j; }); })
       // the project is with the team before she says so
-      .then(function (j) { if (j.about) st.about = j.about; return j.lead && !st.sent ? pass(j.lead).then(function () { st.sent = 1; return j; }, function () { return { text: 'I have everything, but it didn’t go through to the team just now. Send it on WhatsApp and they’ll pick it up from there. Your project is already written in the message.', cards: [{ id: 'whatsapp', title: TEAM.title, sub: TEAM.sub, href: TEAM.href, project: 1 }], next: [] }; }) : j; })
+      .then(function (j) { if (j.about) st.about = j.about; if (j.name) st.name = j.name; return j.lead && !st.sent ? pass(j.lead).then(function () { st.sent = 1; return j; }, function () { return { text: 'I have everything, but it didn’t go through to the team just now. Send it on WhatsApp and they’ll pick it up from there. Your project is already written in the message.', cards: [{ id: 'whatsapp', title: TEAM.title, sub: TEAM.sub, href: TEAM.href, project: 1 }], next: [] }; }) : j; })
       .then(function (j) { return new Promise(function (ok) { setTimeout(function () { ok(j); }, Math.max(0, 900 - (Date.now() - t0))); }); })
       .then(function (j) { m.a = j.text; m.cards = j.cards; m.next = j.next; })
       .catch(function (e) { m.bad = 1; m.a = e && e.message && !/fetch|abort|json|token|load|network/i.test(e.message) ? e.message : 'The connection dropped before I could answer. Send that again, or carry on with the team on WhatsApp.'; m.cards = [TEAM]; m.next = [m.q.slice(0, 60)]; })
