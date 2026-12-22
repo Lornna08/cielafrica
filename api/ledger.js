@@ -212,8 +212,13 @@ module.exports = async function handler(req, res) {
         data: { members: doc.members, settings: doc.settings, transactions: doc.transactions, withdrawals: doc.withdrawals || [], breaks: doc.breaks || [] }
       });
       const carry = !!body.carry && num(ar.balance) > 0;
-      doc.settings = Object.assign({}, doc.settings, { startDate: start, balanceMode: carry ? 'opening_plus' : 'deposits', openingBalance: carry ? num(ar.balance) : 0 });
+      doc.settings = Object.assign({}, doc.settings, { startDate: start, balanceMode: carry ? 'opening_plus' : 'deposits', openingBalance: carry ? num(ar.balance) : 0, title: String(body.title || '').trim().slice(0, 60) });
       doc.transactions = []; doc.withdrawals = []; doc.breaks = [];
+    } else if (body.op === 'renameRound') {
+      const name = String(body.name || '').replace(/\s+/g, ' ').trim().slice(0, 60);
+      const r = (doc.archives || []).find(x => x.id === String(body.id));
+      if (!r || !name) return res.status(400).json({ ok: false, error: 'Give it a title.' });
+      r.name = name;
     } else if (body.op === 'saveSettings') {
       doc.settings = cleanSettings(body.settings);
     } else if (body.op === 'saveMembers') {

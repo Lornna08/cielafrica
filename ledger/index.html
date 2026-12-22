@@ -67,7 +67,7 @@ h3{font-size:16px;font-weight:700}
 .brand{display:flex;align-items:center;gap:10px;min-width:0;margin-right:auto}
 .brand-mark{width:34px;height:34px;flex:none;border-radius:10px;background:var(--ink);color:var(--bg);display:grid;place-items:center}
 .brand-name{font-family:var(--font-display);font-weight:800;font-size:16px;letter-spacing:-.01em;white-space:nowrap}
-.brand-sub{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand-sub{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:190px}
 .tabs{display:none;gap:2px;background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:3px}
 .tab{border:0;background:none;padding:7px 13px;white-space:nowrap;border-radius:9px;font-weight:600;font-size:14px;color:var(--ink-2);cursor:pointer}
 .tab:hover{color:var(--ink)}
@@ -1467,6 +1467,10 @@ function ServerStore() {
       notify(); return write('deleteBreak', { id: id });
     },
     restart: function (opts) { return write('restart', opts); },
+    renameRound: function (id, name) {
+      (state.archives || []).forEach(function (a) { if (a.id === id) a.name = name; });
+      notify(); return write('renameRound', { id: id, name: name });
+    },
     saveSettingsMembers: function (s, ms) { state.settings = s; state.members = ms; notify(); return write('saveSettingsMembers', { settings: s, members: ms }); },
     saveSettings: function (s) { state.settings = s; notify(); return write('saveSettings', { settings: s }); },
     saveMembers: function (ms) { state.members = ms; notify(); return write('saveMembers', { members: ms }); },
@@ -1504,7 +1508,8 @@ function renderAll() {
   recompute();
   $('#loading').hidden = true;
   $('#todayChip span').textContent = 'Today · ' + dayName(currentToday) + ' ' + dm(currentToday);
-  $('#brandSub').textContent = model.members.map(function (m) { return m.code; }).join(' · ') + ' · since ' + dm(model.settings.startDate, true);
+  var ttl = archView ? archView.name : (state.settings.title || '');
+  $('#brandSub').textContent = (ttl ? ttl + ' · ' : '') + model.members.map(function (m) { return m.code; }).join(' · ') + ' · since ' + dm(model.settings.startDate, true);
   $$('.curLbl').forEach(function (el) { el.textContent = cur(); });
   renderSegs();
   showView(view, true);
@@ -2085,8 +2090,9 @@ function renderBreaks() {
   var ar = (state.archives || []).slice().reverse();
   $('#archList').innerHTML = (ar.length ? ar.map(function (a) {
     return '<div class="brk"><span class="bi" aria-hidden="true">🗂</span><span class="bt"><b>' + esc(a.name) + '</b><small>' + esc(dm(a.from, true)) + ' – ' + esc(dm(a.to, true)) + ' · saved ' + money(a.saved) + '</small></span>' +
-      '<button type="button" class="btn sm" data-arch="' + esc(a.id) + '">View</button></div>';
-  }).join('') : '') + '<div class="brk"><span class="bi" aria-hidden="true">●</span><span class="bt"><b>Current savings</b><small>Since ' + esc(dm(model.settings.startDate, true)) + ' · balance ' + money(model.totals.balance) + '</small></span></div>';
+      '<button type="button" class="btn sm ghost" data-write data-rename="' + esc(a.id) + '">Rename</button><button type="button" class="btn sm" data-arch="' + esc(a.id) + '">View</button></div>';
+  }).join('') : '') + '<div class="brk"><span class="bi" aria-hidden="true">●</span><span class="bt"><b>' + esc(state.settings.title || 'Current savings') + '</b><small>Now · since ' + esc(dm(state.settings.startDate || model.settings.startDate, true)) + ' · balance ' + money(archView ? 0 : model.totals.balance) + '</small></span>' +
+    '<button type="button" class="btn sm ghost" data-write data-rename="current">' + (state.settings.title ? 'Rename' : 'Add title') + '</button></div>';
 }
 function renderSettingsLive() {
   renderBreaks();
@@ -2270,7 +2276,8 @@ function openRestart() {
   if (!writable) return;
   var t = model.totals, bal = t.balance;
   var f = document.createElement('form'); f.className = 'stack'; f.setAttribute('autocomplete', 'off');
-  f.innerHTML = '<label class="field"><span>Name for the finished savings</span><input class="input" name="name" maxlength="60" required value="Savings ' + esc(dm(model.settings.startDate, true)) + ' – ' + esc(dm(currentToday, true)) + '"></label>' +
+  f.innerHTML = '<label class="field"><span>Title of the finished savings</span><input class="input" name="name" maxlength="60" required placeholder="e.g. Kitchen renovation" value="' + esc(state.settings.title || '') + '"></label>' +
+    '<label class="field"><span>What is the new savings for? <small>optional</small></span><input class="input" name="next" maxlength="60" placeholder="You can add it later"></label>' +
     '<label class="field"><span>New savings start on</span><input class="input" type="date" name="start" value="' + currentToday + '" required></label>' +
     (bal > 0 ? '<label class="check"><input type="checkbox" name="carry"> <span>Carry the ' + money(bal) + ' still in the account into the new savings</span></label>' : '') +
     '<div class="preview">Deposits ' + money(t.deposits) + (t.withdrawn ? ' · withdrawn ' + money(t.withdrawn) : '') + ' · ' + plural(model.transactions.length, 'deposit') + '.<br>It is kept under Savings rounds, read only. The new savings starts empty with the same members and daily amounts.</div>' +
@@ -2279,15 +2286,31 @@ function openRestart() {
   f.addEventListener('submit', function (e) {
     e.preventDefault(); var err = f.querySelector('.err');
     var name = f.name.value.trim(), start = f.start.value;
-    if (!name) return showErr(err, 'Give the finished savings a name.');
+    if (!name) return showErr(err, 'Give the finished savings a title.');
     if (!Ledger.isDate(start)) return showErr(err, 'Pick the start date of the new savings.');
     var arch = { name: name, from: model.settings.startDate, to: currentToday, saved: t.deposits, withdrawn: t.withdrawn, balance: bal };
     var btn = f.querySelector('[type=submit]'); btn.disabled = true;
-    store.restart({ start: start, carry: !!(f.carry && f.carry.checked), archive: arch }).then(function () {
+    store.restart({ start: start, carry: !!(f.carry && f.carry.checked), archive: arch, title: f.next.value.replace(/\s+/g, ' ').trim() }).then(function () {
       closeModal(); settingsDirty = false; renderAll(); toast('New savings started. “' + name + '” is kept under Savings rounds.');
     }).catch(function () { btn.disabled = false; });
   });
   openModal('Finish and start new savings', f, { focus: '[name=name]' });
+}
+function openRename(id) {
+  if (!writable) return;
+  var cur = id === 'current', a = cur ? null : (state.archives || []).filter(function (x) { return x.id === id; })[0];
+  if (!cur && !a) return;
+  var f = document.createElement('form'); f.className = 'stack'; f.setAttribute('autocomplete', 'off');
+  f.innerHTML = '<label class="field"><span>What is this savings for?</span><input class="input" name="title" maxlength="60" placeholder="e.g. Kitchen renovation" value="' + esc(cur ? state.settings.title || '' : a.name) + '"></label>' +
+    '<div class="err" hidden></div><div class="sheet-foot"><button class="btn" type="button" data-close>Cancel</button><button class="btn primary" type="submit">Save</button></div>';
+  f.addEventListener('submit', function (e) {
+    e.preventDefault(); var t = f.title.value.replace(/\s+/g, ' ').trim();
+    if (!cur && !t) return showErr(f.querySelector('.err'), 'Give it a title.');
+    closeModal();
+    var p = cur ? store.saveSettings(Object.assign({}, state.settings, { title: t })) : store.renameRound(id, t);
+    p.then(function () { renderAll(); toast('Title saved.'); }).catch(function () {});
+  });
+  openModal(cur ? 'Title of this savings' : 'Rename savings', f, { focus: '[name=title]' });
 }
 /* look at a finished savings: the whole app shows it, read only, until Back */
 var archView = null, roleBefore = null;
@@ -2782,6 +2805,7 @@ document.addEventListener('click', function (e) {
   var vl = e.target.closest('[data-view-link]'); if (vl) { showView(vl.getAttribute('data-view-link')); return; }
   var op = e.target.closest('[data-open]'); if (op && !e.target.closest('.overlay')) { openTxView(op.getAttribute('data-open')); return; }
   var wo = e.target.closest('[data-wd]'); if (wo && !e.target.closest('.overlay')) { openWdView(wo.getAttribute('data-wd')); return; }
+  var rn = e.target.closest('[data-rename]'); if (rn) { openRename(rn.getAttribute('data-rename')); return; }
   var db = e.target.closest('[data-delbrk]'); if (db) { deleteBreak(db.getAttribute('data-delbrk')); return; }
   var ab = e.target.closest('[data-arch]'); if (ab) { openArchive(ab.getAttribute('data-arch')); return; }
   var act = e.target.closest('[data-act]'); if (!act) return;
