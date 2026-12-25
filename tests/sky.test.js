@@ -120,3 +120,12 @@ test('without the AI she still asks everything and writes the brief', async () =
   for (const t of ['Wanjiku', 'A website', 'a salon in Thika for busy women', 'booking and a gallery', '4 stylists, with a deposit', 'mpesa', 'home, services, gallery', 'pink and gold', 'no idea', 'I have photos', 'glow.co.ke', 'March', 'your advice', 'that is all', '0712 345 678']) { lines.push({ me: true, text: t }); r = await B.reply({ lines, brief, page: '/' }); brief = JSON.parse(JSON.stringify(r.brief)); lines.push({ text: r.text }); }
   assert.ok(r.lead, r.text); const m = Object.fromEntries(r.lead.rows); assert.equal(r.lead.name, 'Wanjiku'); assert.equal(m['Colours and style'], 'pink and gold'); assert.equal(m.Launch, 'March'); assert.equal(m['Not answered yet'], undefined);
 });
+test('meetings, payments, NDAs, partners, jobs, trust, files, existing projects', () => {
+  const C = [['Can we meet?', 'meet'], ['where is your office', 'meet'], ['do you sign NDAs', 'nda'], ['are you hiring?', 'jobs'], ['I want to partner with you', 'partner'], ['is this legit?', 'legit'], ['can I send you my logo', 'files'], ['how far is my website?', 'status'], ['can I pay from the UK by bank transfer', 'pay'], ['why not use wix', 'wix'], ['can I edit it myself', 'edit'], ['is hosting monthly?', 'hosting']];
+  assert.deepEqual(C.filter(([q, id]) => saved(q, f).id !== id).map(([q, id]) => `${q}: ${saved(q, f).id}, not ${id}`), []);
+  A.forEach(a => { const t = typeof a[2] === 'function' ? a[2](f) : a[2]; assert.doesNotMatch(t, /\boffice\b|no office/i, a[0]); });
+  ['how far is my website?', 'what is the status of our project', 'is my site ready?', 'any update on my app'].forEach(t => assert.match(t, B.STATUS));
+  ['my shop is still on Instagram', 'I want my website ready when school opens', 'my website should be done by March'].forEach(t => assert.doesNotMatch(t, B.STATUS));
+  ['can I send you my logo', 'where do I upload the photos?'].forEach(t => assert.match(t, B.FILES));
+  ['customers should upload photos', 'I want to show photos of my products'].forEach(t => assert.doesNotMatch(t, B.FILES));
+});
