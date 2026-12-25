@@ -517,7 +517,7 @@
     },
     "api/sky.js": {
       "maxDuration": 25,
-      "includeFiles": "{services.html,data/products.js,data/templates.js,data/photobooks.js}"
+      "includeFiles": "{services.html,about.html,assets/js/scopes.js,data/products.js,data/templates.js,data/photobooks.js,data/work.js,data/designs.js}"
     },
     "api/ig-trim.js": {
       "maxDuration": 300,
