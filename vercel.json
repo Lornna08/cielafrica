@@ -441,6 +441,11 @@
   ],
   "redirects": [
     {
+      "source": "/branding",
+      "destination": "/services",
+      "permanent": false
+    },
+    {
       "source": "/photobooks/studio",
       "destination": "/photobooks",
       "permanent": false
