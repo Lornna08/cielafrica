@@ -6,7 +6,7 @@
 (function () {
   'use strict';
   if (window.__sky) return; window.__sky = 1;
-  var V = '20261225d', KEY = 'ciel:sky7', D = document, WA = '254117959105';
+  var V = '20261225e', KEY = 'ciel:sky7', D = document, WA = '254117959105';
   var phone = matchMedia('(max-width:640px)'), still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var light = !!(navigator.connection && (navigator.connection.saveData || /2g/.test(navigator.connection.effectiveType || '')));
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };

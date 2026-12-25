@@ -24,7 +24,7 @@
 @media(max-width:640px){.sky-btn{--s:54px;bottom:calc(var(--e) + 52px + .8rem)}.sky-btn .sky-cloud{width:41px;height:36px}}
 
 /* the chat room: a night sky with Ciel's orange running through it. A window over the page, never the whole page */
-.sky{--sheet:#0e0b0a;--glow:radial-gradient(130% 62% at 50% 112%,rgba(255,98,28,.8),rgba(255,72,12,.28) 45%,transparent 72%),radial-gradient(70% 34% at 100% 0,rgba(255,138,61,.2),transparent 70%);--art:url(/assets/img/sky/room.svg);
+.sky{--sheet:#0e0b0a;--glow:radial-gradient(130% 62% at 50% 112%,rgba(255,98,28,.8),rgba(255,72,12,.28) 45%,transparent 72%),radial-gradient(70% 34% at 100% 0,rgba(255,138,61,.2),transparent 70%);--art:url(/assets/img/sky/night.svg);
   --hers:linear-gradient(180deg,#332b28,#28211f);--herline:rgba(255,226,204,.11);--hert:#fff6ef;--soft:rgba(255,236,222,.62);--mine:linear-gradient(135deg,#f2641c,#d63f07);--minet:#fff;--mines:rgba(255,255,255,.85);
   --tap:#2f1b12;--tapline:rgba(255,150,86,.6);--tapt:#ffc094;--link:#ffb27a;--field:#241d1b;--fieldt:#fff;--fields:rgba(255,236,222,.55);--top:#fff;
   position:fixed;z-index:199;right:clamp(1rem,3vw,1.6rem);bottom:clamp(1rem,3vw,1.6rem);width:396px;height:min(640px,calc(100dvh - 6rem));display:flex;flex-direction:column;overflow:hidden;isolation:isolate;
