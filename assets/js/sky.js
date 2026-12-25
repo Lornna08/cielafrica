@@ -122,7 +122,7 @@
 
   /* ---------- passing the project to the team ---------- */
   function pass(who) {
-    if (/-git-/.test(location.hostname)) return Promise.resolve(); // private previews never write to the team
+    if (/\.vercel\.app$/.test(location.hostname)) return Promise.resolve(); // private previews never write to the team
     var d = { _form: 'brief', _ref: 'Sky', Name: who.name }, talk = st.x.filter(function (m) { return !m.bad; }).map(function (m) { return 'Visitor: ' + m.q + (m.a ? '\nSky: ' + m.a.replace(/\n+/g, ' ') : ''); }), part = '', n = 1;
     d[who.mail ? 'Email' : 'Phone / WhatsApp'] = who.contact;
     who.rows.forEach(function (r) { d[r[0]] = r[1]; });
