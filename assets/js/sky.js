@@ -6,7 +6,7 @@
 (function () {
   'use strict';
   if (window.__sky) return; window.__sky = 1;
-  var V = '20261225e', KEY = 'ciel:sky7', D = document, WA = '254117959105';
+  var V = '20261225f', KEY = 'ciel:sky7', D = document, WA = '254117959105';
   var phone = matchMedia('(max-width:640px)'), still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var light = !!(navigator.connection && (navigator.connection.saveData || /2g/.test(navigator.connection.effectiveType || '')));
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
@@ -15,32 +15,29 @@
   try { var old = JSON.parse(localStorage.getItem(KEY) || 'null'); if (old && Array.isArray(old.x) && Date.now() - (old.at || 0) < 864e5) st = old; } catch (e) { }
   var keep = function () { st.at = Date.now(); try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) { } };
 
-  // Sky: a little cloud that talks. Its three dots move while she writes
-  var CLOUD = '<svg class="sky-cloud" viewBox="4 9 52 46" aria-hidden="true"><defs><linearGradient id="sky-puff" x1=".3" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="#ffc98c"/><stop offset=".5" stop-color="#ff8438"/><stop offset="1" stop-color="#f4490f"/></linearGradient></defs><path fill="url(#sky-puff)" d="M18.5 45.5C12.2 45.5 8 41.2 8 35.8c0-5 3.7-8.9 8.5-9.6C17.3 18.3 23.6 13 31 13c6.3 0 11.7 3.7 14 9.2 6.2.2 11 5 11 11.3 0 6.7-5.2 12-12 12H28.5c-1.6 3.5-5 6.3-9.7 7.3 1.7-2 2.3-4.7 1.7-7.3z"/><g class="d"><circle cx="24" cy="33.5" r="2.7"/><circle cx="32" cy="33.5" r="2.7"/><circle cx="40" cy="33.5" r="2.7"/></g><path class="s" d="M50 9.2c.5 3 1.3 3.8 4.3 4.3-3 .5-3.8 1.3-4.3 4.3-.5-3-1.3-3.8-4.3-4.3 3-.5 3.8-1.3 4.3-4.3z"/><path class="s s2" transform="translate(-13.5 11) scale(.52)" d="M50 9.2c.5 3 1.3 3.8 4.3 4.3-3 .5-3.8 1.3-4.3 4.3-.5-3-1.3-3.8-4.3-4.3 3-.5 3.8-1.3 4.3-4.3z"/></svg>';
+  // Sky: a chat bubble mid-sentence, two dots and a star
+  var MARK = '<svg class="sky-mark" viewBox="4 4 56 54" aria-hidden="true"><defs><linearGradient id="sky-o" x1=".15" y1="0" x2=".8" y2="1"><stop offset="0" stop-color="#ffa14a"/><stop offset=".5" stop-color="#ff6a22"/><stop offset="1" stop-color="#ee3f05"/></linearGradient></defs><path fill="url(#sky-o)" d="M32 4C16.5 4 4 16 4 31c0 15 12.5 27 28 27h22c3.3 0 6-2.7 6-6V31C60 16 47.5 4 32 4z"/><circle class="d" cx="17.5" cy="31.5" r="4.2"/><circle class="d" cx="30" cy="31.5" r="4.2"/><path class="d" d="M45.3 23.3c1.1 5.9 2.7 7.5 8.6 8.6-5.9 1.1-7.5 2.7-8.6 8.6-1.1-5.9-2.7-7.5-8.6-8.6 5.9-1.1 7.5-2.7 8.6-8.6z"/></svg>';
   var I = function (p, w) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="' + (w || 1.8) + '" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + p + '</svg>'; };
   var X = I('<path d="M6 6l12 12M18 6 6 18"/>'), UP = I('<path d="M12 19V5M6 11l6-6 6 6"/>', 2.2), NEW = I('<path d="M4 12a8 8 0 1 0 2.6-5.9M4 4v4.5h4.5"/>'), GO = I('<path d="M9 6l6 6-6 6"/>');
 
   // how every chat begins: a proper hello, then who she's talking to
   var HI = function (h) { return h < 5 || h >= 22 ? 'Hey, night owl 🌙' : h < 11 ? 'Morning! ☀️' : 'Hey hey 👋'; };
   var HELLO = function () { return [HI(new Date(st.t || Date.now()).getHours()), 'I’m Sky. Got an idea you can’t stop thinking about? You’re in the right place.', 'But first, what do I call you?']; };
-  var TICKS = '<svg class="tk" viewBox="0 0 18 11" aria-hidden="true"><path d="M1 6l3.200 3.400L10.600 1.500M7.200 8.300l1.100 1.100L14.800 1.500"/></svg>'.replace('3.200', '3.2').replace('3.400', '3.4');
+  var TICKS = '<svg class="tk" viewBox="0 0 18 11" aria-hidden="true"><path d="M1 6l3.2 3.4L10.6 1.5M7.2 8.3l1.1 1.1L14.8 1.5"/></svg>'.replace('3.2', '3.2').replace('3.4', '3.4');
   var clock = function (t) { var d = new Date(t || Date.now()); return ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); };
 
   var css = D.createElement('link'); css.rel = 'stylesheet'; css.href = '/assets/css/sky.css?v=' + V; D.head.appendChild(css);
-  var btn = D.createElement('button'); btn.type = 'button'; btn.className = 'sky-btn'; btn.setAttribute('aria-label', 'Ask Sky'); btn.innerHTML = '<span class="sky-btn__t" aria-hidden="true">Ask Sky</span><span class="sky-disc">' + CLOUD + '</span>';
+  var btn = D.createElement('button'); btn.type = 'button'; btn.className = 'sky-btn'; btn.setAttribute('aria-label', 'Chat with Sky'); btn.innerHTML = MARK;
   btn.addEventListener('click', function () { open(); });
   css.onload = function () {
     D.body.appendChild(btn);
     if (st.on) { open(true); return; }
-    // the first time in a visit, she says her name, then folds away
-    var met; try { met = sessionStorage.getItem('ciel:sky-met'); sessionStorage.setItem('ciel:sky-met', '1'); } catch (e) { }
-    if (!met) { setTimeout(function () { btn.classList.add('hello'); }, 1400); setTimeout(function () { btn.classList.remove('hello'); }, 7000); }
   };
 
   var box, body, form, msg, go, stat, busy = false, see = null, greet = 3;
   function build() {
     box = D.createElement('section'); box.className = 'sky'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'Sky, Ciel’s AI assistant');
-    box.innerHTML = '<header class="sky-top"><span class="sky-disc">' + CLOUD + '</span><b>Sky<small>Ciel’s AI assistant</small></b><button type="button" data-new aria-label="Start again">' + NEW + '</button><button type="button" data-shut aria-label="Close">' + X + '</button></header>' +
+    box.innerHTML = '<header class="sky-top">' + MARK + '<b>Sky<small>Ciel’s AI assistant</small></b><button type="button" data-new aria-label="Start again">' + NEW + '</button><button type="button" data-shut aria-label="Close">' + X + '</button></header>' +
       '<div class="sky-body" role="log" aria-live="polite"></div>' +
       '<form class="sky-in"><div><textarea rows="1" maxlength="1200" aria-label="Message to Sky" placeholder="Say something"></textarea><button type="submit" aria-label="Send" disabled>' + UP + '</button></div></form>';
     D.body.appendChild(box);
@@ -61,7 +58,7 @@
   }
   function open(back) {
     if (!box) build(); back = back === true;
-    void box.offsetWidth; box.classList.add('on'); btn.classList.add('off'); btn.classList.remove('hello'); D.documentElement.classList.add('sky-open');
+    void box.offsetWidth; box.classList.add('on'); btn.classList.add('off'); D.documentElement.classList.add('sky-open');
     if (!phone.matches && !back) setTimeout(function () { msg.focus(); }, 250);
     fit(); if (!st.on) { st.on = 1; keep(); }
     if (!st.t) return hello();
