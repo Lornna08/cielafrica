@@ -44,6 +44,12 @@ module.exports = async function handler(req, res){
   // Daraja only POSTs here; reply 200 fast so it doesn't retry.
   if (req.method !== 'POST') return res.status(200).json({ ResultCode: 0, ResultDesc: 'OK' });
 
+  // only Safaricom has the address with this key (see lib/domains/security.js): anything else is a made-up result.
+  // A real payment is still confirmed without it, because the checkout page asks Safaricom directly (/api/stkquery).
+  const sec = require('../lib/domains/security'), want = sec.callbackKey();
+  const got = (req.query && req.query.k) || new URL(req.url, 'http://x').searchParams.get('k') || '';
+  if (!want || !sec.safeEq(got, want)) { console.warn('[mpesa-callback] ignored: no valid key'); return res.status(200).json({ ResultCode: 0, ResultDesc: 'Accepted' }); }
+
   const body = await readBody(req);
   try {
     const cb = (body.Body && body.Body.stkCallback) || {};

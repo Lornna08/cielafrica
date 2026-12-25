@@ -43,6 +43,12 @@ module.exports = async function handler(req, res){
   // honeypot: ignore bots that fill the hidden _honey field
   if (data._honey) return res.status(200).json({ ok:true });
 
+  // a handful of messages per connection, so nobody can flood the inbox
+  try {
+    const sec = require('../lib/domains/security');
+    if (!(await sec.rateLimit(require('../lib/domains/store').getStore(), 'contact', sec.clientIp(req), 8, 900))) return res.status(429).json({ ok:false, error:'That’s a lot of messages. Please wait a few minutes, or WhatsApp us.' });
+  } catch (e) { /* the message still goes through */ }
+
   const isBrief = data._form === 'brief';
   // Wanja Mwangi's portfolio (/wanja): enquiries go to Wanja, never to an address sent by the browser.
   const isWanja = data._form === 'wanja';

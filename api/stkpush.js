@@ -54,6 +54,11 @@ module.exports = async function handler(req, res){
   const ref    = (body.reference || 'Ciel Africa').toString().slice(0,12);
   if (phone.length < 12 || !amount) return res.status(400).json({ ok:false, error:'Valid phone and amount required' });
 
+  /* a few prompts per phone number and per connection, so nobody can flood someone's phone with M-Pesa requests */
+  const sec = require('../lib/domains/security'), store = require('../lib/domains/store').getStore();
+  if (!(await sec.rateLimit(store, 'stk-tel', phone, 4, 600)) || !(await sec.rateLimit(store, 'stk-ip', sec.clientIp(req), 10, 600)))
+    return res.status(429).json({ ok:false, error:'Too many payment requests. Wait a few minutes and try again.' });
+
   try {
     // 1) OAuth token
     const auth = Buffer.from(`${process.env.MPESA_CONSUMER_KEY}:${process.env.MPESA_CONSUMER_SECRET}`).toString('base64');
@@ -82,7 +87,7 @@ module.exports = async function handler(req, res){
       PartyA: phone,
       PartyB: isTill ? till : shortcode,
       PhoneNumber: phone,
-      CallBackURL: process.env.MPESA_CALLBACK_URL || 'https://cielafrica.com/api/mpesa-callback',
+      CallBackURL: sec.callbackUrl(process.env.MPESA_CALLBACK_URL || 'https://cielafrica.com/api/mpesa-callback'),
       AccountReference: ref,
       TransactionDesc: 'Ciel Africa order'
     };
