@@ -6,11 +6,11 @@
 (function () {
   'use strict';
   if (window.__sky) return; window.__sky = 1;
-  var V = '20261225b', KEY = 'ciel:sky5', D = document, WA = '254117959105';
+  var V = '20261225c', KEY = 'ciel:sky6', D = document, WA = '254117959105';
   var phone = matchMedia('(max-width:640px)'), still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var light = !!(navigator.connection && (navigator.connection.saveData || /2g/.test(navigator.connection.effectiveType || '')));
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
-  var st = { x: [], brief: null, sent: 0 };
+  var st = { x: [], brief: { asked: { name: 1 }, last: ['name'] }, sent: 0, t: 0 };
   try { var old = JSON.parse(sessionStorage.getItem(KEY) || 'null'); if (old && Array.isArray(old.x)) { st = old; st.x = st.x.filter(function (m) { return m && m.a; }); } } catch (e) { }
   var keep = function () { try { sessionStorage.setItem(KEY, JSON.stringify(st)); } catch (e) { } };
 
@@ -19,8 +19,10 @@
   var I = function (p, w) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="' + (w || 1.8) + '" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + p + '</svg>'; };
   var X = I('<path d="M6 6l12 12M18 6 6 18"/>'), UP = I('<path d="M12 19V5M6 11l6-6 6 6"/>', 2.2), NEW = I('<path d="M4 12a8 8 0 1 0 2.6-5.9M4 4v4.5h4.5"/>'), GO = I('<path d="M9 6l6 6-6 6"/>');
 
-  // what people ask for most; the last one is the point
-  var MAKE = [['A website', 'I’d like a website'], ['An online shop', 'I’d like an online shop'], ['A mobile app', 'I’d like a mobile app'], ['A business system', 'I need a system for my business'], ['An AI assistant', 'I’d like an AI assistant'], ['Something of your own', 'I have an idea of my own']];
+  // how every chat begins: she says hello and asks their name
+  var HELLO = ['Hey, I’m Sky 👋', 'What’s your name?'];
+  var TICKS = '<svg class="tk" viewBox="0 0 18 11" aria-hidden="true"><path d="M1 6l3.200 3.400L10.600 1.500M7.200 8.300l1.100 1.100L14.800 1.500"/></svg>'.replace('3.200', '3.2').replace('3.400', '3.4');
+  var clock = function (t) { var d = new Date(t || Date.now()); return ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); };
 
   var css = D.createElement('link'); css.rel = 'stylesheet'; css.href = '/assets/css/sky.css?v=' + V; D.head.appendChild(css);
   var btn = D.createElement('button'); btn.type = 'button'; btn.className = 'sky-btn'; btn.setAttribute('aria-label', 'Ask Sky'); btn.innerHTML = '<span class="sky-btn__t" aria-hidden="true">Ask Sky</span><span class="sky-disc">' + CLOUD + '</span>';
@@ -32,53 +34,53 @@
     if (!met) { setTimeout(function () { btn.classList.add('hello'); }, 1400); setTimeout(function () { btn.classList.remove('hello'); }, 7000); }
   };
 
-  var box, body, form, msg, go, busy = false, see = null;
+  var box, body, form, msg, go, stat, busy = false, see = null, greet = HELLO.length;
   function build() {
     box = D.createElement('section'); box.className = 'sky'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'Sky, Ciel’s AI assistant');
     box.innerHTML = '<header class="sky-top"><span class="sky-disc">' + CLOUD + '</span><b>Sky<small>Ciel’s AI assistant</small></b><button type="button" data-new aria-label="Start again">' + NEW + '</button><button type="button" data-shut aria-label="Close">' + X + '</button></header>' +
       '<div class="sky-body" role="log" aria-live="polite"></div>' +
-      '<form class="sky-in"><div><textarea rows="1" maxlength="800" aria-label="Message to Sky" placeholder="Message Sky"></textarea><button type="submit" aria-label="Send" disabled>' + UP + '</button></div></form>';
+      '<form class="sky-in"><textarea rows="1" maxlength="1200" aria-label="Message to Sky" placeholder="Message"></textarea><button type="submit" aria-label="Send" disabled>' + UP + '</button></form>';
     D.body.appendChild(box);
-    body = box.querySelector('.sky-body'); form = box.querySelector('.sky-in'); msg = box.querySelector('textarea'); go = form.querySelector('button');
+    body = box.querySelector('.sky-body'); form = box.querySelector('.sky-in'); msg = box.querySelector('textarea'); go = form.querySelector('button'); stat = box.querySelector('small');
     box.querySelector('[data-shut]').addEventListener('click', close);
-    box.querySelector('[data-new]').addEventListener('click', function () { if (busy) return; st = { x: [], brief: null, sent: 0 }; keep(); paint(); body.scrollTop = 0; });
+    box.querySelector('[data-new]').addEventListener('click', function () { if (busy) return; st = { x: [], brief: { asked: { name: 1 }, last: ['name'] }, sent: 0, t: 0 }; keep(); hello(); });
     msg.addEventListener('input', grow);
+    msg.addEventListener('focus', function () { setTimeout(end, 350); });
     msg.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.shiftKey && !phone.matches && !e.isComposing) { e.preventDefault(); submit(); } });
     form.addEventListener('submit', function (e) { e.preventDefault(); submit(); });
+    // the keyboard stays up between messages
+    go.addEventListener('pointerdown', function (e) { if (D.activeElement === msg) e.preventDefault(); });
     body.addEventListener('click', function (e) { var b = e.target.closest('[data-say]'); if (b) say(b.getAttribute('data-say')); });
     D.addEventListener('keydown', function (e) { if (e.key === 'Escape' && box.classList.contains('on')) close(); });
     if (window.visualViewport) { visualViewport.addEventListener('resize', fit); visualViewport.addEventListener('scroll', fit); }
     // designs only move while they are on screen
     if ('IntersectionObserver' in window && !still && !light) see = new IntersectionObserver(function (es) { es.forEach(function (e) { var v = e.target; if (e.isIntersecting && box.classList.contains('on')) { if (!v.src) v.src = v.getAttribute('data-src'); var p = v.play(); if (p && p.catch) p.catch(function () { }); } else v.pause(); }); }, { root: body, threshold: .35 });
-    paint();
   }
   function open() {
     if (!box) build();
     void box.offsetWidth; box.classList.add('on'); btn.classList.add('off'); btn.classList.remove('hello'); D.documentElement.classList.add('sky-open');
     if (!phone.matches) setTimeout(function () { msg.focus(); }, 250);
-    fit(); films(); if (st.x.length) end();
+    fit(); if (!st.t) hello(); else { paint(); end(); }
   }
   function close() { box.classList.remove('on'); btn.classList.remove('off'); D.documentElement.classList.remove('sky-open'); box.querySelectorAll('video').forEach(function (v) { v.pause(); }); msg.blur(); btn.focus({ preventScroll: true }); }
   function films() { if (see) { see.disconnect(); body.querySelectorAll('video').forEach(function (v) { see.observe(v); }); } }
-  // phones: the chat ends exactly where the keyboard starts
+  // phones: with the keyboard up, the chat sits just above it and the page still shows behind
   function fit() {
-    if (!phone.matches || !window.visualViewport) { box.style.height = box.style.top = ''; return; }
-    var v = visualViewport, kb = innerHeight - v.height > 90;
-    box.style.top = kb ? v.offsetTop + 'px' : ''; box.style.height = kb ? v.height + 'px' : '';
-    if (kb && D.activeElement === msg) end();
+    if (!phone.matches || !window.visualViewport) { box.style.height = box.style.top = box.style.bottom = ''; return; }
+    var v = visualViewport, kb = innerHeight - v.height > 120 && D.activeElement === msg;
+    if (!kb) { box.style.height = box.style.top = box.style.bottom = ''; return; }
+    var h = Math.min(v.height - 20, 500); box.style.bottom = 'auto'; box.style.height = h + 'px'; box.style.top = (v.offsetTop + v.height - h - 8) + 'px'; end();
   }
-  function grow() { msg.style.height = '48px'; msg.style.height = Math.min(120, msg.scrollHeight) + 'px'; go.disabled = busy || !msg.value.trim(); }
+  function grow() { msg.style.height = '46px'; msg.style.height = Math.min(116, msg.scrollHeight) + 'px'; go.disabled = busy || !msg.value.trim(); }
   function submit() { var t = msg.value.trim(); if (!t || busy) return; msg.value = ''; grow(); say(t); }
 
   /* ---------- what's on the page ---------- */
   var link = function (t) { return esc(t).replace(/([\w.+-]+@[\w-]+\.[a-z.]*[a-z])/gi, '<a href="mailto:$1">$1</a>').replace(/(\+254 ?\d{3} ?\d{3} ?\d{3})/g, function (n) { return '<a href="tel:' + n.replace(/ /g, '') + '">' + n + '</a>'; }); };
   var pic = function (img, src) { return '<i><img src="' + esc(img) + '" alt="" decoding="async">' + (src ? '<video muted loop playsinline preload="none" poster="' + esc(img) + '" data-src="' + esc(src) + '"></video>' : '') + '</i>'; };
-  function her(t, live) {
-    var n = 0;
-    return '<div class="sky-a">' + t.split(/\n{2,}/).map(function (p) {
-      return '<p>' + (live && !still ? link(p).split(/( )(?![^<]*>)/).map(function (w) { return w === ' ' || !w || /[<>]/.test(w) ? w : '<span class="t" style="animation-delay:' + Math.min(1400, n++ * 28) + 'ms">' + w + '</span>'; }).join('') : link(p)) + '</p>';
-    }).join('') + '</div>';
-  }
+  var parts = function (t) { return String(t || '').split(/\n{2,}/).filter(Boolean); };
+  // one message bubble; the time sits in its corner
+  function bub(who, inner, t, o) { return '<div class="b ' + who + (o && o.first ? ' first' : '') + (o && o.live ? ' in' : '') + '"><p>' + inner + '<time>' + clock(t) + (who === 'me' ? TICKS : '') + '</time></p></div>'; }
+  var DOTS = '<div class="b sk first in"><p class="dots" role="img" aria-label="Sky is typing"><i></i><i></i><i></i></p></div>';
   // the team sees what it's about: the project, or the question they just asked Sky
   function wa(q) { var ask = q && !/person|human|someone|whats ?app|call me|contact|number/i.test(q) ? q : ''; return 'https://wa.me/' + WA + '?text=' + encodeURIComponent('Hello Ciel Africa, ' + (ask ? 'I was chatting with Sky. ' + ask : st.rows && st.rows.length ? 'I was chatting with Sky about my project.\n\n' + st.rows.map(function (r) { return r[0] + ': ' + r[1]; }).join('\n').slice(0, 1500) : st.brief && st.brief.about ? 'I was chatting with Sky about my project.\n\n' + st.brief.about : 'I was chatting with Sky and I have a question.')); }
   function cards(cs, q) {
@@ -89,35 +91,48 @@
       (rows.length ? '<div class="sky-rows">' + rows.map(function (c) { return '<a href="' + to(c) + '"' + out(c) + '><span><b>' + esc(c.title) + '</b>' + esc(c.sub) + '</span>' + GO + '</a>'; }).join('') + '</div>' : '');
   }
   var taps = function (ns) { return ns && ns.length ? '<div class="sky-next">' + ns.map(function (n) { return '<button type="button" data-say="' + esc(n) + '">' + esc(n) + '</button>'; }).join('') + '</div>' : ''; };
-  function hello() {
-    return '<div class="sky-hi"><h2>Hey, I’m Sky.<br>What are we making?</h2><div class="sky-make">' + MAKE.map(function (t) { return '<button type="button" data-say="' + esc(t[1]) + '">' + esc(t[0]) + GO + '</button>'; }).join('') + '</div></div>';
-  }
-  function paint(live) {
+  // n: how many bubbles of her newest reply are out so far (none given: all of them)
+  function paint(n) {
     var last = st.x.length - 1; box.classList.toggle('new', last < 0);
-    body.innerHTML = last < 0 ? hello() : st.x.map(function (m, i) {
-      return '<div class="sky-q">' + esc(m.q) + '</div>' + (m.a ? her(m.a, live && i === last) + '<div class="sky-more' + (live && i === last ? ' in' : '') + '">' + cards(m.cards, m.q) + (i === last ? taps(m.next) : '') + '</div>' : '<div class="sky-fly" role="img" aria-label="Sky is writing">' + CLOUD + '</div>');
-    }).join('');
+    var hi = HELLO.slice(0, greet).map(function (p, i) { return bub('sk', p, st.t, { first: !i, live: last < 0 && n != null && i === greet - 1 }); }).join('') + (greet < HELLO.length ? DOTS : '');
+    body.innerHTML = '<div class="room"><span class="day">Today</span>' + hi + st.x.map(function (m, i) {
+      var now = i === last && n != null, ps = parts(m.a), k = now ? Math.min(n, ps.length) : ps.length, all = m.a && k === ps.length;
+      return bub('me', esc(m.q), m.t, { first: 1, live: now && !n }) + ps.slice(0, k).map(function (p, j) { return bub('sk', link(p), m.t2, { first: !j, live: now && j === k - 1 }); }).join('') +
+        (all ? '<div class="sky-more' + (now ? ' in' : '') + '">' + cards(m.cards, m.q) + (i === last ? taps(m.next) : '') + '</div>' : now ? DOTS : '');
+    }).join('') + '</div>';
     films();
   }
-  // bring the newest question to the top, so her answer reads from its first line
-  function end() { var q = body.querySelectorAll('.sky-q'), l = q[q.length - 1]; if (l) body.scrollTop = l.offsetTop - 16; }
+  var status = function (on) { stat.textContent = on ? 'typing…' : 'Ciel’s AI assistant'; box.classList.toggle('busy', on); };
+  function end() { body.scrollTop = body.scrollHeight; }
+  // she says hello the way a person would: one message, then the next
+  function hello() {
+    st.t = Date.now(); keep(); greet = 0; busy = true; status(1); paint(0); var i = 0;
+    (function next() { setTimeout(function () { greet = ++i; paint(0); end(); if (i < HELLO.length) next(); else { busy = false; status(0); grow(); } }, still ? 0 : i ? 900 : 700); })();
+  }
 
   /* ---------- talking ---------- */
   var TEAM = { id: 'whatsapp', title: 'WhatsApp us', sub: '+254 117 959 105', href: 'https://wa.me/' + WA };
   function say(text) {
     if (busy || !text) return;
-    busy = true; st.x.push({ q: text }); paint(); end(); go.disabled = true; box.classList.add('busy');
-    var m = st.x[st.x.length - 1], t0 = Date.now(), lines = [];
+    busy = true; st.x.push({ q: text, t: Date.now() }); status(1); paint(0); end(); go.disabled = true;
+    var m = st.x[st.x.length - 1], t0 = Date.now(), lines = HELLO.map(function (h) { return { text: h }; });
     st.x.forEach(function (k) { lines.push({ me: true, text: k.q }); if (k.a && !k.bad) lines.push({ text: k.a }); });
     var ctl = window.AbortController ? new AbortController() : null, late = setTimeout(function () { if (ctl) ctl.abort(); }, 24000);
     fetch('/api/sky', { method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: ctl ? ctl.signal : undefined, body: JSON.stringify({ lines: lines.slice(-70), page: location.pathname, sent: !!st.sent, brief: st.brief, seen: [].concat.apply([], st.x.map(function (k) { return (k.cards || []).map(function (c) { return c.id; }); })).filter(Boolean) }) })
       .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.error); return j; }); })
       // the project is with the team before she says so
       .then(function (j) { if (j.brief) st.brief = j.brief; if (j.lead) st.rows = j.lead.rows; return j.lead && !st.sent ? pass(j.lead).then(function () { st.sent = 1; return j; }, function () { return { text: 'Your brief is ready, but it didn’t go through to the team just now. Send it on WhatsApp and they’ll pick it up from there. It’s already written in the message.', cards: [{ id: 'whatsapp', title: TEAM.title, sub: TEAM.sub, href: TEAM.href, project: 1 }], next: [] }; }) : j; })
-      .then(function (j) { return new Promise(function (ok) { setTimeout(function () { ok(j); }, Math.max(0, 900 - (Date.now() - t0))); }); })
+      .then(function (j) { return new Promise(function (ok) { setTimeout(function () { ok(j); }, Math.max(0, 1000 - (Date.now() - t0))); }); })
       .then(function (j) { m.a = j.text; m.cards = j.cards; m.next = j.next; })
       .catch(function (e) { m.bad = 1; m.a = e && e.message && !/fetch|abort|json|token|load|network/i.test(e.message) ? e.message : 'The connection dropped before I could answer. Send that again, or carry on with the team on WhatsApp.'; m.cards = [TEAM]; m.next = [m.q.slice(0, 60)]; })
-      .then(function () { clearTimeout(late); busy = false; box.classList.remove('busy'); keep(); paint(true); end(); go.disabled = !msg.value.trim(); });
+      .then(function () {
+        clearTimeout(late); m.t2 = Date.now(); keep(); var n = 0, ps = parts(m.a);
+        (function next() {
+          n++; paint(n); end();
+          if (n < ps.length) setTimeout(next, still ? 0 : Math.min(1500, 500 + ps[n].length * 11));
+          else { busy = false; status(0); grow(); }
+        })();
+      });
   }
 
   /* ---------- passing the project to the team ---------- */

@@ -23,7 +23,7 @@ const L = o => Object.entries(o).map(([key, value]) => ({ key, value }));
 const SHOP = { type: 'A website', category: 'Online store (e-commerce)', about: 'Boutique in Westlands.', name: 'Achieng', stage: 'New', features: 'Cart, Order tracking', detail: '60 products in sizes', payments: 'M-Pesa', delivery: 'Nairobi', pages: '5', style: 'Green, calm', inspo: 'Zara', content: 'Has photos', domain: 'Wants achieng.co.ke', when: 'March', budget: 'Wants advice' };
 test('every kind of project gets its own questions', () => {
   const keys = (type, category = '') => Q.applies(Q.clean({ type, category })).map(a => a[0]);
-  assert.deepEqual(keys('A website', 'Online store (e-commerce)'), ['type', 'about', 'name', 'stage', 'features', 'detail', 'payments', 'delivery', 'pages', 'style', 'inspo', 'content', 'domain', 'when', 'budget', 'note']);
+  assert.deepEqual(keys('A website', 'Online store (e-commerce)'), ['name', 'type', 'about', 'stage', 'features', 'detail', 'payments', 'delivery', 'pages', 'style', 'inspo', 'content', 'domain', 'when', 'budget', 'note']);
   assert.ok(!keys('A trading system').includes('pages') && keys('A trading system').includes('detail')); assert.ok(keys('A mobile app (Android and iPhone)').includes('style')); assert.ok(!keys('Hosting, fixes and support').includes('style'));
   Q.NAMES.forEach(n => Q.applies(Q.clean({ type: n })).forEach(a => { assert.match(Q.own(a, Q.clean({ type: n })), /[?.]$/); assert.ok(Q.what(a, Q.clean({ type: n }))); }));
 });
@@ -58,8 +58,15 @@ test('an order problem is not a project; Swahili gets Swahili', async () => {
   assert.equal(r.lead, null); assert.match(r.text, /sorry/); assert.deepEqual(r.cards.map(c => c.id), ['whatsapp', 'email']); assert.equal(r.brief.about, '');
   r = await ask({ reply: 'Asante.' }, { say: ['nataka duka la nguo', 'naitwa Achieng', 'nambari yangu 0700 000 001'], brief: { ...SHOP, asked: { note: 1 } } }); assert.match(r.text, /^Tayari, Achieng!/);
 });
+test('the name comes first, and a request is never taken for a name', async () => {
+  for (const [t, n] of [['Wanjiku', 'Wanjiku'], ["I'm Brian", 'Brian'], ['i am Lorna Matu', 'Lorna Matu'], ['Hi, my name is Amina.', 'Amina'], ['naitwa Achieng', 'Achieng'], ['hi', ''], ['I want a website', ''], ['I’d like an app', ''], ['a website', ''], ['why?', ''], ['0712 345 678', '']]) assert.equal(Q.looksName(t), n, t);
+  const start = { asked: { name: 1 }, last: ['name'] };
+  let r = await B.reply({ lines: [{ me: true, text: 'Wanjiku' }], brief: start, page: '/' }); assert.equal(r.brief.name, 'Wanjiku'); assert.match(r.text, /Wanjiku!\n\nWhat are we making\?$/); assert.ok(r.next.includes('A mobile app'));
+  r = await B.reply({ lines: [{ me: true, text: 'I want a website for my salon in Thika' }], brief: start, page: '/' }); assert.equal(r.brief.name, ''); assert.match(r.text, /your name\?$/);
+  r = await ask({ reply: 'Lovely to meet you!', question: 'What are we making?', asking: ['type'] }, { say: ['Wanjiku'], brief: start }); assert.equal(r.brief.name, 'Wanjiku'); assert.equal(r.next.length, 6);
+});
 test('without the AI she still asks everything and writes the brief', async () => {
-  const lines = []; let brief = null, r;
-  for (const t of ['I need a website for my salon in Thika', 'Wanjiku', 'new', 'booking and a gallery', '4 stylists, with a deposit', 'mpesa', 'home, services, gallery', 'pink and gold', 'no idea', 'I have photos', 'glow.co.ke', 'March', 'your advice', 'that is all', '0712 345 678']) { lines.push({ me: true, text: t }); r = await B.reply({ lines, brief, page: '/' }); brief = JSON.parse(JSON.stringify(r.brief)); lines.push({ text: r.text }); }
+  const lines = []; let brief = { asked: { name: 1 }, last: ['name'] }, r;
+  for (const t of ['Wanjiku', 'A website', 'a salon in Thika for busy women', 'new', 'booking and a gallery', '4 stylists, with a deposit', 'mpesa', 'home, services, gallery', 'pink and gold', 'no idea', 'I have photos', 'glow.co.ke', 'March', 'your advice', 'that is all', '0712 345 678']) { lines.push({ me: true, text: t }); r = await B.reply({ lines, brief, page: '/' }); brief = JSON.parse(JSON.stringify(r.brief)); lines.push({ text: r.text }); }
   assert.ok(r.lead, r.text); const m = Object.fromEntries(r.lead.rows); assert.equal(r.lead.name, 'Wanjiku'); assert.equal(m['Colours and style'], 'pink and gold'); assert.equal(m.Launch, 'March'); assert.equal(m['Not answered yet'], undefined);
 });
