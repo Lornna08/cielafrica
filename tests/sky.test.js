@@ -58,6 +58,12 @@ test('an order problem is not a project; Swahili gets Swahili', async () => {
   assert.equal(r.lead, null); assert.match(r.text, /sorry/); assert.deepEqual(r.cards.map(c => c.id), ['whatsapp', 'email']); assert.equal(r.brief.about, '');
   r = await ask({ reply: 'Asante.' }, { say: ['nataka duka la nguo', 'naitwa Achieng', 'nambari yangu 0700 000 001'], brief: { ...SHOP, asked: { note: 1 } } }); assert.match(r.text, /^Tayari, Achieng!/);
 });
+test('never asks what they are making twice', async () => {
+  const start = { name: 'Zuri', asked: { name: 1, type: 1 }, last: ['type'] };
+  let r = await ask({ reply: 'Vintage jackets never miss.', question: 'What kind of website are you thinking of?', asking: ['type'] }, { say: ['Zuri', 'a website for my thrift store, I sell vintage jackets'], brief: start });
+  assert.equal(r.brief.type, 'A website'); assert.equal(r.brief.category, 'Online store (e-commerce)'); assert.doesNotMatch(r.text, /What kind of website/); assert.ok(!r.next.includes('A mobile app'));
+  for (const [t, n] of [['A website', 'A website'], ['An online shop', 'A website'], ['A mobile app', 'A mobile app (Android and iPhone)'], ['A business system', 'A web app or work dashboard'], ['An AI assistant', 'AI or automation'], ['Something else', 'Something else'], ['Duka la mtandaoni', 'A website'], ['App ya simu', 'A mobile app (Android and iPhone)'], ['Mfumo wa biashara', 'A web app or work dashboard']]) { r = await ask({ reply: 'Okay.', question: 'What are we making?', asking: ['type'] }, { say: ['Zuri', t], brief: start }); assert.equal(r.brief.type, n, t); assert.doesNotMatch(r.text, /What are we making/); }
+});
 test('no bot filler', () => { assert.equal(B.fresh("Ooh, that's a great idea! Six hours in a salon chair, but on your own sofa."), 'Six hours in a salon chair, but on your own sofa.'); assert.equal(B.fresh("That's a great idea!"), "That's a great idea!"); assert.equal(B.fresh('That’s annoying. Let’s fix it.'), 'That’s annoying. Let’s fix it.'); });
 test('the name comes first, and a request is never taken for a name', async () => {
   for (const [t, n] of [['Wanjiku', 'Wanjiku'], ["I'm Brian", 'Brian'], ['i am Lorna Matu', 'Lorna Matu'], ['Hi, my name is Amina.', 'Amina'], ['naitwa Achieng', 'Achieng'], ['hi', ''], ['I want a website', ''], ['I’d like an app', ''], ['a website', ''], ['why?', ''], ['0712 345 678', '']]) assert.equal(Q.looksName(t), n, t);
