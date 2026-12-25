@@ -33,7 +33,7 @@ test('asks what is missing, keeps what she learns, sends only when it is all the
   r = await ask({ reply: 'The team has it. Nice colours.', question: 'Best number?', asking: ['contact'] }, { say: ['boutique', 'Achieng', 'green'], brief: { ...SHOP, style: '' , asked: { style: 1 } } });
   assert.doesNotMatch(r.text, /team has/); assert.match(r.text, /haven’t asked/, 'asks the last question before the number'); assert.equal(r.lead, null);
   r = await ask({ reply: 'Okay.' }, { say: ['boutique', 'Achieng', 'nothing else'], brief: { ...SHOP, asked: { note: 1 }, last: ['note'] } });
-  assert.match(r.text, /That’s everything I need, Achieng!.*number or email/s); assert.equal(r.lead, null);
+  assert.match(r.text, /That’s everything I need, Achieng\..*number or email/s); assert.equal(r.lead, null);
   r = await ask({ reply: 'Thanks.' }, { say: ['boutique', 'Achieng', '071234567'], brief: { ...SHOP, asked: { note: 1 } } }); assert.match(r.text, /short/); assert.equal(r.lead, null);
   r = await ask({ reply: 'Thanks.' }, { say: ['boutique', 'Achieng', '0712 345 678'], brief: { ...SHOP, asked: { note: 1 } } });
   assert.match(r.text, /^All done, Achieng!/); assert.equal(r.lead.contact, '0712 345 678');
@@ -66,13 +66,28 @@ test('never asks what they are making twice', async () => {
 });
 test('after the name: the same question with the choices, whatever the AI wrote', async () => {
   const r = await ask({ reply: 'Hey Zuri!', question: 'What can I help you make today?', asking: [] }, { say: ['Zuri'], brief: { asked: { name: 1 }, last: ['name'] } });
-  assert.equal(r.text, 'Hey Zuri!\n\nSo, what are we making?'); assert.equal(r.next.length, 6);
+  assert.equal(r.text, 'Nice to meet you, Zuri.\n\nSo, what are we making?'); assert.equal(r.next.length, 6);
 });
-test('no bot filler', () => { assert.equal(B.fresh("Ooh, that's a great idea! Six hours in a salon chair, but on your own sofa."), 'Six hours in a salon chair, but on your own sofa.'); assert.equal(B.fresh("That's a great idea!"), "That's a great idea!"); assert.equal(B.fresh('That’s annoying. Let’s fix it.'), 'That’s annoying. Let’s fix it.'); });
+test('no cheering, no repeating: Lorna’s own chat', () => {
+  for (const [said, reply] of [['An online shop', 'Love it.'], ['Clothes', 'Clothes! Always a good one.'], ['Female clothes mostly… selling to customers of course', 'Got it, female clothing. Always a good market for something fresh.'], ['Need a brand new site', "Okay, a brand new site it is! That's always exciting."], ['yes, and mpesa. black and cream, very 90s', 'M-Pesa, nice. Black and cream with a 90s vibe sounds super cool for vintage jackets.'], ['a website for my thrift store', 'Okay, I love this! Vintage jackets are always a win.'], ['about 50', 'Got it.'], ['Kilimani', "That's a great idea!"]]) assert.equal(B.plainly(reply, said, false), '', reply);
+  assert.equal(B.plainly('Great! Add a size guide from day one, it cuts most of the “will this fit me?” messages.', 'about 50 pieces', false), 'Add a size guide from day one, it cuts most of the “will this fit me?” messages.');
+  assert.equal(B.plainly('Great question! Yes, each jacket is listed once and goes when it’s bought.', 'can two people buy the same jacket?', true), 'Yes, each jacket is listed once and goes when it’s bought.');
+  assert.equal(B.plainly('Yes, absolutely!', 'can you?', true), 'Yes, absolutely.');
+});
+test('nothing obvious: a shop is never asked who it sells to, or whether people should buy', () => {
+  const b = Q.clean({ type: 'A website', category: 'Online store (e-commerce)' }), of = k => Q.ASK.find(a => a[0] === k);
+  assert.equal(Q.own(of('about'), b), 'What do you sell?'); assert.match(Q.what(of('about'), b), /never ask who buys/); assert.match(Q.what(of('features'), b), /never ask about those/); assert.doesNotMatch(Q.own(of('features'), b), /browse|pay/);
+});
+test('most replies are just the next question', async () => {
+  const start = { type: 'A website', category: 'Online store (e-commerce)', about: 'Women’s clothes.', name: 'Lorna', asked: { stage: 1 }, last: ['stage'] };
+  let r = await ask({ reply: "Okay, a brand new site it is! That's always exciting.", question: 'Awesome! Roughly how many pieces would you start with?', asking: ['detail'], learned: L({ stage: 'New' }) }, { say: ['Lorna', 'Need a brand new site'], brief: start });
+  assert.equal(r.text, 'Roughly how many pieces would you start with?');
+  r = await ask({ reply: 'Nice.', question: 'Is there a site whose look you love?', asking: ['inspo'], next: ['A fashion brand', 'A magazine'] }, { say: ['Lorna', 'pink'], brief: start }); assert.deepEqual(r.next, []);
+});
 test('the name comes first, and a request is never taken for a name', async () => {
   for (const [t, n] of [['Wanjiku', 'Wanjiku'], ["I'm Brian", 'Brian'], ['i am Lorna Matu', 'Lorna Matu'], ['Hi, my name is Amina.', 'Amina'], ['naitwa Achieng', 'Achieng'], ['hi', ''], ['I want a website', ''], ['I’d like an app', ''], ['a website', ''], ['why?', ''], ['0712 345 678', '']]) assert.equal(Q.looksName(t), n, t);
   const start = { asked: { name: 1 }, last: ['name'] };
-  let r = await B.reply({ lines: [{ me: true, text: 'Wanjiku' }], brief: start, page: '/' }); assert.equal(r.brief.name, 'Wanjiku'); assert.match(r.text, /Wanjiku! Good to meet you\.\n\nSo, what are we making\?$/); assert.ok(r.next.includes('A mobile app'));
+  let r = await B.reply({ lines: [{ me: true, text: 'Wanjiku' }], brief: start, page: '/' }); assert.equal(r.brief.name, 'Wanjiku'); assert.match(r.text, /Nice to meet you, Wanjiku\.\n\nSo, what are we making\?$/); assert.ok(r.next.includes('A mobile app'));
   r = await B.reply({ lines: [{ me: true, text: 'I want a website for my salon in Thika' }], brief: start, page: '/' }); assert.equal(r.brief.name, ''); assert.match(r.text, /your name\?$/);
   r = await ask({ reply: 'Lovely to meet you!', question: 'What are we making?', asking: ['type'] }, { say: ['Wanjiku'], brief: start }); assert.equal(r.brief.name, 'Wanjiku'); assert.equal(r.next.length, 6);
 });
