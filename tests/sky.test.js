@@ -78,6 +78,16 @@ test('nothing obvious: a shop is never asked who it sells to, or whether people 
   const b = Q.clean({ type: 'A website', category: 'Online store (e-commerce)' }), of = k => Q.ASK.find(a => a[0] === k);
   assert.equal(Q.own(of('about'), b), 'What do you sell?'); assert.match(Q.what(of('about'), b), /never ask who buys/); assert.match(Q.what(of('features'), b), /never ask about those/); assert.doesNotMatch(Q.own(of('features'), b), /browse|pay/);
 });
+test('obvious questions are swapped, clear ones stay', async () => {
+  const b = Q.clean({ type: 'A website', category: 'Online store (e-commerce)', about: 'Women’s clothes.' });
+  for (const q of ['Who are you selling to, and what kind of clothes are they?', 'What do you sell, and who are your customers?', 'What should customers be able to do on it? Like, browse clothes, create an account, pay right away?', 'Like, can they just browse, or should they be able to add things to a cart and pay?', 'What do you sell, and who is it for?']) assert.ok(Q.obvious(q, b), q);
+  for (const q of ['Roughly how many pieces would you start with?', 'M-Pesa only, or cards too?', 'Where do you deliver, and can people pick up?', 'How would you like people to pay: M-Pesa, card, cash?', 'Do you have a website already, or are we starting from zero?', 'Anything extra you want on it, like order tracking, discount codes or a size guide?']) assert.ok(!Q.obvious(q, b), q);
+  assert.ok(!Q.obvious('What does it do, and who is it for?', Q.clean({ type: 'A mobile app (Android and iPhone)' })));
+  const start = { type: 'A website', category: 'Online store (e-commerce)', about: 'Women’s clothes.', name: 'Lorna', stage: 'New', asked: { stage: 1 }, last: ['stage'] };
+  const r = await ask({ reply: '', question: 'What should customers be able to do on it? Like, browse clothes, create an account, pay right away?', asking: ['features'], next: ['Browse and buy', 'Create account'] }, { say: ['Lorna', 'Need a brand new site'], brief: start });
+  assert.equal(r.text, 'Anything extra you want on it, like order tracking, discount codes or a size guide?'); assert.ok(!r.next.includes('Create account'));
+  assert.ok(!Q.ideas(b).some(x => /accounts|M-Pesa/.test(x)));
+});
 test('most replies are just the next question', async () => {
   const start = { type: 'A website', category: 'Online store (e-commerce)', about: 'Women’s clothes.', name: 'Lorna', asked: { stage: 1 }, last: ['stage'] };
   let r = await ask({ reply: "Okay, a brand new site it is! That's always exciting.", question: 'Awesome! Roughly how many pieces would you start with?', asking: ['detail'], learned: L({ stage: 'New' }) }, { say: ['Lorna', 'Need a brand new site'], brief: start });
