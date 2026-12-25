@@ -64,6 +64,10 @@ test('never asks what they are making twice', async () => {
   assert.equal(r.brief.type, 'A website'); assert.equal(r.brief.category, 'Online store (e-commerce)'); assert.doesNotMatch(r.text, /What kind of website/); assert.ok(!r.next.includes('A mobile app'));
   for (const [t, n] of [['A website', 'A website'], ['An online shop', 'A website'], ['A mobile app', 'A mobile app (Android and iPhone)'], ['A business system', 'A web app or work dashboard'], ['An AI assistant', 'AI or automation'], ['Something else', 'Something else'], ['Duka la mtandaoni', 'A website'], ['App ya simu', 'A mobile app (Android and iPhone)'], ['Mfumo wa biashara', 'A web app or work dashboard']]) { r = await ask({ reply: 'Okay.', question: 'What are we making?', asking: ['type'] }, { say: ['Zuri', t], brief: start }); assert.equal(r.brief.type, n, t); assert.doesNotMatch(r.text, /What are we making/); }
 });
+test('after the name: the same question with the choices, whatever the AI wrote', async () => {
+  const r = await ask({ reply: 'Hey Zuri!', question: 'What can I help you make today?', asking: [] }, { say: ['Zuri'], brief: { asked: { name: 1 }, last: ['name'] } });
+  assert.equal(r.text, 'Hey Zuri!\n\nSo, what are we making?'); assert.equal(r.next.length, 6);
+});
 test('no bot filler', () => { assert.equal(B.fresh("Ooh, that's a great idea! Six hours in a salon chair, but on your own sofa."), 'Six hours in a salon chair, but on your own sofa.'); assert.equal(B.fresh("That's a great idea!"), "That's a great idea!"); assert.equal(B.fresh('That’s annoying. Let’s fix it.'), 'That’s annoying. Let’s fix it.'); });
 test('the name comes first, and a request is never taken for a name', async () => {
   for (const [t, n] of [['Wanjiku', 'Wanjiku'], ["I'm Brian", 'Brian'], ['i am Lorna Matu', 'Lorna Matu'], ['Hi, my name is Amina.', 'Amina'], ['naitwa Achieng', 'Achieng'], ['hi', ''], ['I want a website', ''], ['I’d like an app', ''], ['a website', ''], ['why?', ''], ['0712 345 678', '']]) assert.equal(Q.looksName(t), n, t);
