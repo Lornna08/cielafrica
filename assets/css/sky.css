@@ -32,6 +32,9 @@
 .sky::after{inset:0 -8%;background:var(--art) 50% 100%/cover no-repeat}
 .sky.on::after{animation:sky-drift 16s ease-in-out infinite alternate}@keyframes sky-drift{from{transform:translateX(-3%)}to{transform:translateX(3%) translateY(-8px)}}
 @media(max-width:640px){.sky{left:10px;right:10px;width:auto;bottom:calc(10px + env(safe-area-inset-bottom));height:min(590px,74dvh)}}
+.sky.kb{border-radius:28px 28px 0 0;box-shadow:0 -10px 40px -10px rgba(20,8,2,.5);transition:none;--glow:radial-gradient(70% 34% at 100% 0,rgba(255,138,61,.2),transparent 70%)}
+.sky-under{position:absolute;z-index:198;left:10px;right:10px;height:320px;background:#0e0b0a;pointer-events:none}
+.sky.kb .sky-dev{display:none}
 .sky button{font-family:inherit;color:inherit;cursor:pointer}
 
 .sky-top{flex:none;display:flex;align-items:center;gap:12px;padding:14px 10px 10px 16px;color:var(--top)}
@@ -82,6 +85,10 @@
 .sky-rows a{display:flex;align-items:center;gap:10px;min-height:58px;padding:9px 12px 9px 15px;color:var(--hert);text-decoration:none}.sky-rows a+a{border-top:1px solid var(--herline)}
 .sky-rows span{flex:1;min-width:0;font-size:.85rem;line-height:1.35;color:var(--soft)}.sky-rows b{display:block;font:600 1rem/1.3 var(--disp);letter-spacing:-.01em;color:var(--hert)}
 .sky-rows svg{width:19px;height:19px;color:var(--link);flex:none}
+
+/* a person, always one tap away */
+.sky button.sky-dev{flex:none;align-self:center;min-height:36px;margin:2px 0 0;padding:6px 14px;border:0;border-radius:18px;background:none;color:var(--link);font:600 .88rem/1.2 var(--text);transition:color .15s}
+.sky button.sky-dev:hover{color:#fff}
 
 /* writing */
 .sky-in{flex:none;margin:0;padding:6px 12px 13px}

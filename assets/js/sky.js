@@ -6,7 +6,7 @@
 (function () {
   'use strict';
   if (window.__sky) return; window.__sky = 1;
-  var V = '20261225f', KEY = 'ciel:sky7', D = document, WA = '254117959105';
+  var V = '20261225h', KEY = 'ciel:sky7', D = document, WA = '254117959105';
   var phone = matchMedia('(max-width:640px)'), still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var light = !!(navigator.connection && (navigator.connection.saveData || /2g/.test(navigator.connection.effectiveType || '')));
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
@@ -39,13 +39,16 @@
     box = D.createElement('section'); box.className = 'sky'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'Sky, Ciel’s AI assistant');
     box.innerHTML = '<header class="sky-top">' + MARK + '<b>Sky<small>Ciel’s AI assistant</small></b><button type="button" data-new aria-label="Start again">' + NEW + '</button><button type="button" data-shut aria-label="Close">' + X + '</button></header>' +
       '<div class="sky-body" role="log" aria-live="polite"></div>' +
-      '<form class="sky-in"><div><textarea rows="1" maxlength="1200" aria-label="Message to Sky" placeholder="Say something"></textarea><button type="submit" aria-label="Send" disabled>' + UP + '</button></div></form>';
+      '<button type="button" class="sky-dev">Talk to a developer</button><form class="sky-in"><div><textarea rows="1" maxlength="1200" aria-label="Message to Sky" placeholder="Say something"></textarea><button type="submit" aria-label="Send" disabled>' + UP + '</button></div></form>';
     D.body.appendChild(box);
     body = box.querySelector('.sky-body'); form = box.querySelector('.sky-in'); msg = box.querySelector('textarea'); go = form.querySelector('button'); stat = box.querySelector('small');
     box.querySelector('[data-shut]').addEventListener('click', close);
     box.querySelector('[data-new]').addEventListener('click', function () { if (busy) return; st = { x: [], brief: { asked: { name: 1 }, last: ['name'] }, sent: 0, t: 0, on: 1 }; keep(); hello(); });
+    box.querySelector('.sky-dev').addEventListener('click', person);
     msg.addEventListener('input', grow);
-    msg.addEventListener('focus', function () { setTimeout(end, 350); });
+    msg.addEventListener('focus', function () { setTimeout(fit, 60); setTimeout(fit, 400); });
+    msg.addEventListener('blur', function () { setTimeout(fit, 60); });
+    addEventListener('scroll', function () { if (box.classList.contains('kb')) fit(); }, { passive: true });
     msg.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.shiftKey && !phone.matches && !e.isComposing) { e.preventDefault(); submit(); } });
     form.addEventListener('submit', function (e) { e.preventDefault(); submit(); });
     // the keyboard stays up between messages
@@ -66,14 +69,19 @@
     var l = st.x[st.x.length - 1], wait = l && !l.a && !busy ? st.x.pop().q : '';
     paint(); end(); if (wait) say(wait);
   }
-  function close() { st.on = 0; keep(); box.classList.remove('on'); btn.classList.remove('off'); D.documentElement.classList.remove('sky-open'); box.querySelectorAll('video').forEach(function (v) { v.pause(); }); msg.blur(); btn.focus({ preventScroll: true }); }
+  function close() { st.on = 0; keep(); box.classList.remove('on', 'kb'); if (under) under.style.display = 'none'; btn.classList.remove('off'); D.documentElement.classList.remove('sky-open'); box.querySelectorAll('video').forEach(function (v) { v.pause(); }); msg.blur(); btn.focus({ preventScroll: true }); }
   function films() { if (see) { see.disconnect(); body.querySelectorAll('video').forEach(function (v) { see.observe(v); }); } }
-  // phones: with the keyboard up, the chat sits just above it and the page still shows behind
+  // phones: with the keyboard up, the chat reaches all the way down to it. Safari floats its own bar over that strip and
+  // cuts fixed things off above it, so the strip is a piece of the page itself, in the chat's colour, right under the window
+  var under;
   function fit() {
-    if (!phone.matches || !window.visualViewport) { box.style.height = box.style.top = box.style.bottom = ''; return; }
-    var v = visualViewport, kb = innerHeight - v.height > 120 && D.activeElement === msg;
-    if (!kb) { box.style.height = box.style.top = box.style.bottom = ''; return; }
-    var h = Math.min(v.height - 20, 500); box.style.bottom = 'auto'; box.style.height = h + 'px'; box.style.top = (v.offsetTop + v.height - h - 8) + 'px'; end();
+    var v = window.visualViewport, kb = phone.matches && v && box.classList.contains('on') && innerHeight - v.height > 120 && D.activeElement === msg;
+    box.classList.toggle('kb', !!kb);
+    if (!kb) { box.style.height = box.style.top = box.style.bottom = ''; if (under) under.style.display = 'none'; return; }
+    var h = Math.min(v.height - 12, 520), end0 = v.offsetTop + v.height; box.style.bottom = 'auto'; box.style.height = h + 'px'; box.style.top = (end0 - h) + 'px';
+    if (!under) { under = D.createElement('div'); under.className = 'sky-under'; under.setAttribute('aria-hidden', 'true'); D.body.appendChild(under); }
+    under.style.display = 'block'; under.style.top = (v.pageTop + v.height - 30) + 'px';
+    end();
   }
   function grow() { msg.style.height = '46px'; msg.style.height = Math.min(116, msg.scrollHeight) + 'px'; go.disabled = busy || !msg.value.trim(); }
   function submit() { var t = msg.value.trim(); if (!t || busy) return; msg.value = ''; grow(); say(t); }
@@ -86,7 +94,7 @@
   function bub(who, inner, t, o) { return '<div class="b ' + who + (o && o.first ? ' first' : '') + (o && o.last ? ' last' : '') + (o && o.live ? ' in' : '') + '"><p>' + inner + '<time>' + clock(t) + (who === 'me' ? TICKS : '') + '</time></p></div>'; }
   var DOTS = '<div class="b sk last in"><p class="dots" role="img" aria-label="Sky is typing"><i></i><i></i><i></i></p></div>';
   // the team sees what it's about: the project, or the question they just asked Sky
-  function wa(q) { var ask = q && !/person|human|someone|whats ?app|call me|contact|number/i.test(q) ? q : ''; return 'https://wa.me/' + WA + '?text=' + encodeURIComponent('Hello Ciel Africa, ' + (ask ? 'I was chatting with Sky. ' + ask : st.rows && st.rows.length ? 'I was chatting with Sky about my project.\n\n' + st.rows.map(function (r) { return r[0] + ': ' + r[1]; }).join('\n').slice(0, 1500) : st.brief && st.brief.about ? 'I was chatting with Sky about my project.\n\n' + st.brief.about : 'I was chatting with Sky and I have a question.')); }
+  function wa(q) { var ask = q && !/person|human|someone|developer|whats ?app|call me|contact|number/i.test(q) ? q : ''; return 'https://wa.me/' + WA + '?text=' + encodeURIComponent('Hello Ciel Africa, ' + (ask ? 'I was chatting with Sky. ' + ask : st.rows && st.rows.length ? 'I was chatting with Sky about my project.\n\n' + st.rows.filter(function (r) { return r[0] !== 'Not answered yet'; }).map(function (r) { return r[0] + ': ' + r[1]; }).join('\n').slice(0, 1500) : st.brief && st.brief.about ? 'I was chatting with Sky about my project.\n\n' + st.brief.about : 'I was chatting with Sky and I have a question.')); }
   function cards(cs, q) {
     if (!cs || !cs.length) return '';
     var out = function (c) { return /^https?:/.test(c.href) || c.film ? ' target="_blank" rel="noopener"' : ''; }, to = function (c) { return esc(c.id === 'whatsapp' ? wa(c.project ? '' : q) : c.href); };
@@ -116,18 +124,26 @@
 
   /* ---------- talking ---------- */
   var TEAM = { id: 'whatsapp', title: 'WhatsApp us', sub: '+254 117 959 105', href: 'https://wa.me/' + WA };
+  // a developer is one tap away, with everything they've told Sky already written in the message
+  function person() {
+    if (busy) return;
+    var has = st.brief && (st.brief.type || st.brief.about);
+    st.x.push({ q: 'Talk to a developer', t: Date.now(), t2: Date.now(), bad: 1, a: has ? 'Sure. Pick what’s easiest. On WhatsApp, what you’ve told me is already in the message, so you won’t have to repeat it.' : 'Sure. Pick what’s easiest, WhatsApp is usually quickest.',
+      cards: [TEAM, { id: 'call', title: 'Call us', sub: '+254 117 959 105', href: 'tel:+' + WA }, { id: 'email', title: 'Email us', sub: 'hello@cielafrica.com', href: 'mailto:hello@cielafrica.com' }], next: [] });
+    keep(); paint(1); end();
+  }
   function say(text) {
     if (busy || !text) return;
     busy = true; st.x.push({ q: text, t: Date.now() }); status(1); paint(0); end(); go.disabled = true;
     var m = st.x[st.x.length - 1], t0 = Date.now(), lines = HELLO().map(function (h) { return { text: h }; });
-    st.x.forEach(function (k) { lines.push({ me: true, text: k.q }); if (k.a && !k.bad) lines.push({ text: k.a }); });
+    st.x.forEach(function (k) { if (k.q === 'Talk to a developer' && k.bad) return; lines.push({ me: true, text: k.q }); if (k.a && !k.bad) lines.push({ text: k.a }); });
     keep();
     var late, again = 0, ask = function () { var ctl = window.AbortController ? new AbortController() : null; clearTimeout(late); late = setTimeout(function () { if (ctl) ctl.abort(); }, 24000); return fetch('/api/sky', { method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: ctl ? ctl.signal : undefined, body: JSON.stringify({ lines: lines.slice(-70), page: location.pathname, sent: !!st.sent, brief: st.brief, seen: [].concat.apply([], st.x.map(function (k) { return (k.cards || []).map(function (c) { return c.id; }); })).filter(Boolean) }) })
       .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.error); return j; }); })
       .catch(function (e) { if (again++ || !/fetch|load|network|connection|cancel|abort/i.test(e && e.message)) throw e; return new Promise(function (ok) { var go2 = function () { if (D.hidden) return; D.removeEventListener('visibilitychange', go2); setTimeout(ok, 400); }; D.addEventListener('visibilitychange', go2); go2(); }).then(ask); }); };
     ask()
       // the project is with the team before she says so
-      .then(function (j) { if (j.brief) st.brief = j.brief; if (j.lead) st.rows = j.lead.rows; return j.lead && !st.sent ? pass(j.lead).then(function () { st.sent = 1; keep(); return j; }, function () { return { text: 'Your brief is ready, but it didn’t go through to the team just now. Send it on WhatsApp and they’ll pick it up from there. It’s already written in the message.', cards: [{ id: 'whatsapp', title: TEAM.title, sub: TEAM.sub, href: TEAM.href, project: 1 }], next: [] }; }) : j; })
+      .then(function (j) { if (j.brief) st.brief = j.brief; if (j.rows) st.rows = j.rows; return j.lead && !st.sent ? pass(j.lead).then(function () { st.sent = 1; keep(); return j; }, function () { return { text: 'Your brief is ready, but it didn’t go through to the team just now. Send it on WhatsApp and they’ll pick it up from there. It’s already written in the message.', cards: [{ id: 'whatsapp', title: TEAM.title, sub: TEAM.sub, href: TEAM.href, project: 1 }], next: [] }; }) : j; })
       .then(function (j) { return new Promise(function (ok) { setTimeout(function () { ok(j); }, Math.max(0, 1000 - (Date.now() - t0))); }); })
       .then(function (j) { m.a = j.text; m.cards = j.cards; m.next = j.next; })
       .catch(function (e) { m.bad = 1; m.a = e && e.message && !/fetch|abort|json|token|load|network/i.test(e.message) ? e.message : 'The connection dropped before I could answer. Send that again, or carry on with the team on WhatsApp.'; m.cards = [TEAM]; m.next = [m.q.slice(0, 60)]; })

@@ -11,7 +11,7 @@ test('no hinting at secret clients', () => { assert.match(B.clients('We start fr
 test('nor when it says it cannot see them', () => { assert.doesNotMatch(B.clients("I can't make calls or see client names. WhatsApp us."), /see client/); });
 test('mends line breaks in the AI reply', () => { assert.deepEqual(B.parse('```json\n{"reply":"One.\n\nTwo \\"ok\\".",\n"cards":["work",],}\n```'), { reply: 'One.\n\nTwo "ok".', cards: ['work'] }); });
 test('her voice examples: no prices, real topics', () => { const { V } = require('../lib/sky/voice'); V.forEach(v => { assert.equal(B.honest(v[1], ''), v[1], v[0]); v[3].split(', ').filter(Boolean).forEach(k => assert.ok(Q.BY[k], k)); }); });
-test('knows when they want a human', () => { ['Can I talk to a person?', 'what is your phone number', 'how can i reach you'].forEach(t => assert.match(t, B.PERSON)); ['On WhatsApp', 'whatsapp. come on, a rough range', 'are you a real person?', 'they call'].forEach(t => assert.doesNotMatch(t, B.PERSON)); });
+test('knows when they want a human', () => { ['Can I talk to a person?', 'what is your phone number', 'can I talk to a developer', 'I want to speak with your developer', 'how can i reach you'].forEach(t => assert.match(t, B.PERSON)); ['On WhatsApp', 'whatsapp. come on, a rough range', 'are you a real person?', 'they call'].forEach(t => assert.doesNotMatch(t, B.PERSON)); });
 test('remembers a number or email exactly as typed, and spots a short one', () => {
   for (const [t, want] of [['Wambui, 0712 345 678', '0712 345 678'], ['call +254712345678 please', '+254712345678'], ['254 112 345 678', '254 112 345 678'], ['712345678', '712345678'], ['+44 7700 900123', '+44 7700 900123'], ['jo@mail.co.ke', 'jo@mail.co.ke'], ['071234567', ''], ['my budget is 150000', ''], ['order 20261222', ''], ['since 2019-2024', ''], ['80 pieces, 3 branches', '']]) assert.equal(B.contactIn(t).contact, want, t);
   for (const t of ['071234567', '0712 345', '25471234567']) assert.ok(B.tooShort(t), t);
@@ -23,7 +23,7 @@ const L = o => Object.entries(o).map(([key, value]) => ({ key, value }));
 const SHOP = { type: 'A website', category: 'Online store (e-commerce)', about: 'Boutique in Westlands.', name: 'Achieng', stage: 'New', features: 'Cart, Order tracking', detail: '60 products in sizes', payments: 'M-Pesa', delivery: 'Nairobi', pages: '5', style: 'Green, calm', inspo: 'Zara', content: 'Has photos', domain: 'Wants achieng.co.ke', when: 'March', budget: 'Wants advice' };
 test('every kind of project gets its own questions', () => {
   const keys = (type, category = '') => Q.applies(Q.clean({ type, category })).map(a => a[0]);
-  assert.deepEqual(keys('A website', 'Online store (e-commerce)'), ['name', 'type', 'about', 'stage', 'features', 'detail', 'payments', 'delivery', 'pages', 'style', 'inspo', 'content', 'domain', 'when', 'budget', 'note']);
+  assert.deepEqual(keys('A website', 'Online store (e-commerce)'), ['name', 'type', 'about', 'features', 'detail', 'payments', 'delivery', 'pages', 'style', 'inspo', 'content', 'domain', 'when', 'budget', 'note']);
   assert.ok(!keys('A trading system').includes('pages') && keys('A trading system').includes('detail')); assert.ok(keys('A mobile app (Android and iPhone)').includes('style')); assert.ok(!keys('Hosting, fixes and support').includes('style'));
   Q.NAMES.forEach(n => Q.applies(Q.clean({ type: n })).forEach(a => { assert.match(Q.own(a, Q.clean({ type: n })), /[?.]$/); assert.ok(Q.what(a, Q.clean({ type: n }))); }));
 });
@@ -78,10 +78,24 @@ test('nothing obvious: a shop is never asked who it sells to, or whether people 
   const b = Q.clean({ type: 'A website', category: 'Online store (e-commerce)' }), of = k => Q.ASK.find(a => a[0] === k);
   assert.equal(Q.own(of('about'), b), 'What do you sell?'); assert.match(Q.what(of('about'), b), /never ask who buys/); assert.match(Q.what(of('features'), b), /never ask about those/); assert.doesNotMatch(Q.own(of('features'), b), /browse|pay/);
 });
+test('a website is not always a business', () => {
+  const b = Q.clean({ type: 'A website' }), of = Q.ASK.find(a => a[0] === 'about'); assert.equal(Q.own(of, b), 'What’s the website for?'); assert.match(Q.what(of, b), /never assume/);
+  for (const t of ['My business', 'a business', 'an event', 'Something personal', 'for my company']) { assert.match(t, Q.VAGUE); assert.equal(Q.learn(Q.clean({}), [{ key: 'about', value: t }], x => x).about, '', t); }
+  for (const t of ['a salon in Thika', 'my wedding in April', 'church']) assert.doesNotMatch(t, Q.VAGUE);
+});
+test('she never asks if they already have what they came to ask for', async () => {
+  const b = Q.clean({ type: 'A website', about: 'A wedding.' }); assert.ok(!Q.open(b).some(a => a[0] === 'stage'));
+  for (const q of ['Do you have a website already, or are we starting from zero?', 'Is there something running already?', 'Do you already have a site?', 'Is this a new website or a redesign?', 'Are we starting from scratch?', 'Do you currently have an app, or is this new? Do you have one already?']) assert.ok(Q.obvious(q, b), q);
+  for (const q of ['Do you have a logo, photos and the words ready?', 'What would you like guests to do on the site?', 'When would you like it ready?', 'Which colours do you have in mind?']) assert.ok(!Q.obvious(q, b), q);
+  assert.ok(!Q.obvious('What’s wrong with the site you have now?', Q.clean({ ...b, stage: 'A redesign' })));
+  for (const t of ['It’s not a business', 'not a business', 'just a website']) assert.match(t, Q.VAGUE);
+  const r = await ask({ reply: 'Okay.', question: 'Do you have a website already, or are we starting from zero?', asking: ['stage'], learned: [] }, { say: ['Lorna', 'A website', 'It’s not a business'], brief: { type: 'A website', name: 'Lorna', asked: { about: 1 }, last: ['about'] } });
+  assert.match(r.text, /What’s the website for\?$/); assert.equal(r.brief.about, '');
+});
 test('obvious questions are swapped, clear ones stay', async () => {
   const b = Q.clean({ type: 'A website', category: 'Online store (e-commerce)', about: 'Women’s clothes.' });
   for (const q of ['Who are you selling to, and what kind of clothes are they?', 'What do you sell, and who are your customers?', 'What should customers be able to do on it? Like, browse clothes, create an account, pay right away?', 'Like, can they just browse, or should they be able to add things to a cart and pay?', 'What do you sell, and who is it for?']) assert.ok(Q.obvious(q, b), q);
-  for (const q of ['Roughly how many pieces would you start with?', 'M-Pesa only, or cards too?', 'Where do you deliver, and can people pick up?', 'How would you like people to pay: M-Pesa, card, cash?', 'Do you have a website already, or are we starting from zero?', 'Anything extra you want on it, like order tracking, discount codes or a size guide?']) assert.ok(!Q.obvious(q, b), q);
+  for (const q of ['Roughly how many pieces would you start with?', 'M-Pesa only, or cards too?', 'Where do you deliver, and can people pick up?', 'How would you like people to pay: M-Pesa, card, cash?', 'What web address would you like, something like yourname.co.ke?', 'Anything extra you want on it, like order tracking, discount codes or a size guide?']) assert.ok(!Q.obvious(q, b), q);
   assert.ok(!Q.obvious('What does it do, and who is it for?', Q.clean({ type: 'A mobile app (Android and iPhone)' })));
   const start = { type: 'A website', category: 'Online store (e-commerce)', about: 'Women’s clothes.', name: 'Lorna', stage: 'New', asked: { stage: 1 }, last: ['stage'] };
   const r = await ask({ reply: '', question: 'What should customers be able to do on it? Like, browse clothes, create an account, pay right away?', asking: ['features'], next: ['Browse and buy', 'Create account'] }, { say: ['Lorna', 'Need a brand new site'], brief: start });
@@ -103,6 +117,6 @@ test('the name comes first, and a request is never taken for a name', async () =
 });
 test('without the AI she still asks everything and writes the brief', async () => {
   const lines = []; let brief = { asked: { name: 1 }, last: ['name'] }, r;
-  for (const t of ['Wanjiku', 'A website', 'a salon in Thika for busy women', 'new', 'booking and a gallery', '4 stylists, with a deposit', 'mpesa', 'home, services, gallery', 'pink and gold', 'no idea', 'I have photos', 'glow.co.ke', 'March', 'your advice', 'that is all', '0712 345 678']) { lines.push({ me: true, text: t }); r = await B.reply({ lines, brief, page: '/' }); brief = JSON.parse(JSON.stringify(r.brief)); lines.push({ text: r.text }); }
+  for (const t of ['Wanjiku', 'A website', 'a salon in Thika for busy women', 'booking and a gallery', '4 stylists, with a deposit', 'mpesa', 'home, services, gallery', 'pink and gold', 'no idea', 'I have photos', 'glow.co.ke', 'March', 'your advice', 'that is all', '0712 345 678']) { lines.push({ me: true, text: t }); r = await B.reply({ lines, brief, page: '/' }); brief = JSON.parse(JSON.stringify(r.brief)); lines.push({ text: r.text }); }
   assert.ok(r.lead, r.text); const m = Object.fromEntries(r.lead.rows); assert.equal(r.lead.name, 'Wanjiku'); assert.equal(m['Colours and style'], 'pink and gold'); assert.equal(m.Launch, 'March'); assert.equal(m['Not answered yet'], undefined);
 });
