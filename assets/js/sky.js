@@ -6,7 +6,7 @@
 (function () {
   'use strict';
   if (window.__sky) return; window.__sky = 1;
-  var V = '20261225a', KEY = 'ciel:sky5', D = document, WA = '254117959105';
+  var V = '20261225b', KEY = 'ciel:sky5', D = document, WA = '254117959105';
   var phone = matchMedia('(max-width:640px)'), still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var light = !!(navigator.connection && (navigator.connection.saveData || /2g/.test(navigator.connection.effectiveType || '')));
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
@@ -15,7 +15,7 @@
   var keep = function () { try { sessionStorage.setItem(KEY, JSON.stringify(st)); } catch (e) { } };
 
   // Sky: a little cloud that talks. Its three dots move while she writes
-  var CLOUD = '<svg class="sky-cloud" viewBox="4 9 52 46" aria-hidden="true"><defs><linearGradient id="sky-puff" x1=".3" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#fff8f2"/><stop offset="1" stop-color="#ffd3b0"/></linearGradient></defs><path fill="url(#sky-puff)" d="M18.5 45.5C12.2 45.5 8 41.2 8 35.8c0-5 3.7-8.9 8.5-9.6C17.3 18.3 23.6 13 31 13c6.3 0 11.7 3.7 14 9.2 6.2.2 11 5 11 11.3 0 6.7-5.2 12-12 12H28.5c-1.6 3.5-5 6.3-9.7 7.3 1.7-2 2.3-4.7 1.7-7.3z"/><g class="d"><circle cx="24" cy="33.5" r="2.7"/><circle cx="32" cy="33.5" r="2.7"/><circle cx="40" cy="33.5" r="2.7"/></g><path class="s" d="M50 9.2c.5 3 1.3 3.8 4.3 4.3-3 .5-3.8 1.3-4.3 4.3-.5-3-1.3-3.8-4.3-4.3 3-.5 3.8-1.3 4.3-4.3z"/></svg>';
+  var CLOUD = '<svg class="sky-cloud" viewBox="4 9 52 46" aria-hidden="true"><defs><linearGradient id="sky-puff" x1=".3" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="#ffc98c"/><stop offset=".5" stop-color="#ff8438"/><stop offset="1" stop-color="#f4490f"/></linearGradient></defs><path fill="url(#sky-puff)" d="M18.5 45.5C12.2 45.5 8 41.2 8 35.8c0-5 3.7-8.9 8.5-9.6C17.3 18.3 23.6 13 31 13c6.3 0 11.7 3.7 14 9.2 6.2.2 11 5 11 11.3 0 6.7-5.2 12-12 12H28.5c-1.6 3.5-5 6.3-9.7 7.3 1.7-2 2.3-4.7 1.7-7.3z"/><g class="d"><circle cx="24" cy="33.5" r="2.7"/><circle cx="32" cy="33.5" r="2.7"/><circle cx="40" cy="33.5" r="2.7"/></g><path class="s" d="M50 9.2c.5 3 1.3 3.8 4.3 4.3-3 .5-3.8 1.3-4.3 4.3-.5-3-1.3-3.8-4.3-4.3 3-.5 3.8-1.3 4.3-4.3z"/><path class="s s2" transform="translate(-13.5 11) scale(.52)" d="M50 9.2c.5 3 1.3 3.8 4.3 4.3-3 .5-3.8 1.3-4.3 4.3-.5-3-1.3-3.8-4.3-4.3 3-.5 3.8-1.3 4.3-4.3z"/></svg>';
   var I = function (p, w) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="' + (w || 1.8) + '" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + p + '</svg>'; };
   var X = I('<path d="M6 6l12 12M18 6 6 18"/>'), UP = I('<path d="M12 19V5M6 11l6-6 6 6"/>', 2.2), NEW = I('<path d="M4 12a8 8 0 1 0 2.6-5.9M4 4v4.5h4.5"/>'), GO = I('<path d="M9 6l6 6-6 6"/>');
 

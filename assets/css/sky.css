@@ -3,22 +3,22 @@
    orange; the designs do the showing. No blur.
    ============================================================ */
 .sky-btn,.sky,.sky *{box-sizing:border-box}
-.sky-disc{position:relative;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle at 30% 18%,#ffc783,#ff8a3d 45%,#f4490f)}
+.sky-disc{position:relative;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle at 35% 15%,#3a3230,#0f0f0f)}
 .sky-cloud{display:block;overflow:visible}
-.sky-cloud .d{fill:var(--orange)}.sky-cloud .s{fill:#fff}
+.sky-cloud .d{fill:#fff}.sky-cloud .s{fill:#ffd9b8}
 @keyframes sky-dot{0%,60%,100%{transform:none}30%{transform:translateY(-3.4px)}}
 @keyframes sky-star{50%{transform:scale(.4) rotate(45deg)}}
 .sky-cloud .d circle:nth-child(2){animation-delay:.14s!important}.sky-cloud .d circle:nth-child(3){animation-delay:.28s!important}
-.sky-cloud .s{transform-box:fill-box;transform-origin:center}
+.sky-cloud .s:not(.s2){transform-box:fill-box;transform-origin:center}
 
 /* the button */
 .sky-btn{--s:60px;--e:clamp(1rem,3vw,1.6rem);position:fixed;z-index:79;right:calc(var(--e) - 1px);bottom:calc(var(--e) + 58px + .85rem);height:var(--s);padding:0;display:flex;align-items:center;background:none;border:0;border-radius:30px;cursor:pointer;color:#fff}
-.sky-btn .sky-disc{width:var(--s);height:var(--s);box-shadow:0 10px 22px -8px rgba(232,78,20,.6),0 3px 8px rgba(20,20,20,.14);transition:transform .3s var(--ease)}
+.sky-btn .sky-disc{width:var(--s);height:var(--s);box-shadow:0 10px 22px -8px rgba(20,20,20,.55),0 3px 8px rgba(20,20,20,.16);transition:transform .3s var(--ease)}
 .sky-btn .sky-cloud{width:45px;height:40px}
 .sky-btn__t{position:absolute;right:26px;top:6px;bottom:6px;display:flex;align-items:center;padding:0 48px 0 20px;background:var(--ink);border-radius:24px;font:600 1rem/1 var(--disp);letter-spacing:-.01em;white-space:nowrap;opacity:0;transform:translateX(16px);pointer-events:none;transition:opacity .25s,transform .4s var(--ease)}
 .sky-btn.hello .sky-btn__t{opacity:1;transform:none}
-.sky-btn.hello .d circle{animation:sky-dot 1s ease-in-out 3}.sky-btn.hello .s{animation:sky-star 1.1s ease-in-out 2}
-@media(hover:hover){.sky-btn:hover .sky-btn__t{opacity:1;transform:none}.sky-btn:hover .sky-disc{transform:translateY(-2px)}.sky-btn:hover .d circle{animation:sky-dot 1s ease-in-out 2}.sky-btn:hover .s{animation:sky-star 1.1s ease-in-out}}
+.sky-btn.hello .d circle{animation:sky-dot 1s ease-in-out 3}.sky-btn.hello .s:not(.s2){animation:sky-star 1.1s ease-in-out 2}
+@media(hover:hover){.sky-btn:hover .sky-btn__t{opacity:1;transform:none}.sky-btn:hover .sky-disc{transform:translateY(-2px)}.sky-btn:hover .d circle{animation:sky-dot 1s ease-in-out 2}.sky-btn:hover .s:not(.s2){animation:sky-star 1.1s ease-in-out}}
 .sky-btn:focus-visible,.sky button:focus-visible,.sky a:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
 .sky-btn.off,.cart-open .sky-btn,.menu-open .sky-btn,.sky-open .wa-float{opacity:0;pointer-events:none}
 @media(max-width:640px){.sky-btn{--s:54px;bottom:calc(var(--e) + 52px + .8rem)}.sky-btn .sky-cloud{width:41px;height:36px}}
@@ -63,7 +63,7 @@
 .sky-a a{color:var(--orange-ink);text-decoration:underline;text-underline-offset:3px}
 .sky-a .t{opacity:0;animation:sky-in .3s ease forwards}@keyframes sky-in{to{opacity:1}}
 .sky-more.in{animation:sky-up .5s .35s var(--ease) both}@keyframes sky-up{from{opacity:0;transform:translateY(10px)}}
-.sky-fly{height:52px;display:flex;align-items:center;padding-left:4px}.sky-fly svg{width:46px;height:41px}.sky-fly .sky-cloud>path:first-of-type{fill:var(--orange)}.sky-fly .d{fill:#fff}.sky-fly .s{display:none}
+.sky-fly{height:52px;display:flex;align-items:center;padding-left:4px}.sky-fly svg{width:46px;height:41px}.sky-fly .s{display:none}
 
 .sky-shots{margin-top:16px}
 .sky-shots.many{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:18px;margin-left:-18px;margin-right:-18px;padding:1px 18px 4px;scrollbar-width:none}.sky-shots::-webkit-scrollbar{display:none}
