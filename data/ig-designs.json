@@ -1,5 +1,5 @@
 {
- "v": 117,
+ "v": 118,
  "note": "Ready-made Ciel Africa designs. They appear in Ciel Admin → Instagram → Planner; edits there are saved separately and win over this file.",
  "items": [
   {
@@ -4912,6 +4912,34 @@
    "seq": 274,
    "shareToFeed": true,
    "dur": 21.6
+  },
+  {
+   "id": "b-p-christmas-2026",
+   "kind": "post",
+   "title": "Merry Christmas (Christmas 2026 poster)",
+   "caption": "Wishing you warmth, rest and good company this Christmas. 🎄\n\n🌐 https://cielafrica.com\n✉️ hello@cielafrica.com\n📞 +254117959105 · +254706549703\n\n#MerryChristmas #SeasonsGreetings #CielAfrica",
+   "src": [
+    "/assets/ig/p/christmas-2026.jpg"
+   ],
+   "thumb": [
+    "/assets/ig/t/p-christmas-2026.jpg"
+   ],
+   "seq": 275,
+   "paused": true
+  },
+  {
+   "id": "b-s-christmas-2026",
+   "kind": "story",
+   "title": "Story · Merry Christmas (Christmas 2026 poster, not to be posted)",
+   "caption": "",
+   "seq": 276,
+   "src": [
+    "/assets/ig/s/christmas-2026.jpg"
+   ],
+   "thumb": [
+    "/assets/ig/s/christmas-2026.jpg"
+   ],
+   "paused": true
   }
  ],
  "retired": [
