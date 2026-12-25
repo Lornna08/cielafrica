@@ -51,9 +51,15 @@ module.exports = async function handler(req, res) {
       signedIn = !!(w && (w.owner || require('../lib/hq/team').has(w.member, ['content', 'website', 'products', 'templates', 'photobooks'])));
     }
   } catch (e) { signedIn = false; }
-  if (!signedIn && body.password !== adminPass) {
-    res.status(401).json({ ok: false, error: 'Wrong password.' });
-    return;
+  if (!signedIn) {
+    const GUARD = require('../lib/hq/signin-guard');
+    if (await GUARD.blocked(req)) { res.status(429).json({ ok: false, error: GUARD.MSG }); return; }
+    if (!require('../lib/domains/security').checkPassword(String(body.password || ''))) {
+      await GUARD.wrong(req);
+      res.status(401).json({ ok: false, error: 'Wrong password.' });
+      return;
+    }
+    await GUARD.right(req);
   }
 
   // validate target file
