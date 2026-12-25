@@ -6,44 +6,47 @@
 (function () {
   'use strict';
   if (window.__sky) return; window.__sky = 1;
-  var V = '20261225c', KEY = 'ciel:sky6', D = document, WA = '254117959105';
+  var V = '20261225d', KEY = 'ciel:sky7', D = document, WA = '254117959105';
   var phone = matchMedia('(max-width:640px)'), still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var light = !!(navigator.connection && (navigator.connection.saveData || /2g/.test(navigator.connection.effectiveType || '')));
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
   var st = { x: [], brief: { asked: { name: 1 }, last: ['name'] }, sent: 0, t: 0 };
-  try { var old = JSON.parse(sessionStorage.getItem(KEY) || 'null'); if (old && Array.isArray(old.x)) { st = old; st.x = st.x.filter(function (m) { return m && m.a; }); } } catch (e) { }
-  var keep = function () { try { sessionStorage.setItem(KEY, JSON.stringify(st)); } catch (e) { } };
+  // the chat is still there when they come back: another page, another app, a reload. A day later it starts fresh
+  try { var old = JSON.parse(localStorage.getItem(KEY) || 'null'); if (old && Array.isArray(old.x) && Date.now() - (old.at || 0) < 864e5) st = old; } catch (e) { }
+  var keep = function () { st.at = Date.now(); try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) { } };
 
   // Sky: a little cloud that talks. Its three dots move while she writes
   var CLOUD = '<svg class="sky-cloud" viewBox="4 9 52 46" aria-hidden="true"><defs><linearGradient id="sky-puff" x1=".3" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="#ffc98c"/><stop offset=".5" stop-color="#ff8438"/><stop offset="1" stop-color="#f4490f"/></linearGradient></defs><path fill="url(#sky-puff)" d="M18.5 45.5C12.2 45.5 8 41.2 8 35.8c0-5 3.7-8.9 8.5-9.6C17.3 18.3 23.6 13 31 13c6.3 0 11.7 3.7 14 9.2 6.2.2 11 5 11 11.3 0 6.7-5.2 12-12 12H28.5c-1.6 3.5-5 6.3-9.7 7.3 1.7-2 2.3-4.7 1.7-7.3z"/><g class="d"><circle cx="24" cy="33.5" r="2.7"/><circle cx="32" cy="33.5" r="2.7"/><circle cx="40" cy="33.5" r="2.7"/></g><path class="s" d="M50 9.2c.5 3 1.3 3.8 4.3 4.3-3 .5-3.8 1.3-4.3 4.3-.5-3-1.3-3.8-4.3-4.3 3-.5 3.8-1.3 4.3-4.3z"/><path class="s s2" transform="translate(-13.5 11) scale(.52)" d="M50 9.2c.5 3 1.3 3.8 4.3 4.3-3 .5-3.8 1.3-4.3 4.3-.5-3-1.3-3.8-4.3-4.3 3-.5 3.8-1.3 4.3-4.3z"/></svg>';
   var I = function (p, w) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="' + (w || 1.8) + '" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + p + '</svg>'; };
   var X = I('<path d="M6 6l12 12M18 6 6 18"/>'), UP = I('<path d="M12 19V5M6 11l6-6 6 6"/>', 2.2), NEW = I('<path d="M4 12a8 8 0 1 0 2.6-5.9M4 4v4.5h4.5"/>'), GO = I('<path d="M9 6l6 6-6 6"/>');
 
-  // how every chat begins: she says hello and asks their name
-  var HELLO = ['Hey, I’m Sky 👋', 'What’s your name?'];
+  // how every chat begins: a proper hello, then who she's talking to
+  var HI = function (h) { return h < 5 || h >= 22 ? 'Hey, night owl 🌙' : h < 11 ? 'Morning! ☀️' : 'Hey hey 👋'; };
+  var HELLO = function () { return [HI(new Date(st.t || Date.now()).getHours()), 'I’m Sky. Got an idea you can’t stop thinking about? You’re in the right place.', 'But first, what do I call you?']; };
   var TICKS = '<svg class="tk" viewBox="0 0 18 11" aria-hidden="true"><path d="M1 6l3.200 3.400L10.600 1.500M7.200 8.300l1.100 1.100L14.800 1.500"/></svg>'.replace('3.200', '3.2').replace('3.400', '3.4');
   var clock = function (t) { var d = new Date(t || Date.now()); return ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); };
 
   var css = D.createElement('link'); css.rel = 'stylesheet'; css.href = '/assets/css/sky.css?v=' + V; D.head.appendChild(css);
   var btn = D.createElement('button'); btn.type = 'button'; btn.className = 'sky-btn'; btn.setAttribute('aria-label', 'Ask Sky'); btn.innerHTML = '<span class="sky-btn__t" aria-hidden="true">Ask Sky</span><span class="sky-disc">' + CLOUD + '</span>';
-  btn.addEventListener('click', open);
+  btn.addEventListener('click', function () { open(); });
   css.onload = function () {
     D.body.appendChild(btn);
+    if (st.on) { open(true); return; }
     // the first time in a visit, she says her name, then folds away
     var met; try { met = sessionStorage.getItem('ciel:sky-met'); sessionStorage.setItem('ciel:sky-met', '1'); } catch (e) { }
     if (!met) { setTimeout(function () { btn.classList.add('hello'); }, 1400); setTimeout(function () { btn.classList.remove('hello'); }, 7000); }
   };
 
-  var box, body, form, msg, go, stat, busy = false, see = null, greet = HELLO.length;
+  var box, body, form, msg, go, stat, busy = false, see = null, greet = 3;
   function build() {
     box = D.createElement('section'); box.className = 'sky'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'Sky, Ciel’s AI assistant');
     box.innerHTML = '<header class="sky-top"><span class="sky-disc">' + CLOUD + '</span><b>Sky<small>Ciel’s AI assistant</small></b><button type="button" data-new aria-label="Start again">' + NEW + '</button><button type="button" data-shut aria-label="Close">' + X + '</button></header>' +
       '<div class="sky-body" role="log" aria-live="polite"></div>' +
-      '<form class="sky-in"><textarea rows="1" maxlength="1200" aria-label="Message to Sky" placeholder="Message"></textarea><button type="submit" aria-label="Send" disabled>' + UP + '</button></form>';
+      '<form class="sky-in"><div><textarea rows="1" maxlength="1200" aria-label="Message to Sky" placeholder="Say something"></textarea><button type="submit" aria-label="Send" disabled>' + UP + '</button></div></form>';
     D.body.appendChild(box);
     body = box.querySelector('.sky-body'); form = box.querySelector('.sky-in'); msg = box.querySelector('textarea'); go = form.querySelector('button'); stat = box.querySelector('small');
     box.querySelector('[data-shut]').addEventListener('click', close);
-    box.querySelector('[data-new]').addEventListener('click', function () { if (busy) return; st = { x: [], brief: { asked: { name: 1 }, last: ['name'] }, sent: 0, t: 0 }; keep(); hello(); });
+    box.querySelector('[data-new]').addEventListener('click', function () { if (busy) return; st = { x: [], brief: { asked: { name: 1 }, last: ['name'] }, sent: 0, t: 0, on: 1 }; keep(); hello(); });
     msg.addEventListener('input', grow);
     msg.addEventListener('focus', function () { setTimeout(end, 350); });
     msg.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.shiftKey && !phone.matches && !e.isComposing) { e.preventDefault(); submit(); } });
@@ -56,13 +59,17 @@
     // designs only move while they are on screen
     if ('IntersectionObserver' in window && !still && !light) see = new IntersectionObserver(function (es) { es.forEach(function (e) { var v = e.target; if (e.isIntersecting && box.classList.contains('on')) { if (!v.src) v.src = v.getAttribute('data-src'); var p = v.play(); if (p && p.catch) p.catch(function () { }); } else v.pause(); }); }, { root: body, threshold: .35 });
   }
-  function open() {
-    if (!box) build();
+  function open(back) {
+    if (!box) build(); back = back === true;
     void box.offsetWidth; box.classList.add('on'); btn.classList.add('off'); btn.classList.remove('hello'); D.documentElement.classList.add('sky-open');
-    if (!phone.matches) setTimeout(function () { msg.focus(); }, 250);
-    fit(); if (!st.t) hello(); else { paint(); end(); }
+    if (!phone.matches && !back) setTimeout(function () { msg.focus(); }, 250);
+    fit(); if (!st.on) { st.on = 1; keep(); }
+    if (!st.t) return hello();
+    // a question that was still waiting for its answer when they left
+    var l = st.x[st.x.length - 1], wait = l && !l.a && !busy ? st.x.pop().q : '';
+    paint(); end(); if (wait) say(wait);
   }
-  function close() { box.classList.remove('on'); btn.classList.remove('off'); D.documentElement.classList.remove('sky-open'); box.querySelectorAll('video').forEach(function (v) { v.pause(); }); msg.blur(); btn.focus({ preventScroll: true }); }
+  function close() { st.on = 0; keep(); box.classList.remove('on'); btn.classList.remove('off'); D.documentElement.classList.remove('sky-open'); box.querySelectorAll('video').forEach(function (v) { v.pause(); }); msg.blur(); btn.focus({ preventScroll: true }); }
   function films() { if (see) { see.disconnect(); body.querySelectorAll('video').forEach(function (v) { see.observe(v); }); } }
   // phones: with the keyboard up, the chat sits just above it and the page still shows behind
   function fit() {
@@ -79,8 +86,8 @@
   var pic = function (img, src) { return '<i><img src="' + esc(img) + '" alt="" decoding="async">' + (src ? '<video muted loop playsinline preload="none" poster="' + esc(img) + '" data-src="' + esc(src) + '"></video>' : '') + '</i>'; };
   var parts = function (t) { return String(t || '').split(/\n{2,}/).filter(Boolean); };
   // one message bubble; the time sits in its corner
-  function bub(who, inner, t, o) { return '<div class="b ' + who + (o && o.first ? ' first' : '') + (o && o.live ? ' in' : '') + '"><p>' + inner + '<time>' + clock(t) + (who === 'me' ? TICKS : '') + '</time></p></div>'; }
-  var DOTS = '<div class="b sk first in"><p class="dots" role="img" aria-label="Sky is typing"><i></i><i></i><i></i></p></div>';
+  function bub(who, inner, t, o) { return '<div class="b ' + who + (o && o.first ? ' first' : '') + (o && o.last ? ' last' : '') + (o && o.live ? ' in' : '') + '"><p>' + inner + '<time>' + clock(t) + (who === 'me' ? TICKS : '') + '</time></p></div>'; }
+  var DOTS = '<div class="b sk last in"><p class="dots" role="img" aria-label="Sky is typing"><i></i><i></i><i></i></p></div>';
   // the team sees what it's about: the project, or the question they just asked Sky
   function wa(q) { var ask = q && !/person|human|someone|whats ?app|call me|contact|number/i.test(q) ? q : ''; return 'https://wa.me/' + WA + '?text=' + encodeURIComponent('Hello Ciel Africa, ' + (ask ? 'I was chatting with Sky. ' + ask : st.rows && st.rows.length ? 'I was chatting with Sky about my project.\n\n' + st.rows.map(function (r) { return r[0] + ': ' + r[1]; }).join('\n').slice(0, 1500) : st.brief && st.brief.about ? 'I was chatting with Sky about my project.\n\n' + st.brief.about : 'I was chatting with Sky and I have a question.')); }
   function cards(cs, q) {
@@ -94,11 +101,11 @@
   // n: how many bubbles of her newest reply are out so far (none given: all of them)
   function paint(n) {
     var last = st.x.length - 1; box.classList.toggle('new', last < 0);
-    var hi = HELLO.slice(0, greet).map(function (p, i) { return bub('sk', p, st.t, { first: !i, live: last < 0 && n != null && i === greet - 1 }); }).join('') + (greet < HELLO.length ? DOTS : '');
-    body.innerHTML = '<div class="room"><span class="day">Today</span>' + hi + st.x.map(function (m, i) {
+    var hi = HELLO().slice(0, greet).map(function (p, i) { return bub('sk', p, st.t, { first: !i, last: i === 2, live: last < 0 && n != null && i === greet - 1 }); }).join('') + (greet < 3 ? DOTS : '');
+    body.innerHTML = '<div class="room"><span class="day">' + (new Date(st.t || Date.now()).toDateString() === new Date().toDateString() ? 'Today' : 'Yesterday') + '</span>' + hi + st.x.map(function (m, i) {
       var now = i === last && n != null, ps = parts(m.a), k = now ? Math.min(n, ps.length) : ps.length, all = m.a && k === ps.length;
-      return bub('me', esc(m.q), m.t, { first: 1, live: now && !n }) + ps.slice(0, k).map(function (p, j) { return bub('sk', link(p), m.t2, { first: !j, live: now && j === k - 1 }); }).join('') +
-        (all ? '<div class="sky-more' + (now ? ' in' : '') + '">' + cards(m.cards, m.q) + (i === last ? taps(m.next) : '') + '</div>' : now ? DOTS : '');
+      return bub('me', esc(m.q), m.t, { first: 1, live: now && !n }) + ps.slice(0, k).map(function (p, j) { return bub('sk', link(p), m.t2, { first: !j, last: j === ps.length - 1, live: now && j === k - 1 }); }).join('') +
+        (all ? '<div class="sky-more' + (now ? ' in' : '') + '">' + cards(m.cards, m.q) + (i === last ? taps(m.next) : '') + '</div>' : now ? (k ? DOTS : DOTS.replace('last', 'first last')) : '');
     }).join('') + '</div>';
     films();
   }
@@ -107,7 +114,7 @@
   // she says hello the way a person would: one message, then the next
   function hello() {
     st.t = Date.now(); keep(); greet = 0; busy = true; status(1); paint(0); var i = 0;
-    (function next() { setTimeout(function () { greet = ++i; paint(0); end(); if (i < HELLO.length) next(); else { busy = false; status(0); grow(); } }, still ? 0 : i ? 900 : 700); })();
+    (function next() { setTimeout(function () { greet = ++i; paint(0); end(); if (i < 3) next(); else { busy = false; status(0); grow(); } }, still ? 0 : [650, 1000, 1000][i]); })();
   }
 
   /* ---------- talking ---------- */
@@ -115,13 +122,15 @@
   function say(text) {
     if (busy || !text) return;
     busy = true; st.x.push({ q: text, t: Date.now() }); status(1); paint(0); end(); go.disabled = true;
-    var m = st.x[st.x.length - 1], t0 = Date.now(), lines = HELLO.map(function (h) { return { text: h }; });
+    var m = st.x[st.x.length - 1], t0 = Date.now(), lines = HELLO().map(function (h) { return { text: h }; });
     st.x.forEach(function (k) { lines.push({ me: true, text: k.q }); if (k.a && !k.bad) lines.push({ text: k.a }); });
-    var ctl = window.AbortController ? new AbortController() : null, late = setTimeout(function () { if (ctl) ctl.abort(); }, 24000);
-    fetch('/api/sky', { method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: ctl ? ctl.signal : undefined, body: JSON.stringify({ lines: lines.slice(-70), page: location.pathname, sent: !!st.sent, brief: st.brief, seen: [].concat.apply([], st.x.map(function (k) { return (k.cards || []).map(function (c) { return c.id; }); })).filter(Boolean) }) })
+    keep();
+    var late, again = 0, ask = function () { var ctl = window.AbortController ? new AbortController() : null; clearTimeout(late); late = setTimeout(function () { if (ctl) ctl.abort(); }, 24000); return fetch('/api/sky', { method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: ctl ? ctl.signal : undefined, body: JSON.stringify({ lines: lines.slice(-70), page: location.pathname, sent: !!st.sent, brief: st.brief, seen: [].concat.apply([], st.x.map(function (k) { return (k.cards || []).map(function (c) { return c.id; }); })).filter(Boolean) }) })
       .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.error); return j; }); })
+      .catch(function (e) { if (again++ || !/fetch|load|network|connection|cancel|abort/i.test(e && e.message)) throw e; return new Promise(function (ok) { var go2 = function () { if (D.hidden) return; D.removeEventListener('visibilitychange', go2); setTimeout(ok, 400); }; D.addEventListener('visibilitychange', go2); go2(); }).then(ask); }); };
+    ask()
       // the project is with the team before she says so
-      .then(function (j) { if (j.brief) st.brief = j.brief; if (j.lead) st.rows = j.lead.rows; return j.lead && !st.sent ? pass(j.lead).then(function () { st.sent = 1; return j; }, function () { return { text: 'Your brief is ready, but it didn’t go through to the team just now. Send it on WhatsApp and they’ll pick it up from there. It’s already written in the message.', cards: [{ id: 'whatsapp', title: TEAM.title, sub: TEAM.sub, href: TEAM.href, project: 1 }], next: [] }; }) : j; })
+      .then(function (j) { if (j.brief) st.brief = j.brief; if (j.lead) st.rows = j.lead.rows; return j.lead && !st.sent ? pass(j.lead).then(function () { st.sent = 1; keep(); return j; }, function () { return { text: 'Your brief is ready, but it didn’t go through to the team just now. Send it on WhatsApp and they’ll pick it up from there. It’s already written in the message.', cards: [{ id: 'whatsapp', title: TEAM.title, sub: TEAM.sub, href: TEAM.href, project: 1 }], next: [] }; }) : j; })
       .then(function (j) { return new Promise(function (ok) { setTimeout(function () { ok(j); }, Math.max(0, 1000 - (Date.now() - t0))); }); })
       .then(function (j) { m.a = j.text; m.cards = j.cards; m.next = j.next; })
       .catch(function (e) { m.bad = 1; m.a = e && e.message && !/fetch|abort|json|token|load|network/i.test(e.message) ? e.message : 'The connection dropped before I could answer. Send that again, or carry on with the team on WhatsApp.'; m.cards = [TEAM]; m.next = [m.q.slice(0, 60)]; })

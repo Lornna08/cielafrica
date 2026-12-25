@@ -58,10 +58,11 @@ test('an order problem is not a project; Swahili gets Swahili', async () => {
   assert.equal(r.lead, null); assert.match(r.text, /sorry/); assert.deepEqual(r.cards.map(c => c.id), ['whatsapp', 'email']); assert.equal(r.brief.about, '');
   r = await ask({ reply: 'Asante.' }, { say: ['nataka duka la nguo', 'naitwa Achieng', 'nambari yangu 0700 000 001'], brief: { ...SHOP, asked: { note: 1 } } }); assert.match(r.text, /^Tayari, Achieng!/);
 });
+test('no bot filler', () => { assert.equal(B.fresh("Ooh, that's a great idea! Six hours in a salon chair, but on your own sofa."), 'Six hours in a salon chair, but on your own sofa.'); assert.equal(B.fresh("That's a great idea!"), "That's a great idea!"); assert.equal(B.fresh('That’s annoying. Let’s fix it.'), 'That’s annoying. Let’s fix it.'); });
 test('the name comes first, and a request is never taken for a name', async () => {
   for (const [t, n] of [['Wanjiku', 'Wanjiku'], ["I'm Brian", 'Brian'], ['i am Lorna Matu', 'Lorna Matu'], ['Hi, my name is Amina.', 'Amina'], ['naitwa Achieng', 'Achieng'], ['hi', ''], ['I want a website', ''], ['I’d like an app', ''], ['a website', ''], ['why?', ''], ['0712 345 678', '']]) assert.equal(Q.looksName(t), n, t);
   const start = { asked: { name: 1 }, last: ['name'] };
-  let r = await B.reply({ lines: [{ me: true, text: 'Wanjiku' }], brief: start, page: '/' }); assert.equal(r.brief.name, 'Wanjiku'); assert.match(r.text, /Wanjiku!\n\nWhat are we making\?$/); assert.ok(r.next.includes('A mobile app'));
+  let r = await B.reply({ lines: [{ me: true, text: 'Wanjiku' }], brief: start, page: '/' }); assert.equal(r.brief.name, 'Wanjiku'); assert.match(r.text, /Wanjiku! Good to meet you\.\n\nSo, what are we making\?$/); assert.ok(r.next.includes('A mobile app'));
   r = await B.reply({ lines: [{ me: true, text: 'I want a website for my salon in Thika' }], brief: start, page: '/' }); assert.equal(r.brief.name, ''); assert.match(r.text, /your name\?$/);
   r = await ask({ reply: 'Lovely to meet you!', question: 'What are we making?', asking: ['type'] }, { say: ['Wanjiku'], brief: start }); assert.equal(r.brief.name, 'Wanjiku'); assert.equal(r.next.length, 6);
 });

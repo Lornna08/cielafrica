@@ -23,70 +23,75 @@
 .sky-btn.off,.cart-open .sky-btn,.menu-open .sky-btn,.sky-open .wa-float{opacity:0;pointer-events:none}
 @media(max-width:640px){.sky-btn{--s:54px;bottom:calc(var(--e) + 52px + .8rem)}.sky-btn .sky-cloud{width:41px;height:36px}}
 
-/* the chat room: a window over the page, never the whole page */
-.sky{--w:#fff;--mine:#ffc297;--soft:#7a6a5f;position:fixed;z-index:199;right:clamp(1rem,3vw,1.6rem);bottom:clamp(1rem,3vw,1.6rem);width:392px;height:min(620px,calc(100dvh - 6rem));display:flex;flex-direction:column;overflow:hidden;
-  color:var(--ink);background:#fbeadd;border-radius:22px;box-shadow:0 0 0 1px rgba(20,20,20,.07),0 28px 70px -18px rgba(60,24,4,.45),0 6px 18px rgba(60,24,4,.12);font:400 1rem/1.45 var(--text);
-  opacity:0;visibility:hidden;transform:translateY(22px) scale(.94);transform-origin:100% 100%;transition:opacity .2s,transform .38s var(--ease),visibility 0s .3s}
-.sky.on{opacity:1;visibility:visible;transform:none;transition:opacity .2s,transform .38s var(--ease),visibility 0s}
-@media(max-width:640px){.sky{left:10px;right:10px;width:auto;bottom:calc(10px + env(safe-area-inset-bottom));height:min(560px,72dvh)}}
+/* the chat room: a night sky with Ciel's orange running through it. A window over the page, never the whole page */
+.sky{--sheet:#0e0b0a;--glow:radial-gradient(130% 62% at 50% 112%,rgba(255,98,28,.8),rgba(255,72,12,.28) 45%,transparent 72%),radial-gradient(70% 34% at 100% 0,rgba(255,138,61,.2),transparent 70%);--art:url(/assets/img/sky/room.svg);
+  --hers:linear-gradient(180deg,#332b28,#28211f);--herline:rgba(255,226,204,.11);--hert:#fff6ef;--soft:rgba(255,236,222,.62);--mine:linear-gradient(135deg,#f2641c,#d63f07);--minet:#fff;--mines:rgba(255,255,255,.85);
+  --tap:#2f1b12;--tapline:rgba(255,150,86,.6);--tapt:#ffc094;--link:#ffb27a;--field:#241d1b;--fieldt:#fff;--fields:rgba(255,236,222,.55);--top:#fff;
+  position:fixed;z-index:199;right:clamp(1rem,3vw,1.6rem);bottom:clamp(1rem,3vw,1.6rem);width:396px;height:min(640px,calc(100dvh - 6rem));display:flex;flex-direction:column;overflow:hidden;isolation:isolate;
+  color:var(--hert);background:var(--sheet);border-radius:28px;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 30px 80px -16px rgba(20,8,2,.6),0 10px 30px -8px rgba(232,78,20,.3);font:400 1rem/1.45 var(--text);
+  opacity:0;visibility:hidden;transform:translateY(24px) scale(.92);transform-origin:100% 100%;transition:opacity .2s,transform .42s cubic-bezier(.2,1.2,.35,1),visibility 0s .3s}
+.sky.on{opacity:1;visibility:visible;transform:none;transition:opacity .2s,transform .42s cubic-bezier(.2,1.2,.35,1),visibility 0s}
+.sky::before,.sky::after{content:"";position:absolute;z-index:-1;inset:0;pointer-events:none}
+.sky::before{background:var(--glow)}
+.sky::after{inset:0 -8%;background:var(--art) 50% 100%/cover no-repeat}
+.sky.on::after{animation:sky-drift 16s ease-in-out infinite alternate}@keyframes sky-drift{from{transform:translateX(-3%)}to{transform:translateX(3%) translateY(-8px)}}
+@media(max-width:640px){.sky{left:10px;right:10px;width:auto;bottom:calc(10px + env(safe-area-inset-bottom));height:min(590px,74dvh)}}
 .sky button{font-family:inherit;color:inherit;cursor:pointer}
 
-.sky-top{flex:none;display:flex;align-items:center;gap:11px;padding:10px 6px 10px 14px;background:var(--ink);color:#fff}
-.sky-top .sky-disc{width:42px;height:42px;flex:none;background:radial-gradient(circle at 35% 15%,#4a3f3b,#231e1c)}.sky-top .sky-cloud{width:33px;height:29px}
-.sky-top .sky-disc::after{content:"";position:absolute;right:0;bottom:0;width:11px;height:11px;border-radius:50%;background:#2fd06a;border:2px solid var(--ink)}
-.sky-top b{flex:1;min-width:0;font:700 1.1rem/1.15 var(--disp);letter-spacing:-.015em;color:#fff}
-.sky-top small{display:block;margin-top:2px;font:400 .82rem/1.25 var(--text);letter-spacing:0;color:rgba(255,255,255,.72)}
-.sky.busy .sky-top small{color:#ffb27a}
-.sky-top button{width:42px;height:42px;border:0;background:none;display:grid;place-items:center;border-radius:50%;color:#fff}.sky-top button:hover{background:rgba(255,255,255,.12)}
+.sky-top{flex:none;display:flex;align-items:center;gap:12px;padding:14px 10px 10px 16px;color:var(--top)}
+.sky-top .sky-disc{width:46px;height:46px;flex:none;box-shadow:0 0 0 2px rgba(255,138,61,.85),0 0 22px rgba(255,106,31,.5)}.sky-top .sky-cloud{width:36px;height:32px}
+.sky-top b{flex:1;min-width:0;font:700 1.28rem/1.1 var(--disp);letter-spacing:-.025em;color:inherit}
+.sky-top small{display:block;margin-top:4px;font:400 .84rem/1.2 var(--text);letter-spacing:0;color:var(--soft)}
+.sky.busy .sky-top small{color:var(--link)}
+.sky-top button{width:40px;height:40px;border:0;background:none;display:grid;place-items:center;border-radius:50%;color:inherit;transition:background .2s}.sky-top button:hover{background:rgba(255,255,255,.12)}
 .sky-top svg:not(.sky-cloud){width:21px;height:21px}
 .sky.new [data-new]{display:none}
 
 .sky-body{position:relative;flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;-webkit-user-select:text;user-select:text;scrollbar-width:none;
-  background:url(/assets/img/sky/room.svg) 0 0/290px,linear-gradient(165deg,#fff4ea,#fde6d4 55%,#fbd9c0)}
+  -webkit-mask:linear-gradient(transparent,#000 22px);mask:linear-gradient(transparent,#000 22px)}
 .sky-body::-webkit-scrollbar{display:none}
-.room{min-height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding:14px 12px 14px}
-.room .day{align-self:center;margin-bottom:10px;padding:4px 12px;border-radius:9px;background:rgba(255,255,255,.86);font-size:.76rem;line-height:1.4;color:var(--soft);box-shadow:0 1px 1px rgba(80,35,8,.1)}
+.room{min-height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding:22px 14px 10px}
+.room .day{align-self:center;margin-bottom:12px;font-size:.78rem;line-height:1.4;color:var(--soft)}
 
-/* the messages */
-.room .b{max-width:84%;margin-top:3px;align-self:flex-start}.room .b.first{margin-top:10px}.room .day+.b.first{margin-top:0}
-.room .b p{position:relative;display:flow-root;margin:0;max-width:none;padding:7px 11px 8px;font-size:1rem;line-height:1.42;color:var(--ink);background:var(--w);border-radius:16px;box-shadow:0 1px 1.5px rgba(80,35,8,.14);overflow-wrap:anywhere}
-.room .b.me{align-self:flex-end}.room .b.me p{background:var(--mine)}
-.room .b.sk.first p{border-top-left-radius:4px}.room .b.me.first p{border-top-right-radius:4px}
-.room .b.first p::before{content:"";position:absolute;top:0;width:9px;height:12px;background:inherit}
-.room .b.sk.first p::before{left:-7px;clip-path:path("M9 0H1.5C0 0-.4 1.5.6 2.5L9 11z")}
-.room .b.me.first p::before{right:-7px;clip-path:path("M0 0h7.5c1.5 0 1.9 1.5.9 2.5L0 11z")}
-.room time{float:right;display:inline-flex;align-items:center;gap:3px;margin:7px -3px -4px 12px;font-size:.69rem;line-height:1.3;color:var(--soft);user-select:none;-webkit-user-select:none}
-.room .tk{width:17px;height:11px;fill:none;stroke:#d9480f;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
-.room .b a{color:var(--orange-ink);text-decoration:underline;text-underline-offset:3px}
-.room .b.in{animation:sky-pop .26s var(--ease) both;transform-origin:0 0}.room .b.me.in{transform-origin:100% 0}
-@keyframes sky-pop{from{opacity:0;transform:translateY(8px) scale(.94)}}
-.room .dots{display:flex;gap:5px;padding:14px 14px}.room .dots i{width:8px;height:8px;border-radius:50%;background:#e58a55;animation:sky-dot 1.1s ease-in-out infinite}
+/* the messages: grouped, corners tucked in where they meet */
+.room .b{max-width:82%;margin-top:4px;align-self:flex-start}.room .b.first{margin-top:14px}.room .day+.b.first{margin-top:0}
+.room .b p{display:flow-root;margin:0;max-width:none;padding:10px 14px 10px;font-size:1.02rem;line-height:1.42;color:var(--hert);background:var(--hers);border-radius:7px 21px 21px 7px;box-shadow:inset 0 0 0 1px var(--herline),0 6px 16px -8px rgba(0,0,0,.45);overflow-wrap:anywhere}
+.room .b.sk.first p{border-top-left-radius:21px}.room .b.sk.last p{border-bottom-left-radius:21px}
+.room .b.me{align-self:flex-end}.room .b.me p{color:var(--minet);background:var(--mine);border-radius:21px 21px 7px 21px;box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 10px 24px -10px rgba(255,90,20,.75)}
+.room time{float:right;display:inline-flex;align-items:center;gap:4px;margin:8px -4px -3px 12px;font-size:.69rem;line-height:1.3;color:var(--soft);user-select:none;-webkit-user-select:none}
+.room .me time{color:var(--mines)}
+.room .tk{width:17px;height:11px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.room .b a{color:var(--link);text-decoration:underline;text-underline-offset:3px}
+.room .b.in{animation:sky-pop .42s cubic-bezier(.2,1.5,.4,1) both;transform-origin:0 100%}.room .b.me.in{transform-origin:100% 100%}
+@keyframes sky-pop{from{opacity:0;transform:translateY(14px) scale(.86)}}
+.room .dots{display:flex!important;gap:6px;padding:16px 16px 15px}.room .dots i{width:8px;height:8px;border-radius:50%;background:linear-gradient(#ffb060,#ff5a1f);animation:sky-dot 1.1s ease-in-out infinite}
 .room .dots i:nth-child(2){animation-delay:.15s}.room .dots i:nth-child(3){animation-delay:.3s}
-.sky-more.in{animation:sky-pop .3s .12s var(--ease) both}
+.sky-more.in{animation:sky-pop .42s .1s cubic-bezier(.2,1.4,.4,1) both;transform-origin:0 0}
 
-/* quick answers sit under her message, like buttons in a chat */
-.sky-next{display:flex;flex-wrap:wrap;gap:5px;width:84%;margin-top:5px}
-.sky-next button{flex:1 1 calc(50% - 3px);min-height:44px;padding:8px 10px;border:0;border-radius:13px;background:var(--w);color:var(--orange-ink);font:600 .95rem/1.2 var(--text);box-shadow:0 1px 1.5px rgba(80,35,8,.14);transition:background .15s,color .15s}
-.sky-next button:hover,.sky-next button:active{background:var(--ink);color:#fff}
+/* quick answers under her message */
+.sky-next{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.sky-next button{min-height:44px;padding:9px 17px;border:0;border-radius:22px;background:var(--tap);color:var(--tapt);font:600 .97rem/1.2 var(--text);box-shadow:inset 0 0 0 1.5px var(--tapline);transition:background .18s,color .18s,transform .18s}
+.sky-next button:hover,.sky-next button:active{background:var(--mine);color:#fff}.sky-next button:active{transform:scale(.95)}
 
 /* designs and contacts, shared in the chat */
-.sky-more i{position:relative;display:block;aspect-ratio:16/10;overflow:hidden;border-radius:12px;background:var(--paper-3)}
+.sky-more i{position:relative;display:block;aspect-ratio:16/10;overflow:hidden;border-radius:16px;background:rgba(255,255,255,.06)}
 .sky-more i img,.sky-more i video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
-.sky-shots{width:84%;margin-top:5px}
-.sky-shots.many{display:flex;gap:7px;width:auto;margin:5px -12px 0;padding:0 12px 2px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:12px;scrollbar-width:none}.sky-shots::-webkit-scrollbar{display:none}
-.sky-shots a{display:block;padding:4px;border-radius:16px;background:var(--w);box-shadow:0 1px 1.5px rgba(80,35,8,.14);color:var(--ink);text-decoration:none}.sky-shots.many a{flex:0 0 76%;scroll-snap-align:start}
-.sky-shots span{display:block;padding:8px 8px 9px;font-size:.84rem;line-height:1.35;color:var(--soft)}.sky-shots b{display:block;font:600 1rem/1.25 var(--disp);letter-spacing:-.012em;color:var(--ink)}
-.sky-shots em{display:block;padding:11px 0 9px;border-top:1px solid #f3e6dc;text-align:center;font-style:normal;font-weight:600;font-size:.95rem;color:var(--orange-ink)}
-.sky-rows{width:84%;margin-top:5px;border-radius:16px;background:var(--w);box-shadow:0 1px 1.5px rgba(80,35,8,.14);overflow:hidden}
-.sky-rows a{display:flex;align-items:center;gap:10px;min-height:54px;padding:8px 10px 8px 13px;color:var(--ink);text-decoration:none}.sky-rows a+a{border-top:1px solid #f3e6dc}
-.sky-rows span{flex:1;min-width:0;font-size:.84rem;line-height:1.35;color:var(--soft)}.sky-rows b{display:block;font:600 .98rem/1.3 var(--disp);letter-spacing:-.01em;color:var(--ink)}
-.sky-rows svg{width:19px;height:19px;color:var(--orange-ink);flex:none}
+.sky-shots{width:84%;margin-top:6px}
+.sky-shots.many{display:flex;gap:9px;width:auto;margin:6px -14px 0;padding:0 14px 4px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:14px;scrollbar-width:none}.sky-shots::-webkit-scrollbar{display:none}
+.sky-shots a{display:block;padding:5px;border-radius:21px;background:var(--hers);box-shadow:inset 0 0 0 1px var(--herline),0 6px 16px -8px rgba(0,0,0,.45);color:var(--hert);text-decoration:none}.sky-shots.many a{flex:0 0 78%;scroll-snap-align:start}
+.sky-shots span{display:block;padding:9px 10px 10px;font-size:.84rem;line-height:1.35;color:var(--soft)}.sky-shots b{display:block;font:600 1.02rem/1.25 var(--disp);letter-spacing:-.012em;color:var(--hert)}
+.sky-shots em{display:block;margin:0 4px 4px;padding:11px 0;border-radius:15px;text-align:center;font-style:normal;font-weight:600;font-size:.95rem;color:var(--tapt);background:var(--tap)}
+.sky-rows{width:84%;margin-top:6px;border-radius:21px;background:var(--hers);box-shadow:inset 0 0 0 1px var(--herline),0 6px 16px -8px rgba(0,0,0,.45);overflow:hidden}
+.sky-rows a{display:flex;align-items:center;gap:10px;min-height:58px;padding:9px 12px 9px 15px;color:var(--hert);text-decoration:none}.sky-rows a+a{border-top:1px solid var(--herline)}
+.sky-rows span{flex:1;min-width:0;font-size:.85rem;line-height:1.35;color:var(--soft)}.sky-rows b{display:block;font:600 1rem/1.3 var(--disp);letter-spacing:-.01em;color:var(--hert)}
+.sky-rows svg{width:19px;height:19px;color:var(--link);flex:none}
 
 /* writing */
-.sky-in{flex:none;display:flex;align-items:flex-end;gap:7px;margin:0;padding:8px 9px 9px;background:#fbe0cb}
-.sky-in textarea{flex:1;min-width:0;height:46px;max-height:116px;margin:0;padding:11px 17px;border:0;outline:0;border-radius:23px;background:var(--w);resize:none;color:var(--ink);font:400 1rem/1.5 var(--text);box-shadow:0 1px 1.5px rgba(80,35,8,.12);scrollbar-width:none}
-.sky-in textarea:focus{box-shadow:0 0 0 1.5px var(--orange)}
-.sky-in textarea::placeholder{color:#806f64;opacity:1}
-.sky-in button{flex:none;width:46px;height:46px;border:0;border-radius:50%;background:var(--orange);display:grid;place-items:center;transition:background .2s,transform .2s}.sky-in button svg{width:22px;height:22px;color:#fff}
-.sky-in button:active{transform:scale(.93)}.sky-in button:disabled{background:#eeb48f;cursor:default}
-@media(prefers-reduced-motion:reduce){.sky,.sky *,.sky-btn *{transition:none!important;animation:none!important}}
+.sky-in{flex:none;margin:0;padding:6px 12px 13px}
+.sky-in>div{display:flex;align-items:flex-end;gap:6px;padding:5px;border-radius:29px;background:var(--field);box-shadow:inset 0 0 0 1px var(--herline),0 12px 28px -12px rgba(0,0,0,.6);transition:box-shadow .2s}
+.sky-in>div:focus-within{box-shadow:inset 0 0 0 1.5px rgba(255,150,86,.75),0 12px 28px -12px rgba(0,0,0,.6)}
+.sky-in textarea{flex:1;min-width:0;height:46px;max-height:116px;margin:0;padding:11px 4px 11px 16px;border:0;outline:0;background:none;box-shadow:none;resize:none;color:var(--fieldt);font:400 1rem/1.5 var(--text);scrollbar-width:none}
+.sky-in textarea::placeholder{color:var(--fields);opacity:1}
+.sky-in button{flex:none;width:46px;height:46px;border:0;border-radius:50%;background:linear-gradient(135deg,#ff8a3d,#f4490f);display:grid;place-items:center;box-shadow:0 6px 16px -4px rgba(255,90,20,.7);transition:opacity .2s,transform .2s,box-shadow .2s}.sky-in button svg{width:22px;height:22px;color:#fff}
+.sky-in button:active{transform:scale(.9)}.sky-in button:disabled{opacity:.42;box-shadow:none;cursor:default}
+@media(prefers-reduced-motion:reduce){.sky,.sky *,.sky::after,.sky-btn *{transition:none!important;animation:none!important}}
