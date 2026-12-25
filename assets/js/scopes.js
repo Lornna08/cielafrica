@@ -16,7 +16,7 @@
     { id: 'api', name: 'An integration or API', cats: ['M-Pesa (Daraja) integration', 'Card payments integration', 'SMS or WhatsApp messaging', 'Email automation', 'Connect two systems I already use', 'An API for my own product', 'Accounting sync (QuickBooks, Odoo, Sage…)', 'Google Workspace or Microsoft 365', 'Something else'] },
     { id: 'ai', name: 'AI or automation', cats: ['AI chatbot or assistant', 'WhatsApp bot', 'Automate a workflow', 'Read and sort documents (OCR)', 'AI content or writing tool', 'Recommendations', 'Data analysis and forecasting', 'Something else'] },
     { id: 'trade', name: 'A trading system', cats: ['Deriv third-party app (Deriv API)', 'Deriv bot (Bot Builder)', 'Expert Advisor (MT4 or MT5)', 'Custom indicator', 'Trading bot (forex or crypto)', 'Copy-trading system', 'Trading journal or dashboard', 'Signals platform', 'Something else'] },
-    { id: 'design', name: 'Design and branding', cats: ['Logo and brand identity', 'UI/UX design for a website or app', 'Redesign of something I have (design only)', 'Pitch deck', 'Social media kit', 'Packaging or print', 'Something else'] },
+    { id: 'design', name: 'Design and branding', cats: ['Full brand from scratch (name, logo and everything)', 'Logo and brand identity', 'UI/UX design for a website or app', 'Redesign of something I have (design only)', 'Pitch deck', 'Social media kit', 'Packaging or print', 'Signage or vehicle branding', 'Uniforms and merch', 'Something else'] },
     { id: 'care', name: 'Hosting, fixes and support', cats: ['Ongoing maintenance', 'Fix bugs or errors', 'Make my site faster', 'Move my site to new hosting', 'Security, SSL and backups', 'Business email setup', 'Cloud or DevOps setup', 'Something else'] },
     { id: 'other', name: 'Something else', cats: [] }
   ];
@@ -52,7 +52,7 @@
     api: ['Integration', ['Test in a sandbox first', 'Callbacks and webhooks', 'Logs and automatic retries', 'Reconciliation reports', 'Security review']],
     ai: ['AI', ['Learns from my documents', 'Works on WhatsApp', 'Chat on my website', 'Hands over to a person', 'English and Swahili', 'Conversation reports']],
     trade: ['Trading', ['MetaTrader 4', 'MetaTrader 5', 'Backtest report', 'Risk settings (lot size, SL and TP)', 'Telegram alerts', 'Prop-firm rules', 'Source code included']],
-    design: ['Design', ['Logo variations', 'Brand guidelines', 'Figma files', 'Social media templates', 'Print-ready files']],
+    design: ['Design', ['Naming and tagline', 'Logo variations', 'Brand guidelines', 'Social media posts and templates', 'Stationery', 'Packaging and labels', 'Signage', 'Uniforms and merch', 'Figma files', 'Print-ready files']],
     tickets: ['Ticketing', ['Customers open tickets by web form, email or WhatsApp', 'Assign tickets to staff', 'Priorities and response-time targets', 'Customers get status updates', 'Saved replies', 'Knowledge base or FAQ', 'Reports on response times']],
     photobook: ['Photo books', ['Book designer in the browser', 'Auto-arrange photos into pages', 'Covers, sizes and paper options', 'Prices by number of pages', 'Uploads at print quality', 'Print-ready PDF for the printer', 'Order tracking for customers', MPESA, CARD, 'Dashboard for orders and print files']],
     deriv: ['Deriv', ['Log in with Deriv', 'Trade from my app', 'Earn app markup on trades', 'Live prices and charts', 'Copy trading', 'Works on phones']],

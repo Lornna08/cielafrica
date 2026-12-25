@@ -51,7 +51,7 @@
   if (kind === 'product') ref = (C.products || []).filter(function (t) { return t.name.toLowerCase() === refName.toLowerCase(); })[0] || null;
   function guess(name) {
     var n = String(name || '').toLowerCase();
-    var r = [[/shop|store|commerce/, 'web', 'Online store (e-commerce)'], [/trading|expert advisor|\bea\b|indicator/, 'trade', ''], [/m-?pesa|payment|daraja/, 'api', 'M-Pesa (Daraja) integration'], [/\bapi\b|integration/, 'api', ''], [/\bai\b|chatbot|automation|bot\b/, 'ai', ''], [/saas|platform/, 'saas', ''], [/mobile|android|iphone|\bapp\b/, 'app', ''], [/dashboard|portal|crm|system|management/, 'dash', ''], [/design|brand|logo|ui\/ux|ux/, 'design', ''], [/maint|hosting|support|devops|cloud/, 'care', ''], [/wordpress|plugin/, 'plugin', ''], [/landing/, 'web', 'Landing page for a product or campaign'], [/web|site/, 'web', '']];
+    var r = [[/shop|store|commerce/, 'web', 'Online store (e-commerce)'], [/trading|expert advisor|\bea\b|indicator/, 'trade', ''], [/m-?pesa|payment|daraja/, 'api', 'M-Pesa (Daraja) integration'], [/\bapi\b|integration/, 'api', ''], [/\bai\b|chatbot|automation|bot\b/, 'ai', ''], [/saas|platform/, 'saas', ''], [/mobile|android|iphone|\bapp\b/, 'app', ''], [/dashboard|portal|crm|system|management/, 'dash', ''], [/brand/, 'design', 'Full brand from scratch (name, logo and everything)'], [/design|brand|logo|ui\/ux|ux/, 'design', ''], [/maint|hosting|support|devops|cloud/, 'care', ''], [/wordpress|plugin/, 'plugin', ''], [/landing/, 'web', 'Landing page for a product or campaign'], [/web|site/, 'web', '']];
     for (var i = 0; i < r.length; i++) if (r[i][0].test(n)) { var t = TYPES.filter(function (x) { return x.id === r[i][1]; })[0]; return [t.name, r[i][2]]; }
     return ['', ''];
   }

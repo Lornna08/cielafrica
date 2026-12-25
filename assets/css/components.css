@@ -241,6 +241,8 @@ body.menu-open .mobile-menu .btn{opacity:1;transform:none}
 .nav__links a,.nav__cta{white-space:nowrap}
 @media(max-width:1400px){.nav__links{gap:1.3rem;font-size:.9rem}.nav__in{gap:1.5rem}}
 @media(max-width:1240px){.nav__links{gap:1rem;font-size:.86rem}.nav__in{gap:1.1rem}.nav__cta{padding:.6rem .9rem;font-size:.85rem}}
+.nav .brand{flex:none}
+@media(max-width:1200px){.nav__links{gap:.8rem;font-size:.84rem}}
 @media(max-width:1120px){
   .nav__links,.nav__cta{display:none}
   .nav__in{gap:.4rem}
