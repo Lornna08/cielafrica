@@ -40,6 +40,13 @@ test('asks what is missing, keeps what she learns, sends only when it is all the
   const m = Object.fromEntries(r.lead.rows); assert.equal(m['Looking for'], 'Website — Online store (e-commerce)'); assert.equal(m['Must-haves'], 'Cart, Order tracking'); assert.equal(m['Colours and style'], 'Green, calm'); assert.equal(m['Not answered yet'], undefined);
   r = await ask({ reply: 'Sure.', learned: L({ about: 'x' }) }, { say: ['boutique', 'Achieng 0712345678', 'thanks'], brief: SHOP, sent: true }); assert.equal(r.lead, null); assert.equal(r.brief.about, SHOP.about);
 });
+test('comes back once to a question they skipped', async () => {
+  const say = ['an app', 'deposit by mpesa'], start = { type: 'A mobile app (Android and iPhone)', about: 'Tool sharing', name: '', asked: { name: 1, style: 1 }, last: ['style'] };
+  let r = await ask({ reply: 'Good call.', question: 'What’s new here?', asking: ['stage'], learned: L({ payments: 'M-Pesa deposit' }) }, { say, brief: start });
+  assert.ok(Q.open(r.brief).some(a => a[0] === 'style'));
+  r = await ask({ reply: 'Good call.', question: 'What’s new here?', asking: ['stage'], learned: L({ payments: 'M-Pesa' }) }, { say, brief: { ...r.brief, asked: { ...r.brief.asked, style: r.brief.asked.style + 1 }, last: ['style'] } });
+  assert.ok(!Q.open(r.brief).some(a => a[0] === 'style'));
+});
 test('in a hurry: straight to the number, and the brief says what is missing', async () => {
   const r = await ask({ reply: 'No problem.', wrap: true }, { say: ['shop for my boutique', 'Achieng', 'just call me 0712 345 678'], brief: { type: 'A website', category: 'Online store (e-commerce)', about: 'Boutique.', name: 'Achieng' } });
   assert.ok(r.lead); assert.match(Object.fromEntries(r.lead.rows)['Not answered yet'], /Colours and style/);
