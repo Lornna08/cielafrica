@@ -1,5 +1,5 @@
 {
- "v": 119,
+ "v": 120,
  "note": "Ready-made Ciel Africa designs. They appear in Ciel Admin → Instagram → Planner; edits there are saved separately and win over this file.",
  "items": [
   {
@@ -4928,7 +4928,7 @@
    "paused": true
   },
   {
-   "id": "b-s-christmas-2026",
+   "id": "b-s-christmas-2026-b",
    "kind": "story",
    "title": "Story · Merry Christmas (Christmas 2026 poster, not to be posted)",
    "caption": "",
@@ -4939,7 +4939,7 @@
    "thumb": [
     "/assets/ig/s/christmas-2026-v2.jpg"
    ],
-   "paused": true
+   "sticker": true
   }
  ],
  "retired": [
@@ -4980,7 +4980,8 @@
   "b-r-ad-hush",
   "b-p-xmas-23",
   "b-s-xmas-23",
-  "b-r-xmas-23"
+  "b-r-xmas-23",
+  "b-s-christmas-2026"
  ],
  "pause": {
   "79": [
