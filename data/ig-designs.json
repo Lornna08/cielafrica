@@ -1,5 +1,5 @@
 {
- "v": 122,
+ "v": 123,
  "note": "Ready-made Ciel Africa designs. They appear in Ciel Admin → Instagram → Planner; edits there are saved separately and win over this file.",
  "items": [
   {
@@ -4941,6 +4941,45 @@
     "/assets/ig/s/christmas-2026-v2.jpg"
    ],
    "sticker": true
+  },
+  {
+   "id": "b-p-ad-beauty",
+   "kind": "post",
+   "title": "Ad post · Beauty takes time. Booking it shouldn’t. (braids studio booking, skincare shop, nail studio)",
+   "caption": "Beauty takes time. Booking it shouldn’t. 💅\n\nA braids studio that fills its diary while you work. A skincare shop that sells while you sleep. A nail studio where clients pick their look before they walk in.\n\nYour clients are already scrolling. Let them book you in one tap.\n\nTell us about your idea: cielafrica.com/quote\n\n🌐 https://cielafrica.com\n✉️ hello@cielafrica.com\n📞 +254117959105\n\n#BeautyBusinessKenya #SalonNairobi #NailsNairobi #SkincareKenya #BookingWebsite #WebDesignKenya #CielAfrica",
+   "src": [
+    "/assets/ig/p/ad-beauty-v1.jpg"
+   ],
+   "thumb": [
+    "/assets/ig/t/p-ad-beauty-v1.jpg"
+   ],
+   "seq": 277
+  },
+  {
+   "id": "b-p-ad-food",
+   "kind": "post",
+   "title": "Ad post · Your food has fans. Let’s give them a menu online. (cake orders, wood-fired pizza delivery, coffee order-ahead)",
+   "caption": "Your food has fans. Let’s give them a menu online. 🍕\n\nA cake shop where every message is spelled right. A pizza place that takes orders while the oven is still hot. A coffee spot that remembers your usual.\n\nGood food deserves ordering that’s just as easy.\n\nTell us about your idea: cielafrica.com/quote\n\n🌐 https://cielafrica.com\n✉️ hello@cielafrica.com\n📞 +254117959105\n\n#FoodBusinessKenya #NairobiEats #CakesNairobi #RestaurantWebsite #OnlineOrdering #WebDesignKenya #CielAfrica",
+   "src": [
+    "/assets/ig/p/ad-food-v1.jpg"
+   ],
+   "thumb": [
+    "/assets/ig/t/p-ad-food-v1.jpg"
+   ],
+   "seq": 278
+  },
+  {
+   "id": "b-p-ad-property",
+   "kind": "post",
+   "title": "Ad post · Every space has a story. Let’s tell it online. (apartment rentals, Diani villa stays, Runda house for sale)",
+   "caption": "Every space has a story. Let’s tell it online. 🏡\n\nApartments people can tour from their sofa. A Diani villa booked before Friday. A Runda home with viewings booked in one tap.\n\nThe right listing doesn’t wait for the phone to ring.\n\nTell us about your idea: cielafrica.com/quote\n\n🌐 https://cielafrica.com\n✉️ hello@cielafrica.com\n📞 +254117959105\n\n#RealEstateKenya #NairobiRentals #DianiStays #PropertyWebsite #AirbnbKenya #WebDesignKenya #CielAfrica",
+   "src": [
+    "/assets/ig/p/ad-property-v1.jpg"
+   ],
+   "thumb": [
+    "/assets/ig/t/p-ad-property-v1.jpg"
+   ],
+   "seq": 279
   }
  ],
  "retired": [
