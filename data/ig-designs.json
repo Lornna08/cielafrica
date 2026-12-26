@@ -1,5 +1,5 @@
 {
- "v": 123,
+ "v": 124,
  "note": "Ready-made Ciel Africa designs. They appear in Ciel Admin → Instagram → Planner; edits there are saved separately and win over this file.",
  "items": [
   {
@@ -4980,6 +4980,22 @@
     "/assets/ig/t/p-ad-property-v1.jpg"
    ],
    "seq": 279
+  },
+  {
+   "id": "b-r-stop-scroll",
+   "kind": "reel",
+   "title": "Ad reel · Built to stop the scroll. (three moving sites: Enkare safari camp in the Mara, Amani's album and tour site, Zawadi fine jewellery)",
+   "caption": "Built to stop the scroll. ✨\n\nA Mara camp that shows today's sightings. An album site with the tour sold in one tap. A jeweller where fittings book themselves.\n\nYour business, moving like this on every phone.\n\nTell us about your idea: cielafrica.com/quote\n\n🌐 https://cielafrica.com\n✉️ hello@cielafrica.com\n📞 +254117959105\n\n#WebDesignKenya #NairobiBusiness #SafariKenya #KenyanMusic #JewelleryKenya #WebsiteDesign #CielAfrica",
+   "video": "/assets/ig/r/stop-scroll-v1.mp4",
+   "src": [
+    "/assets/ig/r/stop-scroll-v1-cover.jpg"
+   ],
+   "thumb": [
+    "/assets/ig/t/r-stop-scroll-v1-cover.jpg"
+   ],
+   "seq": 280,
+   "shareToFeed": true,
+   "dur": 20.0
   }
  ],
  "retired": [
