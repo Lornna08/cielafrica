@@ -635,7 +635,7 @@
       var tm = {}, dd = autoDates(items, which, tm), ids = Object.keys(dd).sort(function (x, y) { return (dd[x] + tm[x]) < (dd[y] + tm[y]) ? -1 : 1; }), p = ids[0] && items.filter(function (x) { return x.id === ids[0]; })[0];
       return p ? 'Next: <b>' + esc(p.title || 'design') + '</b> · ' + dayLabel(dd[ids[0]]) + ' at ' + t12(tm[ids[0]]) + ' · ' + ids.length + ' in the queue.' : 'Nothing left in the queue.';
     };
-    var sw = function (id, on) { return '<span class="igq-sw"><input type="checkbox" id="' + id + '"' + (on ? ' checked' : '') + '><i></i></span>'; };
+    var sw = function (id, on, dis) { return '<span class="igq-sw"><input type="checkbox" id="' + id + '"' + (on ? ' checked' : '') + (dis ? ' disabled' : '') + '><i></i></span>'; };
     var tin = function (id, v, lab) { return '<label class="au-t"><span>' + lab + '</span><input type="time" id="' + id + '" value="' + esc(v) + '"></label>'; };
     var every = '<select id="igAuRE" aria-label="How often">' + [[1, 'Every day'], [2, 'Every 2 days'], [3, 'Every 3 days'], [4, 'Every 4 days'], [7, 'Once a week']].map(function (o) { return '<option value="' + o[0] + '"' + (D.reelEvery === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select>';
     var n = D.times.length, saved = AU.a && AU.a.on === D.on && JSON.stringify(gridTimes(AU.a)) === JSON.stringify(D.times.slice().sort());
@@ -651,11 +651,11 @@
       (D.stories ? '<div class="au-c"><div class="au-n"><span>Stories a day</span><div class="au-step"><button type="button" data-sn="-1" aria-label="Fewer"' + (sn <= 1 ? ' disabled' : '') + '>−</button><b>' + sn + '</b><button type="button" data-sn="1" aria-label="More"' + (sn >= 10 ? ' disabled' : '') + '>+</button></div></div>' +
         '<div class="au-ts">' + D.stimes.map(function (t, i) { return tin('igAuST' + i, t, sn > 1 ? 'Story ' + (i + 1) : 'At'); }).join('') + '</div>' +
         (ssaved ? '<p class="igq-aun">' + next('story') + '</p>' : '') + '</div>' : '') + '</section>' +
-      '<section class="au-s"><label class="au-h">' + sw('igAuRS', D.reelStory) + '<span><b>Share each reel to stories</b><small>The day it goes up.</small></span></label></section>' +
+      '<section class="au-s"><label class="au-h">' + sw('igAuRS', D.reelStory && (D.on || D.reels || D.stories), !(D.on || D.reels || D.stories)) + '<span><b>Share each reel to stories</b><small>The day it goes up.</small></span></label></section>' +
       '</div><div class="au-foot"><button type="button" class="pl-btn" data-x>Cancel</button><button type="button" class="pl-btn pl-btn--p" data-save>Save</button></div>';
     var v = function (s) { return box.querySelector(s); };
     var read = function () {
-      D.on = v('#igAuOn').checked; D.reels = v('#igAuR').checked; D.stories = v('#igAuS').checked; D.reelStory = v('#igAuRS').checked;
+      D.on = v('#igAuOn').checked; D.reels = v('#igAuR').checked; D.stories = v('#igAuS').checked; if (!v('#igAuRS').disabled) D.reelStory = v('#igAuRS').checked;
       D.times = D.times.map(function (t, i) { var x = v('#igAuT' + i); return x && x.value || t; });
       if (v('#igAuRT')) D.reelTime = v('#igAuRT').value || D.reelTime; if (v('#igAuRE')) D.reelEvery = +v('#igAuRE').value; D.stimes = D.stimes.map(function (t, i) { var x = v('#igAuST' + i); return x && x.value || t; });
     };
@@ -664,7 +664,17 @@
     box.querySelectorAll('[data-sn]').forEach(function (b) { b.onclick = function () { read(); if (+b.getAttribute('data-sn') > 0) { if (D.stimes.length < 10) addT(D.stimes); } else if (D.stimes.length > 1) D.stimes.pop(); autoControls(box, items, done); }; });
     var add = function () { var s = D.times.slice().sort(), last = s[s.length - 1] || '09:00', h = +last.slice(0, 2), m = last.slice(3), t = (h + 2 <= 23 ? h + 2 : Math.max(0, h - 2)), x = (t < 10 ? '0' : '') + t + ':' + m; while (D.times.indexOf(x) > -1 && t < 23) { t++; x = (t < 10 ? '0' : '') + t + ':' + m; } D.times.push(x); };
     box.querySelectorAll('[data-n]').forEach(function (b) { b.onclick = function () { read(); if (+b.getAttribute('data-n') > 0) { if (D.times.length < 10) add(); } else if (D.times.length > 1) D.times.pop(); autoControls(box, items, done); }; });
-    ['#igAuOn', '#igAuR', '#igAuS'].forEach(function (s) { v(s).onchange = function () { read(); autoControls(box, items, done); }; });
+    /* switching something off counts straight away, without Save; switching on (and the times) still waits for Save */
+    [['#igAuOn', 'on', 'Grid posts are off'], ['#igAuR', 'reels', 'Reel reminders are off'], ['#igAuS', 'stories', 'Stories are off'], ['#igAuRS', 'reelStory', 'Sharing reels to stories is off']].forEach(function (s) {
+      v(s[0]).onchange = function () {
+        var k = s[1], b = {}; read(); autoControls(box, items, done);
+        if (D[k] || !AU.a || (k === 'reelStory' ? AU.a[k] === false : !AU.a[k])) return;
+        b[k] = false;
+        api('auto-save', b).then(function (r) {
+          AU.a = r.auto; AU.at = Date.now(); S.posts = null; H.toast(s[2] + (r.held ? ' · ' + r.held + ' waiting post' + (r.held > 1 ? 's' : '') + ' stopped' : ''), 'ok'); kitChange(true);
+        }, function (e) { D[k] = true; if (document.body.contains(box)) autoControls(box, items, done); H.toast('Still on: ' + e.message, 'err'); });
+      };
+    });
     v('[data-save]').onclick = function () {
       read(); var ts = D.times.filter(function (t, i, l) { return /^\d\d:\d\d$/.test(t) && l.indexOf(t) === i; }).sort();
       if (D.on && ts.length < D.times.length) return H.toast('Two posts are set for the same time. Change one of them.', 'err');
@@ -672,7 +682,7 @@
       if (D.stories && sts.length < D.stimes.length) return H.toast('Two stories are set for the same time. Change one of them.', 'err');
       var btn = v('[data-save]'); btn.disabled = true; btn.textContent = 'Saving…';
       api('auto-save', { on: D.on, times: ts, time: ts[0], twice: ts.length > 1, time2: ts[1] || ts[0], reels: D.reels, reelTime: D.reelTime, reelEvery: D.reelEvery, stories: D.stories, storyTimes: sts, storyTime: sts[0], reelStory: D.reelStory }).then(function (r) {
-        AU.a = r.auto; AU.at = Date.now(); H.toast(r.auto.on || r.auto.stories || r.auto.reels ? 'Saved. Auto-post is on' : 'Saved. Auto-post is off', 'ok'); kitChange(true); if (done) done();
+        AU.a = r.auto; AU.at = Date.now(); if (r.held) S.posts = null; H.toast(r.auto.on || r.auto.stories || r.auto.reels ? 'Saved. Auto-post is on' : 'Saved. Auto-post is off', 'ok'); kitChange(true); if (done) done();
       }, function (e) { btn.disabled = false; btn.textContent = 'Save'; H.toast(e.message, 'err'); });
     };
   }
